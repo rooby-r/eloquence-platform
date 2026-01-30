@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Certificats</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 50px auto; padding: 20px; }
+        pre { background: #1a1a2e; color: #00ff00; padding: 20px; border-radius: 8px; overflow-x: auto; }
+        button { background: #5d5033; color: white; padding: 15px 30px; border: none; border-radius: 8px; cursor: pointer; margin: 10px 5px; }
+        button:hover { background: #7a6a4a; }
+        h1 { color: #5d5033; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Debug Certificats</h1>
+    <button onclick="listAllCertificates()">Lister tous les certificats</button>
+    <button onclick="testSearch()">Tester recherche CERT-202601-SS76QA</button>
+    <pre id="output">Cliquez sur un bouton pour commencer...</pre>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    
+    <script>
+        const output = document.getElementById('output');
+        
+        async function listAllCertificates() {
+            output.textContent = 'Chargement des certificats...\n';
+            try {
+                const snapshot = await db.collection('certificates').get();
+                output.textContent = `Nombre total de certificats: ${snapshot.size}\n\n`;
+                
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    output.textContent += `ID: ${doc.id}\n`;
+                    output.textContent += `  certificateNumber: "${data.certificateNumber}"\n`;
+                    output.textContent += `  courseTitle: "${data.courseTitle}"\n`;
+                    output.textContent += `  studentName: "${data.studentName || 'NON DÉFINI'}"\n`;
+                    output.textContent += `  userId: "${data.userId}"\n`;
+                    output.textContent += `  status: "${data.status}"\n`;
+                    output.textContent += `---\n`;
+                });
+            } catch (e) {
+                output.textContent = `Erreur: ${e.message}\n\nCela peut signifier que les règles Firestore bloquent la lecture.`;
+            }
+        }
+        
+        async function testSearch() {
+            const certNum = 'CERT-202601-SS76QA';
+            output.textContent = `Recherche de: ${certNum}\n\n`;
+            try {
+                const snapshot = await db.collection('certificates')
+                    .where('certificateNumber', '==', certNum)
+                    .get();
+                
+                output.textContent += `Résultats: ${snapshot.size} certificat(s) trouvé(s)\n\n`;
+                
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    output.textContent += JSON.stringify(data, null, 2);
+                });
+                
+                if (snapshot.empty) {
+                    output.textContent += `\nAucun certificat trouvé avec ce numéro exact.\n`;
+                    output.textContent += `\nVérification de tous les certificats pour comparaison...\n`;
+                    
+                    const allCerts = await db.collection('certificates').get();
+                    allCerts.forEach(doc => {
+                        output.textContent += `\n- "${doc.data().certificateNumber}"`;
+                    });
+                }
+            } catch (e) {
+                output.textContent += `Erreur: ${e.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

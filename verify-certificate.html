@@ -1,0 +1,645 @@
+﻿<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vérifier un Certificat - Eloquence</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" href="logo.jpeg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    <style>
+        .verify-section {
+            min-height: calc(100vh - 80px);
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .verify-container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .verify-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #5d5033 0%, #7a6a4a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            box-shadow: 0 10px 30px rgba(93, 80, 51, 0.3);
+        }
+
+        .verify-icon svg {
+            width: 40px;
+            height: 40px;
+            stroke: white;
+        }
+
+        .verify-container h1 {
+            font-size: 28px;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .verify-container p {
+            color: #64748b;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .verify-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 18px 20px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .input-group input:focus {
+            border-color: #5d5033;
+            box-shadow: 0 0 0 4px rgba(93, 80, 51, 0.1);
+        }
+
+        .input-group input::placeholder {
+            text-transform: none;
+            letter-spacing: normal;
+            font-weight: 400;
+            color: #94a3b8;
+        }
+
+        .verify-btn {
+            padding: 18px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #5d5033 0%, #7a6a4a 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .verify-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(93, 80, 51, 0.3);
+        }
+
+        .verify-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .verify-btn .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        .verify-btn.loading .spinner {
+            display: block;
+        }
+
+        .verify-btn.loading .btn-text {
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Result Styles */
+        .result-container {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-card {
+            padding: 30px;
+            border-radius: 16px;
+            text-align: left;
+        }
+
+        .result-card.valid {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border: 2px solid #28a745;
+        }
+
+        .result-card.invalid {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border: 2px solid #dc3545;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .result-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .result-card.valid .result-icon {
+            background: #28a745;
+        }
+
+        .result-card.invalid .result-icon {
+            background: #dc3545;
+        }
+
+        .result-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: white;
+        }
+
+        .result-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .result-card.valid .result-title {
+            color: #155724;
+        }
+
+        .result-card.invalid .result-title {
+            color: #721c24;
+        }
+
+        .certificate-details {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #155724;
+        }
+
+        .detail-value {
+            color: #155724;
+            text-align: right;
+        }
+
+        .error-message {
+            color: #721c24;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Example format */
+        .format-example {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .format-example code {
+            background: #e2e8f0;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #5d5033;
+            font-weight: 600;
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #5d5033;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            gap: 12px;
+        }
+
+        .back-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .verify-container {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+
+            .verify-container h1 {
+                font-size: 24px;
+            }
+
+            .detail-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .detail-value {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="javascript:void(0)" onclick="redirectToDashboard()" class="logo-container" style="text-decoration: none; cursor: pointer;">
+                <img src="logo.jpeg" alt="Eloquence Logo" class="logo-img">
+                <div>
+                    <h1 class="logo">Eloquence</h1>
+                </div>
+            </a>
+            <nav class="nav">
+                <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="/">Accueil</a></li>
+                    <li><a href="/catalogue.html">Formations</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                    <li id="authBtnContainer"><button id="loginBtn" class="login-btn">Se connecter</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Verification Section -->
+    <section class="verify-section">
+        <div class="verify-container">
+            <div class="verify-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <polyline points="9 12 12 15 16 10"></polyline>
+                </svg>
+            </div>
+            <h1>Vérifier un Certificat ou Diplôme</h1>
+            <p>Entrez le numéro de certificat ou diplôme pour vérifier son authenticité. Ce numéro se trouve sur le document délivré par Eloquence.</p>
+            
+            <form class="verify-form" id="verifyForm">
+                <div class="input-group">
+                    <input type="text" id="certificateNumber" placeholder="Ex: CERT-202601-4AIDN3 ou DIPL-202601-XXXXX" required autocomplete="off">
+                </div>
+                <button type="submit" class="verify-btn" id="verifyBtn">
+                    <span class="spinner"></span>
+                    <span class="btn-text">Vérifier le certificat</span>
+                </button>
+            </form>
+
+            <div class="format-example">
+                <strong>Format du numéro :</strong><br>
+                <code>CERT-AAAAMM-XXXXXX</code> (Certificat)<br>
+                <code>DIPL-AAAAMM-XXXXXX</code> (Diplôme)<br>
+                (Année, mois, suivi d'un code unique)
+            </div>
+
+            <!-- Result Container -->
+            <div class="result-container" id="resultContainer">
+                <!-- Results will be inserted here -->
+            </div>
+
+            <a href="/" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Retour à l'accueil
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Eloquence - Ecole de Communication. Tous droits réservés.</p>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="firebase-config.js"></script>
+    
+    <script>
+        // Attendre que le DOM soit prêt - v2
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM prêt - Script de vérification chargé v2');
+            
+            const form = document.getElementById('verifyForm');
+            console.log('Formulaire trouvé:', form);
+            
+            if (!form) {
+                console.error('Formulaire non trouvé!');
+                return;
+            }
+            
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                console.log('Formulaire soumis!');
+                
+                const certificateNumber = document.getElementById('certificateNumber').value.trim().toUpperCase();
+                console.log('Numéro saisi:', certificateNumber);
+                
+                const verifyBtn = document.getElementById('verifyBtn');
+                const resultContainer = document.getElementById('resultContainer');
+            
+            if (!certificateNumber) {
+                alert('Veuillez entrer un numéro de certificat.');
+                return;
+            }
+            
+            // Show loading state
+            verifyBtn.classList.add('loading');
+            verifyBtn.disabled = true;
+            resultContainer.classList.remove('show');
+            
+            try {
+                console.log('Recherche du certificat:', certificateNumber);
+                
+                const firestore = firebase.firestore();
+                
+                // Search for certificate by number
+                const snapshot = await firestore.collection('certificates')
+                    .where('certificateNumber', '==', certificateNumber)
+                    .limit(1)
+                    .get();
+                
+                console.log('Résultat de la recherche:', snapshot.size, 'document(s) trouvé(s)');
+                
+                // Debug: Afficher tous les certificats pour vérifier
+                if (snapshot.empty) {
+                    console.log('Aucun certificat trouvé avec ce numéro exact.');
+                    console.log('Vérification de la collection certificates...');
+                    const allCerts = await firestore.collection('certificates').limit(10).get();
+                    console.log('Nombre total de certificats dans la base:', allCerts.size);
+                    allCerts.forEach(doc => {
+                        console.log('Certificat trouvé:', doc.id, '- Numéro:', doc.data().certificateNumber);
+                    });
+                }
+                
+                if (!snapshot.empty) {
+                    const certDoc = snapshot.docs[0];
+                    const certData = certDoc.data();
+                    
+                    // Utiliser le nom stocké dans le certificat
+                    let studentName = certData.studentName || 'Non disponible';
+                    
+                    // Format the date
+                    let issuedDate = 'Non disponible';
+                    if (certData.issuedAt) {
+                        const date = certData.issuedAt.toDate ? certData.issuedAt.toDate() : new Date(certData.issuedAt);
+                        issuedDate = date.toLocaleDateString('fr-FR', {
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric'
+                        });
+                    }
+                    
+                    // Show valid certificate
+                    resultContainer.innerHTML = `
+                        <div class="result-card valid">
+                            <div class="result-header">
+                                <div class="result-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="result-title">Certificat Valide ✓</div>
+                            </div>
+                            <div class="certificate-details">
+                                <div class="detail-row">
+                                    <span class="detail-label">N° de certificat</span>
+                                    <span class="detail-value">${certData.certificateNumber}</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Nom de l'étudiant</span>
+                                    <span class="detail-value">${studentName}</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Formation</span>
+                                    <span class="detail-value">${certData.courseTitle || 'Non spécifiée'}</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Date d'émission</span>
+                                    <span class="detail-value">${issuedDate}</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Statut</span>
+                                    <span class="detail-value">${certData.status === 'issued' ? '✓ Délivré' : certData.status}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // Certificate not found
+                    resultContainer.innerHTML = `
+                        <div class="result-card invalid">
+                            <div class="result-header">
+                                <div class="result-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </div>
+                                <div class="result-title">Certificat Non Trouvé</div>
+                            </div>
+                            <p class="error-message">
+                                Aucun certificat correspondant au numéro <strong>${certificateNumber}</strong> n'a été trouvé dans notre base de données.<br><br>
+                                Veuillez vérifier que le numéro est correctement saisi ou contactez-nous si vous pensez qu'il s'agit d'une erreur.
+                            </p>
+                        </div>
+                    `;
+                }
+                
+                resultContainer.classList.add('show');
+                
+            } catch (error) {
+                console.error('Erreur lors de la vérification:', error);
+                resultContainer.innerHTML = `
+                    <div class="result-card invalid">
+                        <div class="result-header">
+                            <div class="result-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                            </div>
+                            <div class="result-title">Erreur de Vérification</div>
+                        </div>
+                        <p class="error-message">
+                            Une erreur s'est produite lors de la vérification. Veuillez réessayer plus tard ou contactez-nous si le problème persiste.
+                        </p>
+                    </div>
+                `;
+                resultContainer.classList.add('show');
+            } finally {
+                // Hide loading state
+                verifyBtn.classList.remove('loading');
+                verifyBtn.disabled = false;
+            }
+        });
+        }); // Fermeture du premier DOMContentLoaded
+
+        // Check URL parameter for certificate number
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const certNumber = urlParams.get('cert') || urlParams.get('certificate');
+            
+            if (certNumber) {
+                document.getElementById('certificateNumber').value = certNumber;
+                // Auto-submit
+                document.getElementById('verifyForm').dispatchEvent(new Event('submit'));
+            }
+        });
+
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                    menuToggle.classList.toggle('active');
+                });
+            }
+            
+            // Vérifier l'état de connexion et mettre à jour l'UI
+            updateAuthUI();
+        });
+
+        // Mettre à jour l'UI selon l'état de connexion
+        function updateAuthUI() {
+            const authBtnContainer = document.getElementById('authBtnContainer');
+            if (!authBtnContainer) return;
+            
+            try {
+                const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+                const userRole = localStorage.getItem('userRole');
+                
+                if (isLoggedIn) {
+                    let dashboardUrl = '/dashboard.html';
+                    if (userRole === 'admin') {
+                        dashboardUrl = '/dashboard-admin.html';
+                    } else if (userRole === 'formateur' || userRole === 'instructor') {
+                        dashboardUrl = '/dashboard-formateur.html';
+                    }
+                    
+                    authBtnContainer.innerHTML = `
+                        <a href="${dashboardUrl}" class="login-btn" style="text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            Mon Espace
+                        </a>
+                    `;
+                }
+            } catch (e) {
+                console.error('Erreur updateAuthUI:', e);
+            }
+        }
+
+        // Redirect to dashboard based on user role
+        function redirectToDashboard() {
+            try {
+                const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+                
+                if (!isLoggedIn) {
+                    window.location.href = '/';
+                    return;
+                }
+                
+                const userRole = localStorage.getItem('userRole');
+                
+                if (userRole === 'admin') {
+                    window.location.href = '/dashboard-admin.html';
+                } else if (userRole === 'formateur' || userRole === 'instructor') {
+                    window.location.href = '/dashboard-formateur.html';
+                } else {
+                    window.location.href = '/dashboard.html';
+                }
+            } catch (e) {
+                window.location.href = '/';
+            }
+        }
+    </script>
+</body>
+</html>

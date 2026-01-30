@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eloquence - Détails de la Filière</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" href="logo.jpeg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .page-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .header-nav a:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-back:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Loading */
+        .loading-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+            color: #666;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e5e7eb;
+            border-top-color: #3d6b5d;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Hero Section */
+        .filiere-hero {
+            position: relative;
+            padding: 80px 20px;
+            color: white;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .filiere-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: inherit;
+            z-index: 1;
+        }
+
+        .filiere-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 0;
+        }
+
+        .filiere-hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .filiere-hero-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .filiere-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .filiere-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .filiere-hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .hero-stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Main Content */
+        .filiere-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .filiere-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2 svg {
+            width: 24px;
+            height: 24px;
+            color: #3d6b5d;
+        }
+
+        /* Features */
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list li svg {
+            width: 22px;
+            height: 22px;
+            color: #3d6b5d;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Courses List */
+        .courses-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .course-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .course-item:hover {
+            background: #f0f0f0;
+        }
+
+        .course-number {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #3d6b5d, #2d5a4d);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .course-info h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        .course-info p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Sidebar */
+        .sidebar-card {
+            position: sticky;
+            top: 100px;
+        }
+
+        .price-box {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #f0f0f0;
+            margin-bottom: 25px;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #3d6b5d;
+        }
+
+        .price-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .btn-enroll {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #3d6b5d, #2d5a4d);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .btn-enroll:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(61, 107, 93, 0.3);
+        }
+        
+        .btn-enroll.enrolled {
+            background: linear-gradient(135deg, #27ae60, #229954);
+        }
+        
+        .btn-enroll.enrolled:hover {
+            box-shadow: 0 5px 20px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-contact {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: white;
+            color: #3d6b5d;
+            border: 2px solid #3d6b5d;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-contact:hover {
+            background: #f0f7f5;
+        }
+
+        .sidebar-info {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .sidebar-info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+        }
+
+        .sidebar-info-item svg {
+            width: 20px;
+            height: 20px;
+            color: #3d6b5d;
+        }
+
+        .sidebar-info-item span {
+            color: #555;
+        }
+
+        /* Error State */
+        .error-container {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .error-container svg {
+            width: 100px;
+            height: 100px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .error-container h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .error-container p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .error-container a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: #3d6b5d;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        /* Footer */
+        .page-footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        .page-footer p {
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="page-header">
+        <div class="header-container">
+            <a href="javascript:void(0)" onclick="redirectToDashboard()" class="logo" style="cursor: pointer;">
+                <img src="logo.jpeg" alt="Eloquence">
+                <h1>Eloquence</h1>
+            </a>
+            <nav class="header-nav">
+                <a href="javascript:history.back()" class="btn-back">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    Retour
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <div class="loading-container" id="loadingState">
+            <div class="loading-spinner"></div>
+            <p>Chargement de la filière...</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        <p>&copy; 2026 Eloquence - École de Communication. Tous droits réservés.</p>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-functions-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="stripe-config.js"></script>
+    
+    <script>
+        let isEnrolled = false;
+        let currentFiliere = null;
+        
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Initialize Stripe if not already done
+            if (typeof Stripe !== 'undefined' && !stripe) {
+                initStripe();
+            }
+            
+            // Check for payment success/cancel from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const filiereId = urlParams.get('id');
+            const paymentStatus = urlParams.get('payment');
+            const sessionId = urlParams.get('session_id');
+            
+            if (!filiereId) {
+                showError('Filière non trouvée', 'Aucun identifiant de filière spécifié.');
+                return;
+            }
+            
+            // Handle payment callback
+            if (paymentStatus === 'success') {
+                await handlePaymentSuccess(filiereId, sessionId);
+            } else if (paymentStatus === 'cancelled') {
+                showBeautifulPopup({
+                    type: 'warning',
+                    title: 'Paiement annulé',
+                    message: 'Vous avez annulé le paiement. Vous pouvez réessayer quand vous voulez.',
+                    buttonText: 'OK'
+                });
+                // Clean URL
+                window.history.replaceState({}, document.title, `filiere-view.html?id=${filiereId}`);
+            }
+            
+            await loadFiliere(filiereId);
+        });
+        
+        // Handle successful payment
+        async function handlePaymentSuccess(filiereId, sessionId) {
+            try {
+                const user = firebase.auth().currentUser;
+                if (!user) {
+                    // Wait for auth
+                    await new Promise(resolve => {
+                        const unsubscribe = firebase.auth().onAuthStateChanged(u => {
+                            if (u) {
+                                unsubscribe();
+                                resolve();
+                            }
+                        });
+                    });
+                }
+                
+                const db = firebase.firestore();
+                const filiereDoc = await db.collection('filieres').doc(filiereId).get();
+                const filiere = { id: filiereDoc.id, ...filiereDoc.data() };
+                
+                // Complete enrollment
+                await completeFiliereEnrollment(filiereId, filiere, firebase.auth().currentUser.uid, 'paid');
+                
+                // Show success popup with redirect to filiere-learn
+                showPaymentSuccess(filiere.title, filiere.price, filiereId);
+                
+                // Clean URL
+                window.history.replaceState({}, document.title, `filiere-view.html?id=${filiereId}`);
+                
+            } catch (error) {
+                console.error('Erreur traitement paiement:', error);
+            }
+        }
+        
+        async function loadFiliere(filiereId) {
+            try {
+                const db = firebase.firestore();
+                const doc = await db.collection('filieres').doc(filiereId).get();
+                
+                if (!doc.exists) {
+                    showError('Filière non trouvée', 'Cette filière n\'existe pas ou a été supprimée.');
+                    return;
+                }
+                
+                const filiere = { id: doc.id, ...doc.data() };
+                console.log('Filière chargée:', filiere);
+                console.log('Cours de la filière:', filiere.courses);
+                
+                // Les cours sont déjà stockés dans la filière avec leurs détails
+                const courses = filiere.courses || [];
+                
+                // Check if user is enrolled
+                const user = firebase.auth().currentUser;
+                if (user) {
+                    const enrollmentCheck = await db.collection('enrollments')
+                        .where('userId', '==', user.uid)
+                        .where('filiereId', '==', filiereId)
+                        .get();
+                    isEnrolled = !enrollmentCheck.empty;
+                }
+                
+                renderFiliere(filiere, courses);
+                
+            } catch (error) {
+                console.error('Erreur chargement filière:', error);
+                showError('Erreur de chargement', 'Impossible de charger les détails de la filière.');
+            }
+        }
+        
+        function renderFiliere(filiere, courses) {
+            const mainContent = document.getElementById('mainContent');
+            
+            // Store courses globally for course selector
+            window.currentFiliereCourses = courses;
+            
+            const gradient = filiere.color || 'linear-gradient(135deg, #3d6b5d 0%, #2d5a4d 100%)';
+            const certType = filiere.certificationType === 'diplome' ? 'Diplôme' : 
+                             filiere.certificationType === 'certificat' ? 'Certificat' : 
+                             filiere.certificationType === 'attestation' ? 'Attestation' : 'Certificat';
+            
+            const priceDisplay = filiere.price && filiere.price > 0 
+                ? `${filiere.price.toLocaleString()} HTG` 
+                : 'Gratuit';
+            
+            // Duration display from database
+            const durationDisplay = filiere.duration || 'À votre rythme';
+            
+            // Get first course ID for direct access
+            const firstCourseId = courses.length > 0 ? (courses[0].id || courses[0]) : null;
+            
+            // Enrollment button based on status
+            let enrollButtonHTML;
+            if (isEnrolled) {
+                // Always redirect to filiere-learn page for enrolled users
+                enrollButtonHTML = `<a href="filiere-learn.html?id=${filiere.id}" class="btn-enroll enrolled">
+                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;margin-right:8px;">
+                           <polyline points="20 6 9 17 4 12"/>
+                       </svg>
+                       ${courses.length > 1 ? `Accéder à la formation (${courses.length} cours)` : 'Commencer la formation'}
+                   </a>`;
+            } else {
+                enrollButtonHTML = `<button class="btn-enroll" onclick="enrollFiliere('${filiere.id}')">
+                       S'inscrire à la filière
+                   </button>`;
+            }
+            
+            const features = filiere.features || [];
+            const featuresHTML = features.map(f => `
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>${escapeHtml(f)}</span>
+                </li>
+            `).join('');
+            
+            const coursesHTML = courses.map((course, index) => `
+                <div class="course-item">
+                    <div class="course-number">${index + 1}</div>
+                    <div class="course-info">
+                        <h4>${escapeHtml(course.title || 'Cours sans titre')}</h4>
+                        <p>${course.modulesCount || 0} modules • ${course.level || 'Niveau non défini'}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Update page title
+            document.title = `${filiere.title || 'Filière'} - Eloquence`;
+            
+            // Préparer le background (image ou gradient)
+            const hasImage = filiere.featuredImage && filiere.featuredImage.trim() !== '';
+            const heroBackground = hasImage 
+                ? '' 
+                : `background: ${gradient};`;
+            const heroImageHTML = hasImage 
+                ? `<div class="filiere-hero-bg"><img src="${filiere.featuredImage}" alt="${escapeHtml(filiere.title)}"></div>` 
+                : '';
+            
+            mainContent.innerHTML = `
+                <!-- Hero Section -->
+                <section class="filiere-hero" style="${heroBackground}">
+                    ${heroImageHTML}
+                    <div class="hero-content">
+                        <span class="filiere-badge">🎓 ${certType}</span>
+                        <h1>${escapeHtml(filiere.title || 'Filière sans titre')}</h1>
+                        <p>${escapeHtml(filiere.description || '')}</p>
+                        <div class="hero-stats">
+                            <div class="hero-stat">
+                                <span class="hero-stat-value">${courses.length}</span>
+                                <span class="hero-stat-label">Cours inclus</span>
+                            </div>
+                            <div class="hero-stat">
+                                <span class="hero-stat-value">${certType}</span>
+                                <span class="hero-stat-label">Certification</span>
+                            </div>
+                            <div class="hero-stat">
+                                <span class="hero-stat-value">${priceDisplay}</span>
+                                <span class="hero-stat-label">Tarif</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Content -->
+                <div class="filiere-content">
+                    <div class="main-column">
+                        ${features.length > 0 ? `
+                        <div class="card">
+                            <h2>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                                Ce que vous apprendrez
+                            </h2>
+                            <ul class="features-list">
+                                ${featuresHTML}
+                            </ul>
+                        </div>
+                        ` : ''}
+                        
+                        ${courses.length > 0 ? `
+                        <div class="card" style="margin-top: 30px;">
+                            <h2>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                </svg>
+                                Programme de la filière
+                            </h2>
+                            <div class="courses-list">
+                                ${coursesHTML}
+                            </div>
+                        </div>
+                        ` : `
+                        <div class="card" style="margin-top: 30px;">
+                            <h2>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                </svg>
+                                Programme de la filière
+                            </h2>
+                            <p style="color: #666; text-align: center; padding: 30px;">
+                                Le programme détaillé sera bientôt disponible.
+                            </p>
+                        </div>
+                        `}
+                    </div>
+                    
+                    <div class="sidebar-column">
+                        <div class="card sidebar-card">
+                            <div class="price-box">
+                                <span class="price">${priceDisplay}</span>
+                                <span class="price-label">${filiere.price && filiere.price > 0 ? 'Prix total de la formation' : 'Formation gratuite'}</span>
+                            </div>
+                            
+                            ${enrollButtonHTML}
+                            
+                            <a href="index.html#contact" class="btn-contact">
+                                Nous contacter
+                            </a>
+                            
+                            <div class="sidebar-info">
+                                <div class="sidebar-info-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                    </svg>
+                                    <span>${courses.length} cours inclus</span>
+                                </div>
+                                <div class="sidebar-info-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="8" r="7"/>
+                                        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                                    </svg>
+                                    <span>${certType} à la fin</span>
+                                </div>
+                                ${filiere.duration ? `
+                                <div class="sidebar-info-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12 6 12 12 16 14"/>
+                                    </svg>
+                                    <span>Durée: ${filiere.duration}</span>
+                                </div>
+                                ` : ''}
+                                <div class="sidebar-info-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <path d="M12 8v4l3 3"/>
+                                    </svg>
+                                    <span>Accès illimité</span>
+                                </div>
+                                <div class="sidebar-info-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                        <line x1="8" y1="21" x2="16" y2="21"/>
+                                        <line x1="12" y1="17" x2="12" y2="21"/>
+                                    </svg>
+                                    <span>100% en ligne</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function showError(title, message) {
+            const mainContent = document.getElementById('mainContent');
+            mainContent.innerHTML = `
+                <div class="error-container">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
+                    <h2>${title}</h2>
+                    <p>${message}</p>
+                    <a href="filieres.html">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                        Voir toutes les filières
+                    </a>
+                </div>
+            `;
+        }
+        
+        async function enrollFiliere(filiereId) {
+            // Check if user is logged in
+            const user = firebase.auth().currentUser;
+            
+            if (!user) {
+                // Redirect to login with return URL
+                alert('Veuillez vous connecter pour vous inscrire à cette filière.');
+                window.location.href = `index.html?redirect=filiere-view.html?id=${filiereId}#login`;
+                return;
+            }
+            
+            try {
+                const db = firebase.firestore();
+                
+                // Get filiere details
+                const filiereDoc = await db.collection('filieres').doc(filiereId).get();
+                const filiere = { id: filiereDoc.id, ...filiereDoc.data() };
+                
+                // Check if already enrolled
+                const existingEnrollment = await db.collection('enrollments')
+                    .where('userId', '==', user.uid)
+                    .where('filiereId', '==', filiereId)
+                    .get();
+                
+                if (!existingEnrollment.empty) {
+                    const enrollment = existingEnrollment.docs[0].data();
+                    if (enrollment.paymentStatus === 'paid' || enrollment.paymentStatus === 'free') {
+                        alert('Vous êtes déjà inscrit à cette filière !');
+                        window.location.href = 'dashboard.html';
+                        return;
+                    }
+                }
+                
+                // Check if filiere requires payment
+                if (filiere.price && filiere.price > 0) {
+                    // Afficher la modal de choix de paiement
+                    showPaymentMethodModal({
+                        type: 'filiere',
+                        filiereId: filiere.id,
+                        filiereTitle: filiere.title,
+                        price: filiere.price,
+                        coursesCount: filiere.courses?.length || 0
+                    });
+                } else {
+                    // Free filiere - enroll directly
+                    await completeFiliereEnrollment(filiereId, filiere, user.uid, 'free');
+                    showPaymentSuccess(filiere.title, 0);
+                }
+                
+            } catch (error) {
+                console.error('Erreur inscription:', error);
+                alert('Erreur lors de l\'inscription. Veuillez réessayer.');
+            }
+        }
+        
+        // Redirect to Stripe Checkout
+        async function redirectToStripeCheckout(filiere, user) {
+            try {
+                // Show loading indicator
+                showPaymentLoader(true, 'Redirection vers Stripe...');
+                
+                // Convert HTG to USD (Stripe requires USD for most accounts)
+                const HTG_TO_USD_RATE = 130;
+                const priceInCents = Math.round((filiere.price / HTG_TO_USD_RATE) * 100); // Stripe uses cents
+                
+                // Create checkout session via Firebase Cloud Function
+                const functions = firebase.functions();
+                const createCheckoutSession = functions.httpsCallable('createStripeCheckoutSession');
+                
+                const result = await createCheckoutSession({
+                    type: 'filiere',
+                    filiereId: filiere.id,
+                    filiereTitle: filiere.title,
+                    price: filiere.price,
+                    priceInCents: priceInCents,
+                    userId: user.uid,
+                    userEmail: user.email,
+                    coursesCount: (filiere.courses || []).length,
+                    successUrl: window.location.origin + '/filiere-view.html?id=' + filiere.id + '&payment=success&session_id={CHECKOUT_SESSION_ID}',
+                    cancelUrl: window.location.origin + '/filiere-view.html?id=' + filiere.id + '&payment=cancelled'
+                });
+                
+                if (result.data && result.data.sessionId) {
+                    // Redirect to Stripe Checkout
+                    const { error } = await stripe.redirectToCheckout({
+                        sessionId: result.data.sessionId
+                    });
+                    
+                    if (error) {
+                        throw new Error(error.message);
+                    }
+                } else if (result.data && result.data.url) {
+                    // Direct URL redirect
+                    window.location.href = result.data.url;
+                } else {
+                    throw new Error('Erreur lors de la création de la session de paiement');
+                }
+                
+            } catch (error) {
+                console.error('Erreur Stripe Checkout:', error);
+                showPaymentLoader(false);
+                
+                // Show error with option to retry
+                showBeautifulPopup({
+                    type: 'error',
+                    title: 'Erreur de paiement',
+                    message: error.message || 'Impossible de créer la session de paiement. Veuillez réessayer.',
+                    buttonText: 'Réessayer'
+                });
+            }
+        }
+        
+        // Show/hide payment loader
+        function showPaymentLoader(show, message = 'Chargement...') {
+            let loader = document.getElementById('paymentLoader');
+            
+            if (show) {
+                if (!loader) {
+                    loader = document.createElement('div');
+                    loader.id = 'paymentLoader';
+                    loader.innerHTML = `
+                        <div class="loader-overlay">
+                            <div class="loader-content">
+                                <div class="loader-spinner"></div>
+                                <p class="loader-text">${message}</p>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Add loader styles
+                    if (!document.getElementById('loaderStyles')) {
+                        const styles = document.createElement('style');
+                        styles.id = 'loaderStyles';
+                        styles.textContent = `
+                            .loader-overlay {
+                                position: fixed;
+                                top: 0;
+                                left: 0;
+                                width: 100%;
+                                height: 100%;
+                                background: rgba(0,0,0,0.7);
+                                backdrop-filter: blur(5px);
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                z-index: 10000;
+                            }
+                            .loader-content {
+                                text-align: center;
+                                color: white;
+                            }
+                            .loader-spinner {
+                                width: 50px;
+                                height: 50px;
+                                border: 4px solid rgba(255,255,255,0.3);
+                                border-top-color: white;
+                                border-radius: 50%;
+                                animation: spin 1s linear infinite;
+                                margin: 0 auto 20px;
+                            }
+                            @keyframes spin {
+                                to { transform: rotate(360deg); }
+                            }
+                            .loader-text {
+                                font-size: 1.2rem;
+                                margin: 0;
+                            }
+                        `;
+                        document.head.appendChild(styles);
+                    }
+                    
+                    document.body.appendChild(loader);
+                }
+            } else {
+                if (loader) {
+                    loader.remove();
+                }
+            }
+        }
+        
+        // Complete enrollment after payment
+        async function completeFiliereEnrollment(filiereId, filiere, userId, paymentStatus) {
+            const db = firebase.firestore();
+            
+            console.log('Completing enrollment for filière:', filiere.title);
+            console.log('Courses in filière:', filiere.courses);
+            
+            // Extract course IDs from courses array
+            const courseIds = (filiere.courses || []).map(course => {
+                return typeof course === 'string' ? course : course.id;
+            }).filter(id => id);
+            
+            console.log('Course IDs extracted:', courseIds);
+            
+            // Check if already enrolled
+            const existingEnrollment = await db.collection('enrollments')
+                .where('userId', '==', userId)
+                .where('filiereId', '==', filiereId)
+                .get();
+            
+            if (!existingEnrollment.empty) {
+                // Update existing enrollment
+                const enrollmentDoc = existingEnrollment.docs[0];
+                await enrollmentDoc.ref.update({
+                    paymentStatus: paymentStatus,
+                    status: 'active',
+                    paidAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+            } else {
+                // Create new enrollment
+                await db.collection('enrollments').add({
+                    userId: userId,
+                    filiereId: filiereId,
+                    filiereTitle: filiere.title,
+                    type: 'filiere',
+                    courseIds: courseIds,
+                    enrolledAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    status: 'active',
+                    progress: 0,
+                    paymentStatus: paymentStatus
+                });
+            }
+            
+            // Enroll user in all courses of the filiere
+            if (courseIds.length > 0) {
+                const userRef = db.collection('users').doc(userId);
+                const userDoc = await userRef.get();
+                const userData = userDoc.data() || {};
+                const existingProgress = userData.progress || {};
+                
+                for (const courseId of courseIds) {
+                    if (!existingProgress[courseId]) {
+                        existingProgress[courseId] = {
+                            enrolled: true,
+                            enrolledAt: new Date(),
+                            completedLessons: [],
+                            percentage: 0,
+                            fromFiliere: filiereId
+                        };
+                    }
+                }
+                
+                await userRef.update({
+                    progress: existingProgress
+                });
+                
+                console.log('User enrolled in courses:', courseIds);
+            }
+        }
+        
+        // Show payment success popup
+        function showPaymentSuccess(filiereTitle, amount, filiereId) {
+            // Redirect to filiere-learn page
+            const redirectUrl = `filiere-learn.html?id=${filiereId}`;
+            const buttonText = 'Commencer la formation';
+            
+            const successDiv = document.createElement('div');
+            successDiv.id = 'paymentSuccessPopup';
+            successDiv.innerHTML = `
+                <div class="success-overlay">
+                    <div class="success-modal">
+                        <div class="success-icon">
+                            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                                <circle cx="40" cy="40" r="38" stroke="#10b981" stroke-width="4" fill="#ecfdf5"/>
+                                <path d="M24 42L34 52L56 28" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="checkmark"/>
+                            </svg>
+                        </div>
+                        <h2>${amount > 0 ? 'Paiement réussi !' : 'Inscription réussie !'}</h2>
+                        <p>Vous êtes maintenant inscrit à la filière <strong>${escapeHtml(filiereTitle)}</strong></p>
+                        ${amount > 0 ? `<p class="amount">${amount.toLocaleString()} HTG</p>` : ''}
+                        <button onclick="window.location.href='${redirectUrl}'" class="success-btn">
+                            ${buttonText}
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Add success styles
+            if (!document.getElementById('successStyles')) {
+                const styles = document.createElement('style');
+                styles.id = 'successStyles';
+                styles.textContent = `
+                    .success-overlay {
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background: rgba(0,0,0,0.6);
+                        backdrop-filter: blur(5px);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        z-index: 10001;
+                        animation: fadeIn 0.3s ease;
+                    }
+                    @keyframes fadeIn {
+                        from { opacity: 0; }
+                        to { opacity: 1; }
+                    }
+                    .success-modal {
+                        background: white;
+                        border-radius: 20px;
+                        padding: 40px;
+                        text-align: center;
+                        max-width: 400px;
+                        width: 90%;
+                        animation: scaleIn 0.4s ease;
+                    }
+                    @keyframes scaleIn {
+                        from { transform: scale(0.8); opacity: 0; }
+                        to { transform: scale(1); opacity: 1; }
+                    }
+                    .success-icon {
+                        margin-bottom: 20px;
+                    }
+                    .success-icon .checkmark {
+                        stroke-dasharray: 50;
+                        stroke-dashoffset: 50;
+                        animation: drawCheck 0.6s ease 0.3s forwards;
+                    }
+                    @keyframes drawCheck {
+                        to { stroke-dashoffset: 0; }
+                    }
+                    .success-modal h2 {
+                        color: #10b981;
+                        margin: 0 0 15px;
+                        font-size: 1.5rem;
+                    }
+                    .success-modal p {
+                        color: #475569;
+                        margin: 0 0 10px;
+                    }
+                    .success-modal .amount {
+                        font-size: 1.3rem;
+                        font-weight: 700;
+                        color: #3d6b5d;
+                        margin: 15px 0;
+                    }
+                    .success-btn {
+                        background: linear-gradient(135deg, #3d6b5d, #2d5a4d);
+                        color: white;
+                        border: none;
+                        padding: 15px 30px;
+                        border-radius: 12px;
+                        font-size: 1rem;
+                        font-weight: 600;
+                        cursor: pointer;
+                        margin-top: 10px;
+                        transition: all 0.3s;
+                    }
+                    .success-btn:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 5px 20px rgba(61,107,93,0.3);
+                    }
+                `;
+                document.head.appendChild(styles);
+            }
+            document.body.appendChild(successDiv);
+        }
+        
+        // Show course selector modal for filières with multiple courses
+        function showCourseSelector() {
+            // Get courses from the page (they're stored when rendered)
+            const courseItems = document.querySelectorAll('.course-item');
+            
+            const modal = document.createElement('div');
+            modal.id = 'courseSelectorModal';
+            modal.innerHTML = `
+                <div class="course-selector-overlay" onclick="closeCourseSelector()">
+                    <div class="course-selector-modal" onclick="event.stopPropagation()">
+                        <button class="close-btn" onclick="closeCourseSelector()">✕</button>
+                        <h2>📚 Choisir un cours</h2>
+                        <p>Sélectionnez le cours que vous souhaitez suivre :</p>
+                        <div class="course-selector-list" id="courseSelectorList"></div>
+                    </div>
+                </div>
+            `;
+            
+            // Add styles
+            if (!document.getElementById('courseSelectorStyles')) {
+                const styles = document.createElement('style');
+                styles.id = 'courseSelectorStyles';
+                styles.textContent = `
+                    .course-selector-overlay {
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background: rgba(0,0,0,0.6);
+                        backdrop-filter: blur(5px);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        z-index: 10000;
+                        animation: fadeIn 0.3s ease;
+                    }
+                    .course-selector-modal {
+                        background: white;
+                        border-radius: 20px;
+                        padding: 30px;
+                        width: 90%;
+                        max-width: 500px;
+                        max-height: 80vh;
+                        overflow-y: auto;
+                        position: relative;
+                    }
+                    .course-selector-modal h2 {
+                        margin: 0 0 10px;
+                        color: #1e293b;
+                    }
+                    .course-selector-modal p {
+                        color: #64748b;
+                        margin-bottom: 20px;
+                    }
+                    .course-selector-modal .close-btn {
+                        position: absolute;
+                        top: 15px;
+                        right: 15px;
+                        width: 32px;
+                        height: 32px;
+                        border: none;
+                        background: #f1f5f9;
+                        border-radius: 50%;
+                        font-size: 18px;
+                        cursor: pointer;
+                        color: #64748b;
+                    }
+                    .course-selector-list {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 12px;
+                    }
+                    .course-selector-item {
+                        display: flex;
+                        align-items: center;
+                        gap: 15px;
+                        padding: 15px;
+                        background: #f8fafc;
+                        border-radius: 12px;
+                        cursor: pointer;
+                        transition: all 0.2s;
+                        text-decoration: none;
+                        color: inherit;
+                    }
+                    .course-selector-item:hover {
+                        background: #e2e8f0;
+                        transform: translateX(5px);
+                    }
+                    .course-selector-number {
+                        width: 36px;
+                        height: 36px;
+                        background: linear-gradient(135deg, #3d6b5d, #2d5a4d);
+                        color: white;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-weight: 600;
+                        flex-shrink: 0;
+                    }
+                    .course-selector-info h4 {
+                        margin: 0 0 4px;
+                        color: #1e293b;
+                        font-size: 1rem;
+                    }
+                    .course-selector-info span {
+                        color: #64748b;
+                        font-size: 0.85rem;
+                    }
+                `;
+                document.head.appendChild(styles);
+            }
+            
+            document.body.appendChild(modal);
+            
+            // Populate courses from data attribute or page content
+            const listContainer = document.getElementById('courseSelectorList');
+            const courseData = window.currentFiliereCourses || [];
+            
+            courseData.forEach((course, index) => {
+                const courseId = typeof course === 'string' ? course : course.id;
+                const courseTitle = typeof course === 'string' ? `Cours ${index + 1}` : (course.title || `Cours ${index + 1}`);
+                const courseLevel = typeof course === 'string' ? '' : (course.level || '');
+                
+                const item = document.createElement('a');
+                item.href = `course-learn.html?id=${courseId}`;
+                item.className = 'course-selector-item';
+                item.innerHTML = `
+                    <div class="course-selector-number">${index + 1}</div>
+                    <div class="course-selector-info">
+                        <h4>${escapeHtml(courseTitle)}</h4>
+                        ${courseLevel ? `<span>${courseLevel}</span>` : ''}
+                    </div>
+                `;
+                listContainer.appendChild(item);
+            });
+        }
+        
+        function closeCourseSelector() {
+            const modal = document.getElementById('courseSelectorModal');
+            if (modal) modal.remove();
+        }
+        
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Redirect to dashboard based on user role
+        function redirectToDashboard() {
+            try {
+                const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+                
+                if (!isLoggedIn) {
+                    window.location.href = '/';
+                    return;
+                }
+                
+                const userRole = localStorage.getItem('userRole');
+                
+                if (userRole === 'admin') {
+                    window.location.href = '/dashboard-admin.html';
+                } else if (userRole === 'formateur' || userRole === 'instructor') {
+                    window.location.href = '/dashboard-formateur.html';
+                } else {
+                    window.location.href = '/dashboard.html';
+                }
+            } catch (e) {
+                window.location.href = '/';
+            }
+        }
+    </script>
+</body>
+</html>

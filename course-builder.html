@@ -1,0 +1,965 @@
+﻿<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eloquence - Constructeur de Cours</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" href="logo.jpeg">
+    <link rel="stylesheet" href="course-builder.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+</head>
+<body>
+    <!-- Header avec étapes -->
+    <header class="builder-header">
+        <div class="header-left">
+            <a href="#" class="back-btn" id="backBtn" onclick="goBackToDashboard(); return false;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Retour
+            </a>
+            <h1>Constructeur de cours</h1>
+        </div>
+        
+        <!-- Étapes -->
+        <div class="steps-container">
+            <div class="step active" data-step="1">
+                <span class="step-number">1</span>
+                <span class="step-label">Informations</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="2">
+                <span class="step-number">2</span>
+                <span class="step-label">Programme</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="3">
+                <span class="step-number">3</span>
+                <span class="step-label">Paramètres</span>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button type="button" class="btn-draft" onclick="saveDraft()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                    <polyline points="17 21 17 13 7 13 7 21"/>
+                    <polyline points="7 3 7 8 15 8"/>
+                </svg>
+                Enregistrer comme brouillon
+            </button>
+            <button type="button" class="btn-publish" onclick="publishCourse()">
+                Publier
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="builder-main">
+        <!-- ÉTAPE 1: Informations de base -->
+        <section class="step-content active" id="step1">
+            <div class="content-layout">
+                <!-- Colonne principale -->
+                <div class="main-column">
+                    <div class="form-card">
+                        <div class="form-group">
+                            <label>Titre <span class="required">*</span></label>
+                            <input type="text" id="courseTitle" placeholder="Nouveau cours" required>
+                            <small class="url-preview">URL: https://eloquencecommunication.com/cours/<span id="courseSlug">nouveau-cours</span></small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Description <span class="required">*</span></label>
+                            <div class="editor-toolbar">
+                                <button type="button" onclick="formatText('bold')"><b>B</b></button>
+                                <button type="button" onclick="formatText('italic')"><i>I</i></button>
+                                <button type="button" onclick="formatText('underline')"><u>U</u></button>
+                                <span class="separator"></span>
+                                <button type="button" onclick="formatText('insertUnorderedList')">?</button>
+                                <button type="button" onclick="formatText('insertOrderedList')">1.</button>
+                                <span class="separator"></span>
+                                <button type="button" onclick="formatText('justifyLeft')">?</button>
+                                <button type="button" onclick="formatText('justifyCenter')">?</button>
+                                <button type="button" onclick="formatText('justifyRight')">?</button>
+                            </div>
+                            <div id="courseDescription" class="rich-editor" contenteditable="true" placeholder="Décrivez votre cours..."></div>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <h3>Options</h3>
+                        <div class="options-tabs">
+                            <button type="button" class="tab-btn active" data-tab="general">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                                </svg>
+                                Général
+                            </button>
+                            <button type="button" class="tab-btn" data-tab="drip">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                                </svg>
+                                Contenu au goutte à goutte
+                            </button>
+                            <button type="button" class="tab-btn" data-tab="enrollment">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="8.5" cy="7" r="4"/>
+                                    <line x1="20" y1="8" x2="20" y2="14"/>
+                                    <line x1="23" y1="11" x2="17" y2="11"/>
+                                </svg>
+                                Inscription
+                            </button>
+                        </div>
+                        
+                        <!-- Tab Général -->
+                        <div class="tab-content active" id="tab-general">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Niveau de difficulté</label>
+                                    <select id="courseLevel">
+                                        <option value="debutant">Débutant</option>
+                                        <option value="intermediaire" selected>Intermédiaire</option>
+                                        <option value="avance">Avancé</option>
+                                        <option value="expert">Expert</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Durée estimée</label>
+                                    <input type="text" id="courseDuration" placeholder="Ex: 12 heures">
+                                </div>
+                            </div>
+                            
+                            <div class="toggle-group">
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <span class="toggle-label">Q&R</span>
+                                        <span class="toggle-hint">Permettre les questions/réponses</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="courseQA">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <span class="toggle-label">Certificat</span>
+                                        <span class="toggle-hint">Délivrer un certificat à la fin</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="courseCertificate" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Tab Drip Content -->
+                        <div class="tab-content" id="tab-drip">
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <span class="toggle-label">Activer le contenu au goutte à goutte</span>
+                                    <span class="toggle-hint">Débloquer le contenu progressivement</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="dripEnabled">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="drip-options" id="dripOptions" style="display:none;">
+                                <div class="form-group">
+                                    <label>Type de déblocage</label>
+                                    <select id="dripType" onchange="updateDripTypeOptions()">
+                                        <option value="schedule">Selon un calendrier</option>
+                                        <option value="completion">Après complétion du module précédent</option>
+                                        <option value="enrollment">Jours après inscription</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Options spécifiques selon le type -->
+                                <div id="dripScheduleInfo" class="drip-info-box" style="display:none;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="12" y1="16" x2="12" y2="12"/>
+                                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                                    </svg>
+                                    <p>Vous pourrez définir une date de déblocage pour chaque module dans l'étape Programme. Ajoutez vos modules puis configurez leur date de disponibilité.</p>
+                                </div>
+                                
+                                <div id="dripCompletionInfo" class="drip-info-box" style="display:none;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="12" y1="16" x2="12" y2="12"/>
+                                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                                    </svg>
+                                    <p>Chaque module sera automatiquement débloqué lorsque l'apprenant aura terminé toutes les leçons du module précédent. Le premier module est toujours accessible.</p>
+                                </div>
+                                
+                                <div id="dripEnrollmentInfo" class="drip-info-box" style="display:none;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="12" y1="16" x2="12" y2="12"/>
+                                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                                    </svg>
+                                    <p>Vous pourrez définir un délai en jours pour chaque module dans l'étape Programme. Les modules seront débloqués X jours après l'inscription de l'apprenant.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Tab Inscription -->
+                        <div class="tab-content" id="tab-enrollment">
+                            <div class="form-group">
+                                <label>Nombre maximum d'étudiants</label>
+                                <input type="number" id="maxStudents" placeholder="Illimité si vide">
+                            </div>
+                            <div class="form-group">
+                                <label>Date limite d'inscription</label>
+                                <input type="date" id="enrollmentDeadline">
+                            </div>
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <span class="toggle-label">Approbation requise</span>
+                                    <span class="toggle-hint">Approuver manuellement les inscriptions</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="requireApproval">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Colonne latérale -->
+                <div class="side-column">
+                    <div class="form-card">
+                        <h3>Visibilité</h3>
+                        <select id="courseVisibility">
+                            <option value="public">🌐 Public</option>
+                        </select>
+                        <small class="last-update">Dernière mise à jour: <span id="lastUpdate">-</span></small>
+                        
+                        <div class="schedule-section">
+                            <div class="toggle-item compact">
+                                <span class="toggle-label">Planifier</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="scheduleEnabled">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div id="scheduleOptions" style="display:none;">
+                                <input type="datetime-local" id="scheduleDate">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-card">
+                        <h3>Image mise en avant</h3>
+                        <div class="image-upload" id="featuredImageUpload">
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <polyline points="21 15 16 10 5 21"/>
+                                </svg>
+                                <button type="button" class="upload-btn" onclick="document.getElementById('featuredImage').click()">
+                                    Télécharger une image
+                                </button>
+                                <small>JPEG, PNG, GIF et WebP. Max 5 MB</small>
+                            </div>
+                            <div class="image-preview-container" id="imagePreviewContainer" style="display:none;">
+                                <img id="imagePreview" class="image-preview">
+                                <div class="image-actions">
+                                    <button type="button" class="btn-change-image" onclick="document.getElementById('featuredImage').click()">
+                                        ?? Changer
+                                    </button>
+                                    <button type="button" class="btn-remove-image" onclick="removeImage()">
+                                        ??? Supprimer
+                                    </button>
+                                </div>
+                            </div>
+                            <input type="file" id="featuredImage" accept="image/*" style="display:none;" onchange="previewImage(this)">
+                        </div>
+                    </div>
+                    
+                    <div class="form-card">
+                        <h3>Vidéo d'introduction</h3>
+                        <div class="video-input">
+                            <button type="button" class="add-video-btn" onclick="showVideoInput()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Ajouter depuis URL
+                            </button>
+                            <input type="url" id="introVideoUrl" 
+                                   placeholder="https://archive.org/details/..." 
+                                   pattern="https?://(www\.)?archive\.org/.*"
+                                   title="Entrez une URL archive.org valide (ex: https://archive.org/details/nom-video)"
+                                   style="display:none; min-width: 350px;">
+                        </div>
+                    </div>
+                    
+                    <div class="form-card">
+                        <h3>Tarification</h3>
+                        <div class="pricing-options">
+                            <label class="radio-option">
+                                <input type="radio" name="pricing" value="free" checked onchange="togglePricing()">
+                                <span class="radio-label">Gratuit</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="pricing" value="paid" onchange="togglePricing()">
+                                <span class="radio-label">Payant</span>
+                            </label>
+                        </div>
+                        <div id="priceInput" style="display:none;">
+                            <div class="price-field">
+                                <input type="number" id="coursePrice" placeholder="0" min="0" step="1">
+                                <span class="currency">HTG</span>
+                            </div>
+                            <div class="form-group" style="margin-top:10px;">
+                                <label>Prix promotionnel</label>
+                                <div class="price-field">
+                                    <input type="number" id="salePrice" placeholder="Optionnel" min="0" step="1">
+                                    <span class="currency">HTG</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-card">
+                        <h3>Catégories</h3>
+                        <div class="search-input">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <input type="text" id="categorySearch" placeholder="Rechercher" onkeyup="filterCategories()">
+                        </div>
+                        <div class="checkbox-list" id="categoryList">
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="category" value="communication">
+                                <span>Communication</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="category" value="leadership">
+                                <span>Leadership</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="category" value="ecriture">
+                                <span>Écriture professionnelle</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="category" value="vente">
+                                <span>Techniques de vente</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="category" value="management">
+                                <span>Management</span>
+                            </label>
+                            <label class="checkbox-option">
+                                <input type="checkbox" name="category" value="developpement">
+                                <span>Développement personnel</span>
+                            </label>
+                        </div>
+                        <button type="button" class="add-link" onclick="showAddCategory()">+ Ajouter une catégorie</button>
+                    </div>
+                    
+                    <div class="form-card">
+                        <h3>Étiquettes</h3>
+                        <div class="tags-input">
+                            <div class="tags-container" id="tagsContainer"></div>
+                            <input type="text" id="tagInput" placeholder="Ajouter des tags" onkeydown="addTag(event)">
+                        </div>
+                        <small>Appuyez sur Entrée pour ajouter</small>
+                    </div>
+                    
+                    <div class="form-card">
+                        <h3>Formateur</h3>
+                        <select id="courseFormateur">
+                            <option value="">Sélectionner un formateur...</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step-navigation">
+                <div></div>
+                <button type="button" class="btn-next" onclick="goToStep(2)">
+                    Suivant
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ÉTAPE 2: Programme -->
+        <section class="step-content" id="step2">
+            <div class="program-header">
+                <button type="button" class="back-link" onclick="goToStep(1)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                </button>
+                <h2>Programme</h2>
+            </div>
+            
+            <!-- État vide -->
+            <div class="program-empty" id="programEmpty">
+                <div class="empty-illustration">
+                    <svg width="180" height="140" viewBox="0 0 180 140">
+                        <!-- Nuages -->
+                        <ellipse cx="30" cy="110" rx="25" ry="12" fill="#d4e5f7"/>
+                        <ellipse cx="90" cy="115" rx="40" ry="15" fill="#c5daf0"/>
+                        <ellipse cx="150" cy="110" rx="25" ry="12" fill="#d4e5f7"/>
+                        <ellipse cx="60" cy="105" rx="20" ry="10" fill="#e0ecf7"/>
+                        <ellipse cx="120" cy="108" rx="20" ry="10" fill="#e0ecf7"/>
+                        
+                        <!-- Personnage principal (boîte) -->
+                        <rect x="55" y="45" width="70" height="50" rx="8" fill="#4285f4"/>
+                        <rect x="60" y="50" width="60" height="35" rx="5" fill="#ffcc00"/>
+                        <circle cx="75" cy="42" r="8" fill="white"/>
+                        <circle cx="105" cy="42" r="8" fill="white"/>
+                        <circle cx="75" cy="42" r="4" fill="#1a1a2e"/>
+                        <circle cx="105" cy="42" r="4" fill="#1a1a2e"/>
+                        <rect x="55" y="85" width="15" height="15" rx="3" fill="#4285f4"/>
+                        <rect x="110" y="85" width="15" height="15" rx="3" fill="#4285f4"/>
+                        
+                        <!-- Petit personnage -->
+                        <ellipse cx="145" cy="85" rx="15" ry="12" fill="#4285f4"/>
+                        <circle cx="140" cy="78" r="4" fill="white"/>
+                        <circle cx="150" cy="78" r="4" fill="white"/>
+                        <circle cx="140" cy="78" r="2" fill="#1a1a2e"/>
+                        <circle cx="150" cy="78" r="2" fill="#1a1a2e"/>
+                    </svg>
+                </div>
+                <h3>Commencez à construire votre cours!</h3>
+                <p>Ajoutez des Sujets, Leçons et Quiz pour démarrer.</p>
+                <button type="button" class="btn-add-topic" onclick="addTopic()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <line x1="12" y1="8" x2="12" y2="16"/>
+                        <line x1="8" y1="12" x2="16" y2="12"/>
+                    </svg>
+                    Ajouter un sujet
+                </button>
+            </div>
+            
+            <!-- Liste des sujets (visible quand il y a des sujets) -->
+            <div class="program-content" id="programContent" style="display:none;">
+                <div class="topics-list" id="topicsList">
+                    <!-- Les sujets seront ajoutés ici dynamiquement -->
+                </div>
+                
+                <button type="button" class="btn-add-topic-bottom" onclick="addTopic()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <line x1="12" y1="8" x2="12" y2="16"/>
+                        <line x1="8" y1="12" x2="16" y2="12"/>
+                    </svg>
+                    Ajouter un sujet
+                </button>
+            </div>
+            
+            <div class="step-navigation">
+                <button type="button" class="btn-prev" onclick="goToStep(1)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                    Précédent
+                </button>
+                <button type="button" class="btn-next" onclick="goToStep(3)">
+                    Suivant
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Modal Ajouter Sujet -->
+        <div class="modal" id="topicModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="topicModalTitle">Nouveau Sujet</h3>
+                    <button type="button" class="modal-close" onclick="closeTopicModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Titre du sujet <span class="required">*</span></label>
+                        <input type="text" id="topicTitle" placeholder="Ex: Introduction au cours">
+                    </div>
+                    <div class="form-group">
+                        <label>Description (optionnel)</label>
+                        <textarea id="topicDescription" rows="3" placeholder="Résumé du contenu de ce sujet..."></textarea>
+                    </div>
+                    
+                    <!-- Options de drip content pour ce module -->
+                    <div class="drip-module-settings" id="dripModuleSettings" style="display:none;">
+                        <div class="drip-settings-header">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="2">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                            </svg>
+                            <span>Paramètres de déblocage</span>
+                        </div>
+                        
+                        <!-- Option: Date de déblocage (type=schedule) -->
+                        <div class="form-group drip-schedule-option" id="dripScheduleOption" style="display:none;">
+                            <label>Date de déblocage</label>
+                            <input type="datetime-local" id="topicUnlockDate">
+                            <small class="form-hint">Le module sera accessible à partir de cette date</small>
+                        </div>
+                        
+                        <!-- Option: Délai après inscription (type=enrollment) -->
+                        <div class="form-group drip-enrollment-option" id="dripEnrollmentOption" style="display:none;">
+                            <label>Jours après inscription</label>
+                            <input type="number" id="topicUnlockDays" min="0" value="0" placeholder="0">
+                            <small class="form-hint">Le module sera accessible X jours après l'inscription (0 = immédiat)</small>
+                        </div>
+                        
+                        <!-- Option: Après complétion (type=completion) - info seulement -->
+                        <div class="drip-completion-option" id="dripCompletionOption" style="display:none;">
+                            <div class="drip-auto-info">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                                <span>Ce module sera automatiquement débloqué après complétion du module précédent</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeTopicModal()">Annuler</button>
+                    <button type="button" class="btn-primary" onclick="saveTopic()">Ajouter le sujet</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modal Ajouter Leçon -->
+        <div class="modal" id="lessonModal">
+            <div class="modal-content extra-large">
+                <div class="modal-header">
+                    <div class="modal-header-info">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                        <h3>Leçon</h3>
+                        <span class="modal-topic-name">| Topic: <span id="lessonTopicName">-</span></span>
+                    </div>
+                    <button type="button" class="modal-close" onclick="closeLessonModal()">&times;</button>
+                </div>
+                <div class="modal-body lesson-modal-body">
+                    <!-- Colonne principale -->
+                    <div class="lesson-main-column">
+                        <div class="form-group">
+                            <label>Nom <span class="ai-badge">?</span></label>
+                            <input type="text" id="lessonTitle" placeholder="Enter Lesson Name" class="lesson-name-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                Contenu
+                                <span class="editor-mode-links">
+                                    <a href="#" class="editor-link" onclick="setEditorMode('visual'); return false;">Éditeur</a>
+                                    <span class="ai-badge">?</span>
+                                </span>
+                            </label>
+                            <div class="content-toolbar">
+                                <button type="button" class="toolbar-btn" onclick="insertMedia()">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                                        <polyline points="21 15 16 10 5 21"/>
+                                    </svg>
+                                    Ajouter un média
+                                </button>
+                                <button type="button" class="toolbar-btn secondary" onclick="addH5PContent()">Add H5P Content</button>
+                                <div class="toolbar-spacer"></div>
+                                <div class="editor-view-toggle">
+                                    <button type="button" class="view-btn active" data-view="visual">Visuel</button>
+                                    <button type="button" class="view-btn" data-view="code">Code</button>
+                                </div>
+                            </div>
+                            <div class="editor-toolbar">
+                                <select class="toolbar-select">
+                                    <option>Paragraphe</option>
+                                    <option>Titre 1</option>
+                                    <option>Titre 2</option>
+                                    <option>Titre 3</option>
+                                </select>
+                                <span class="toolbar-separator"></span>
+                                <button type="button" onclick="formatText('bold')"><b>B</b></button>
+                                <button type="button" onclick="formatText('italic')"><i>I</i></button>
+                                <button type="button" onclick="formatText('underline')"><u>U</u></button>
+                                <span class="toolbar-separator"></span>
+                                <button type="button" onclick="formatText('insertUnorderedList')">?</button>
+                                <button type="button" onclick="formatText('insertOrderedList')">1.</button>
+                                <span class="toolbar-separator"></span>
+                                <button type="button" onclick="formatText('formatBlock', 'blockquote')">"</button>
+                                <span class="toolbar-separator"></span>
+                                <button type="button" onclick="formatText('justifyLeft')">?</button>
+                                <button type="button" onclick="formatText('justifyCenter')">?</button>
+                                <button type="button" onclick="formatText('justifyRight')">?</button>
+                                <span class="toolbar-separator"></span>
+                                <button type="button" onclick="insertLink()">??</button>
+                                <button type="button" onclick="removeLink()">?</button>
+                                <span class="toolbar-separator"></span>
+                                <button type="button" onclick="insertTable()">?</button>
+                                <button type="button" onclick="insertCode()">&lt;/&gt;</button>
+                            </div>
+                            <div id="lessonContentEditor" class="rich-editor lesson-editor" contenteditable="true"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Colonne latérale -->
+                    <div class="lesson-side-column">
+                        <div class="side-section">
+                            <h4>Featured Image</h4>
+                            <div class="lesson-image-upload" id="lessonImageUpload">
+                                <div class="upload-placeholder-small">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.5">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                                        <polyline points="21 15 16 10 5 21"/>
+                                    </svg>
+                                    <button type="button" class="upload-btn-small" onclick="document.getElementById('lessonFeaturedImage').click()">
+                                        Téléverser une image
+                                    </button>
+                                    <small>JPEG, PNG, GIF, and WebP formats, up to 1.5 GB</small>
+                                </div>
+                                <img id="lessonImagePreview" class="image-preview-small" style="display:none;">
+                                <input type="file" id="lessonFeaturedImage" accept="image/*" style="display:none;" onchange="previewLessonImage(this)">
+                            </div>
+                        </div>
+                        
+                        <div class="side-section">
+                            <h4>Vidéo</h4>
+                            <button type="button" class="add-url-btn" id="addVideoBtn" onclick="showLessonVideoInput()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                    <line x1="12" y1="8" x2="12" y2="16"/>
+                                    <line x1="8" y1="12" x2="16" y2="12"/>
+                                </svg>
+                                Add from URL
+                            </button>
+                            <input type="url" id="lessonVideoUrl" class="video-url-input" placeholder="https://youtube.com/... ou https://vimeo.com/..." style="display:none;">
+                        </div>
+                        
+                        <div class="side-section">
+                            <h4>Video Playback Time</h4>
+                            <div class="playback-time-inputs">
+                                <div class="time-input-group">
+                                    <input type="number" id="videoHours" value="0" min="0">
+                                    <span>heure</span>
+                                </div>
+                                <div class="time-input-group">
+                                    <input type="number" id="videoMinutes" value="0" min="0" max="59">
+                                    <span>min</span>
+                                </div>
+                                <div class="time-input-group">
+                                    <input type="number" id="videoSeconds" value="0" min="0" max="59">
+                                    <span>sec</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="side-section">
+                            <h4>Fichiers de l'exercice</h4>
+                            <button type="button" class="upload-attachment-btn" onclick="document.getElementById('lessonAttachments').click()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                                </svg>
+                                Upload Attachment
+                            </button>
+                            <input type="file" id="lessonAttachments" multiple style="display:none;" onchange="handleAttachments(this)">
+                            <div id="attachmentsList" class="attachments-list"></div>
+                        </div>
+                        
+                        <div class="side-section">
+                            <div class="lesson-preview-toggle">
+                                <span class="preview-label">
+                                    Lesson Preview
+                                    <span class="pro-badge">Pro</span>
+                                </span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="lessonFreePreview">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeLessonModal()">Annuler</button>
+                    <button type="button" class="btn-primary" onclick="saveLesson()">Ajouter la leçon</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modal Ajouter Quiz -->
+        <div class="modal" id="quizModal">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h3>Nouveau Quiz</h3>
+                    <button type="button" class="modal-close" onclick="closeQuizModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Titre du quiz <span class="required">*</span></label>
+                        <input type="text" id="quizTitle" placeholder="Ex: Quiz - Les bases de la communication">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Temps limite (minutes)</label>
+                            <input type="number" id="quizTimeLimit" placeholder="30" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Note de passage (%)</label>
+                            <input type="number" id="quizPassingScore" value="70" min="0" max="100">
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-questions" id="quizQuestions">
+                        <h4>Questions</h4>
+                        <div id="questionsList"></div>
+                        
+                        <!-- Sélecteur de type de question -->
+                        <div class="add-question-section">
+                            <span class="add-question-label">Ajouter une question :</span>
+                            <div class="question-type-buttons">
+                                <button type="button" class="btn-question-type" onclick="addQuestion('single')" title="Question à choix unique">
+                                    <span class="type-icon">?</span>
+                                    <span class="type-label">Choix unique</span>
+                                </button>
+                                <button type="button" class="btn-question-type" onclick="addQuestion('multiple')" title="Question à choix multiple">
+                                    <span class="type-icon">?</span>
+                                    <span class="type-label">Choix multiple</span>
+                                </button>
+                                <button type="button" class="btn-question-type" onclick="addQuestion('truefalse')" title="Question Vrai/Faux">
+                                    <span class="type-icon">??</span>
+                                    <span class="type-label">Vrai/Faux</span>
+                                </button>
+                                <button type="button" class="btn-question-type" onclick="addQuestion('short')" title="Question à réponse courte">
+                                    <span class="type-icon">?</span>
+                                    <span class="type-label">Réponse courte</span>
+                                </button>
+                                <button type="button" class="btn-question-type" onclick="addQuestion('fill')" title="Texte à trous">
+                                    <span class="type-icon">___</span>
+                                    <span class="type-label">Texte à trous</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeQuizModal()">Annuler</button>
+                    <button type="button" class="btn-primary" onclick="saveQuiz()">Ajouter le quiz</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÉTAPE 3: Paramètres additionnels -->
+        <section class="step-content" id="step3">
+            <div class="settings-container">
+                <div class="settings-header">
+                    <a href="#" class="back-link" onclick="goToStep(2); return false;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"/>
+                        </svg>
+                    </a>
+                    <h2>Additional</h2>
+                </div>
+                
+                <!-- Section Résumé -->
+                <div class="settings-section">
+                    <div class="section-title">Résumé</div>
+                    <p class="section-description">Provide essential course information to attract and inform potential students</p>
+                    
+                    <div class="form-group">
+                        <label>Que vais-je apprendre ?</label>
+                        <textarea id="courseBenefits" rows="4" placeholder="Define the key takeaways from this course (list one benefit per line)"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Public ciblé</label>
+                        <textarea id="courseAudience" rows="3" placeholder="Specify the target audience that will benefit the most from the course. (One Line Per target audience)"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Durée totale du cours</label>
+                        <div class="duration-inputs">
+                            <div class="duration-field">
+                                <input type="number" id="courseTotalHours" value="0" min="0">
+                                <span>heure(s)</span>
+                            </div>
+                            <div class="duration-field">
+                                <input type="number" id="courseTotalMinutes" value="0" min="0" max="59">
+                                <span>min(s)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Matériels inclus</label>
+                        <textarea id="courseMaterials" rows="4" placeholder="A list of assets you will be providing for the students in this course (One Per Line)"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Prérequis/Instructions</label>
+                        <textarea id="coursePrerequisites" rows="4" placeholder="Additional requirements or special instructions for the students (One Per Line)"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <div class="step-navigation">
+                    <button type="button" class="btn-prev" onclick="goToStep(2)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"/>
+                        </svg>
+                        Précédent
+                    </button>
+                    <button type="button" class="btn-publish" onclick="publishCourse()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13"/>
+                            <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+                        </svg>
+                        Publier le cours
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Insertion Média -->
+    <div class="modal" id="mediaModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Insérer un média</h3>
+                <button type="button" class="modal-close" onclick="closeMediaModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="media-tabs">
+                    <button type="button" class="media-tab-btn active" data-media-tab="upload" onclick="switchMediaTab('upload')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        Télécharger
+                    </button>
+                    <button type="button" class="media-tab-btn" data-media-tab="url" onclick="switchMediaTab('url')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                        URL externe
+                    </button>
+                    <button type="button" class="media-tab-btn" data-media-tab="library" onclick="switchMediaTab('library')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                        Bibliothèque
+                    </button>
+                </div>
+                
+                <!-- Tab Upload -->
+                <div class="media-tab-content active" id="media-tab-upload">
+                    <div class="media-upload-zone" id="mediaDropZone">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <p>Glissez-déposez vos fichiers ici</p>
+                        <span>ou</span>
+                        <button type="button" class="btn-browse" onclick="document.getElementById('mediaFileInput').click()">
+                            Parcourir les fichiers
+                        </button>
+                        <small>Images (JPG, PNG, GIF, WebP) ou Vidéos (MP4, WebM) - Max 50 MB</small>
+                        <input type="file" id="mediaFileInput" accept="image/*,video/*" style="display:none;" onchange="handleMediaUpload(this)">
+                    </div>
+                    <div class="media-preview-container" id="mediaPreviewContainer" style="display:none;">
+                        <div class="media-preview" id="mediaPreview"></div>
+                        <button type="button" class="btn-remove-media" onclick="removeMediaPreview()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                            Supprimer
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Tab URL -->
+                <div class="media-tab-content" id="media-tab-url">
+                    <div class="form-group">
+                        <label>URL de l'image ou vidéo</label>
+                        <input type="url" id="mediaUrl" placeholder="https://archive.org/details/nom-video ou image.jpg">
+                        <small>Formats supportés: Images (JPG, PNG, GIF, WebP), Archive.org</small>
+                    </div>
+                    <div class="url-preview" id="urlPreview" style="display:none;"></div>
+                    <button type="button" class="btn-preview-url" onclick="previewMediaUrl()">Prévisualiser</button>
+                </div>
+                
+                <!-- Tab Library -->
+                <div class="media-tab-content" id="media-tab-library">
+                    <div class="library-search">
+                        <input type="text" id="librarySearch" placeholder="Rechercher dans la bibliothèque...">
+                    </div>
+                    <div class="library-grid" id="libraryGrid">
+                        <p class="library-empty">Aucun média dans la bibliothèque</p>
+                    </div>
+                </div>
+                
+                <!-- Options d'insertion -->
+                <div class="media-options" id="mediaOptions" style="display:none;">
+                    <div class="form-group">
+                        <label>Texte alternatif (pour accessibilité)</label>
+                        <input type="text" id="mediaAltText" placeholder="Description de l'image">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Alignement</label>
+                            <select id="mediaAlignment">
+                                <option value="none">Aucun</option>
+                                <option value="left">Gauche</option>
+                                <option value="center" selected>Centre</option>
+                                <option value="right">Droite</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Taille</label>
+                            <select id="mediaSize">
+                                <option value="small">Petite (25%)</option>
+                                <option value="medium">Moyenne (50%)</option>
+                                <option value="large" selected>Grande (75%)</option>
+                                <option value="full">Pleine largeur</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeMediaModal()">Annuler</button>
+                <button type="button" class="btn-primary" id="insertMediaBtn" onclick="confirmInsertMedia()" disabled>Insérer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="course-builder.js"></script>
+</body>
+</html>

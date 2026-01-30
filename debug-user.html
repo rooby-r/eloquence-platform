@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Vérification Utilisateur</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2d5a47; }
+        h3 { color: #374151; margin-top: 20px; }
+        pre {
+            background: #1f2937;
+            color: #10b981;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+        .info {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .info.success { background: #d4edda; color: #155724; }
+        .info.warning { background: #fff3cd; color: #856404; }
+        .info.error { background: #f8d7da; color: #721c24; }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 5px;
+        }
+        .btn-primary { background: #2d5a47; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔍 Debug - Vérification Utilisateur</h1>
+        
+        <div id="userInfo" class="info warning">
+            Chargement...
+        </div>
+        
+        <h3>Actions</h3>
+        <button class="btn btn-primary" onclick="checkProgress()">Vérifier ma progression</button>
+        <button class="btn btn-danger" onclick="resetMyProgress()">Réinitialiser ma progression</button>
+        <button class="btn btn-danger" onclick="logout()">Se déconnecter</button>
+        
+        <div id="progressInfo"></div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script>
+        let currentUser = null;
+        
+        firebase.auth().onAuthStateChanged(async (user) => {
+            const userInfo = document.getElementById('userInfo');
+            
+            if (user) {
+                currentUser = user;
+                
+                // Charger les données utilisateur depuis Firestore
+                const db = firebase.firestore();
+                const userDoc = await db.collection('users').doc(user.uid).get();
+                const userData = userDoc.exists ? userDoc.data() : {};
+                
+                userInfo.className = 'info success';
+                userInfo.innerHTML = `
+                    <h3>✅ Connecté</h3>
+                    <p><strong>UID:</strong> ${user.uid}</p>
+                    <p><strong>Email:</strong> ${user.email}</p>
+                    <p><strong>Nom:</strong> ${userData.name || userData.displayName || 'Non défini'}</p>
+                    <p><strong>Rôle:</strong> ${userData.role || 'etudiant'}</p>
+                    <p><strong>Compte créé le:</strong> ${user.metadata.creationTime}</p>
+                    <p><strong>Dernière connexion:</strong> ${user.metadata.lastSignInTime}</p>
+                `;
+                
+            } else {
+                userInfo.className = 'info error';
+                userInfo.innerHTML = `
+                    <h3>❌ Non connecté</h3>
+                    <p>Veuillez vous connecter pour vérifier votre compte.</p>
+                    <a href="index.html">Se connecter</a>
+                `;
+            }
+        });
+        
+        async function checkProgress() {
+            if (!currentUser) {
+                alert('Veuillez vous connecter');
+                return;
+            }
+            
+            const progressInfo = document.getElementById('progressInfo');
+            progressInfo.innerHTML = '<p>Chargement...</p>';
+            
+            try {
+                const db = firebase.firestore();
+                
+                // 1. Vérifier la progression dans la collection users
+                const userDoc = await db.collection('users').doc(currentUser.uid).get();
+                const userData = userDoc.exists ? userDoc.data() : {};
+                const progress = userData.progress || {};
+                
+                let html = '<h3>📊 Progression trouvée</h3>';
+                
+                // Progression dans users/{uid}/progress
+                html += '<h4>1. Dans users/{uid}/progress :</h4>';
+                if (Object.keys(progress).length === 0) {
+                    html += '<p style="color:#10b981;">✅ Aucune progression (compte vierge)</p>';
+                } else {
+                    html += '<pre>' + JSON.stringify(progress, null, 2) + '</pre>';
+                }
+                
+                // 2. Vérifier la collection courseProgress
+                html += '<h4>2. Dans collection courseProgress :</h4>';
+                const courseProgressQuery = await db.collection('courseProgress')
+                    .where('userId', '==', currentUser.uid)
+                    .get();
+                
+                if (courseProgressQuery.empty) {
+                    // Essayer de chercher par préfixe d'ID
+                    const allCourseProgress = await db.collection('courseProgress').get();
+                    let found = [];
+                    allCourseProgress.forEach(doc => {
+                        if (doc.id.startsWith(currentUser.uid)) {
+                            found.push({ id: doc.id, ...doc.data() });
+                        }
+                    });
+                    
+                    if (found.length === 0) {
+                        html += '<p style="color:#10b981;">✅ Aucune entrée (compte vierge)</p>';
+                    } else {
+                        html += '<pre>' + JSON.stringify(found, null, 2) + '</pre>';
+                    }
+                } else {
+                    let courseProgressData = [];
+                    courseProgressQuery.forEach(doc => {
+                        courseProgressData.push({ id: doc.id, ...doc.data() });
+                    });
+                    html += '<pre>' + JSON.stringify(courseProgressData, null, 2) + '</pre>';
+                }
+                
+                // 3. Vérifier les inscriptions
+                html += '<h4>3. Inscriptions (enrollments) :</h4>';
+                const enrollmentsQuery = await db.collection('enrollments')
+                    .where('userId', '==', currentUser.uid)
+                    .get();
+                
+                if (enrollmentsQuery.empty) {
+                    html += '<p style="color:#10b981;">✅ Aucune inscription</p>';
+                } else {
+                    let enrollmentsData = [];
+                    enrollmentsQuery.forEach(doc => {
+                        enrollmentsData.push({ id: doc.id, ...doc.data() });
+                    });
+                    html += '<pre>' + JSON.stringify(enrollmentsData, null, 2) + '</pre>';
+                }
+                
+                // 4. Vérifier les certificats
+                html += '<h4>4. Certificats :</h4>';
+                const certsQuery = await db.collection('certificates')
+                    .where('userId', '==', currentUser.uid)
+                    .get();
+                
+                if (certsQuery.empty) {
+                    html += '<p style="color:#10b981;">✅ Aucun certificat</p>';
+                } else {
+                    let certsData = [];
+                    certsQuery.forEach(doc => {
+                        certsData.push({ id: doc.id, courseTitle: doc.data().courseTitle, issuedAt: doc.data().issuedAt });
+                    });
+                    html += '<pre>' + JSON.stringify(certsData, null, 2) + '</pre>';
+                }
+                
+                progressInfo.innerHTML = html;
+                
+            } catch (error) {
+                console.error('Erreur:', error);
+                progressInfo.innerHTML = '<p style="color:red;">Erreur: ' + error.message + '</p>';
+            }
+        }
+        
+        async function resetMyProgress() {
+            if (!currentUser) {
+                alert('Veuillez vous connecter');
+                return;
+            }
+            
+            if (!confirm('⚠️ Êtes-vous sûr de vouloir SUPPRIMER toute votre progression?\n\nCela supprimera:\n- Votre progression dans tous les cours\n- Vos quiz complétés\n- Vos certificats\n\nCette action est IRRÉVERSIBLE!')) {
+                return;
+            }
+            
+            try {
+                const db = firebase.firestore();
+                
+                // 1. Réinitialiser progress dans users
+                await db.collection('users').doc(currentUser.uid).update({
+                    progress: {},
+                    certificates: []
+                });
+                
+                // 2. Supprimer les entrées courseProgress
+                const courseProgressQuery = await db.collection('courseProgress').get();
+                const batch1 = db.batch();
+                courseProgressQuery.forEach(doc => {
+                    if (doc.id.startsWith(currentUser.uid)) {
+                        batch1.delete(doc.ref);
+                    }
+                });
+                await batch1.commit();
+                
+                // 3. Supprimer les inscriptions aux cours (garder les filières)
+                const enrollmentsQuery = await db.collection('enrollments')
+                    .where('userId', '==', currentUser.uid)
+                    .where('type', '==', 'course')
+                    .get();
+                const batch2 = db.batch();
+                enrollmentsQuery.forEach(doc => {
+                    batch2.delete(doc.ref);
+                });
+                await batch2.commit();
+                
+                // 4. Supprimer les certificats
+                const certsQuery = await db.collection('certificates')
+                    .where('userId', '==', currentUser.uid)
+                    .get();
+                const batch3 = db.batch();
+                certsQuery.forEach(doc => {
+                    batch3.delete(doc.ref);
+                });
+                await batch3.commit();
+                
+                alert('✅ Progression réinitialisée avec succès!\n\nVotre compte est maintenant vierge.');
+                checkProgress();
+                
+            } catch (error) {
+                console.error('Erreur:', error);
+                alert('Erreur: ' + error.message);
+            }
+        }
+        
+        function logout() {
+            firebase.auth().signOut().then(() => {
+                alert('Déconnecté');
+                window.location.reload();
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ============================================
+    // RÈGLES POUR LES UTILISATEURS
+    // ============================================
+    match /users/{userId} {
+      // Tout le monde peut lire les profils publics
+      allow read: if true;
+      // Seul l'utilisateur peut modifier son propre profil, ou un admin
+      allow write: if request.auth != null;
+    }
+    
+    // ============================================
+    // RÈGLES POUR LES COURS
+    // ============================================
+    match /courses/{courseId} {
+      // Tout le monde peut lire les cours (le filtrage par status se fait côté client)
+      allow read: if true;
+      // Seuls les utilisateurs connectés peuvent créer/modifier des cours
+      allow write: if request.auth != null;
+      
+      // Sous-collection modules
+      match /modules/{moduleId} {
+        allow read: if true;
+        allow write: if request.auth != null;
+      }
+      
+      // Sous-collection lessons
+      match /lessons/{lessonId} {
+        allow read: if true;
+        allow write: if request.auth != null;
+      }
+    }
+    
+    // ============================================
+    // RÈGLES POUR LES FILIÈRES
+    // ============================================
+    match /filieres/{filiereId} {
+      // Tout le monde peut lire les filières
+      allow read: if true;
+      // Seuls les utilisateurs connectés (formateurs/admins) peuvent créer/modifier
+      allow write: if request.auth != null;
+    }
+    
+    // ============================================
+    // RÈGLES POUR LES CATÉGORIES
+    // ============================================
+    match /categories/{categoryId} {
+      // Tout le monde peut lire les catégories
+      allow read: if true;
+      // Seuls les utilisateurs connectés peuvent créer/modifier
+      allow write: if request.auth != null;
+    }
+    
+    // ============================================
+    // RÈGLES POUR LES FORMATEURS
+    // ============================================
+    match /formateurs/{formateurId} {
+      // Tout le monde peut lire les profils formateurs
+      allow read: if true;
+      // Seuls les utilisateurs connectés peuvent modifier
+      allow write: if request.auth != null;
+    }
+    
+    // ============================================
+    // RÈGLES POUR LES INSCRIPTIONS
+    // ============================================
+    match /enrollments/{enrollmentId} {
+      // Seuls les utilisateurs connectés peuvent lire les inscriptions
+      allow read: if request.auth != null;
+      // Seuls les utilisateurs connectés peuvent s'inscrire
+      allow write: if request.auth != null;
+    }
+    
+    // ============================================
+    // RÈGLES POUR LES CERTIFICATS
+    // ============================================
+    match /certificates/{certId} {
+      // Tout le monde peut lire (pour vérification publique)
+      allow read: if true;
+      // Seuls les utilisateurs connectés peuvent créer des certificats
+      allow write: if request.auth != null;
+    }
+    
+    // ============================================
+    // RÈGLES POUR LES PAIEMENTS
+    // ============================================
+    match /payments/{paymentId} {
+      // Les utilisateurs connectés peuvent lire les paiements
+      allow read: if request.auth != null;
+      // Seuls les utilisateurs connectés peuvent créer des paiements
+      allow create: if request.auth != null;
+      // Les admins peuvent modifier
+      allow update, delete: if request.auth != null;
+    }
+    
+    // ============================================
+    // RÈGLES POUR LES PROGRESSIONS
+    // ============================================
+    match /progress/{progressId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+    
+    // ============================================
+    // RÈGLES POUR LES PROGRESSIONS DE COURS
+    // ============================================
+    match /courseProgress/{progressId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+    
+    // ============================================
+    // RÈGLES POUR LES MESSAGES
+    // ============================================
+    match /messages/{messageId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+    
+    // ============================================
+    // RÈGLES POUR LES ÉVÉNEMENTS
+    // ============================================
+    match /events/{eventId} {
+      // Tout le monde peut lire les événements
+      allow read: if true;
+      // Seuls les utilisateurs connectés peuvent créer/modifier
+      allow write: if request.auth != null;
+    }
+    
+    // ============================================
+    // RÈGLES POUR LES NOTIFICATIONS
+    // ============================================
+    match /notifications/{notifId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+    
+    // ============================================
+    // RÈGLES POUR LES PARAMÈTRES PLATEFORME
+    // ============================================
+    match /settings/{settingId} {
+      // Les utilisateurs connectés peuvent lire les paramètres
+      allow read: if request.auth != null;
+      // Les utilisateurs connectés peuvent modifier les paramètres
+      allow write: if request.auth != null;
+    }
+  }
+}

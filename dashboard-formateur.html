@@ -1,0 +1,803 @@
+﻿<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eloquence - Espace Formateur</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" href="logo.jpeg">
+    <link rel="stylesheet" href="dashboard-formateur.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="/dashboard-formateur.html" class="sidebar-header" style="text-decoration: none; color: inherit; cursor: pointer;">
+            <img src="logo.jpeg" alt="Logo" class="sidebar-logo">
+            <h2>Eloquence</h2>
+            <span class="role-badge">Formateur</span>
+        </a>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Tableau de bord</span>
+            </a>
+            <a href="#" class="nav-item" data-section="mes-cours">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <span>Mes Cours</span>
+            </a>
+            <a href="#" class="nav-item" data-section="mes-filieres">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Mes Filières</span>
+            </a>
+            <a href="#" class="nav-item" data-section="etudiants">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span>Mes Étudiants</span>
+                <span class="badge" id="studentsBadge">0</span>
+            </a>
+            <a href="#" class="nav-item" data-section="statistiques">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span>Statistiques</span>
+            </a>
+            <a href="#" class="nav-item" data-section="questions">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Questions Q&R</span>
+                <span class="badge" id="questionsBadge">0</span>
+            </a>
+            <a href="#" class="nav-item" data-section="messages">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Messages</span>
+                <span class="badge" id="messagesBadge">0</span>
+            </a>
+            <a href="#" class="nav-item" data-section="revenus">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                <span>Revenus</span>
+            </a>
+            <a href="#" class="nav-item" data-section="parametres">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>Paramètres</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item" id="logoutBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Déconnexion</span>
+            </a>
+        </div>
+    </aside>
+    
+    <!-- Overlay pour sidebar mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="search-box" id="globalSearchBox">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="globalSearchInput" placeholder="Rechercher un étudiant, cours..." autocomplete="off">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="notification-wrapper">
+                    <button class="icon-btn notification-btn" id="notificationBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="notification-dot" id="notificationDot" style="display: none;"></span>
+                        <span class="notification-count" id="notificationCount" style="display: none;">0</span>
+                    </button>
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h4>Notifications</h4>
+                            <button class="mark-all-read" id="markAllReadBtn">Tout marquer comme lu</button>
+                        </div>
+                        <div class="notification-list" id="notificationList">
+                            <div class="notification-empty">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5">
+                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                                </svg>
+                                <p>Aucune notification</p>
+                            </div>
+                        </div>
+                        <div class="notification-footer">
+                            <a href="#" id="viewAllNotifications">Voir toutes les notifications</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">F</div>
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Formateur</span>
+                        <span class="user-role">Formateur Expert</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="welcome-banner formateur">
+                <div class="welcome-text">
+                    <h1>Bienvenue, <span id="welcomeName">Formateur</span> 👨‍🏫</h1>
+                    <p>Gérez vos cours et suivez la progression de vos étudiants</p>
+                </div>
+                <div class="welcome-stats">
+                    <div class="quick-stat">
+                        <span class="stat-number" id="quickCoursesCount">0</span>
+                        <span class="stat-label">Cours actifs</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number" id="quickStudentsCount">0</span>
+                        <span class="stat-label">Étudiants</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number" id="quickRating">0</span>
+                        <span class="stat-label">Note moyenne</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-details">
+                        <span class="stat-value" id="statStudentsCount">0</span>
+                        <span class="stat-title">Étudiants inscrits</span>
+                        <span class="stat-change positive" id="statStudentsChange"></span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-details">
+                        <span class="stat-value" id="statCoursesCount">0</span>
+                        <span class="stat-title">Cours publiés</span>
+                        <span class="stat-change" id="statDraftCount"></span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <div class="stat-details">
+                        <span class="stat-value" id="statRating">0</span>
+                        <span class="stat-title">Note moyenne</span>
+                        <span class="stat-change positive" id="statRatingChange"></span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-details">
+                        <span class="stat-value" id="statRevenue">0 HTG</span>
+                        <span class="stat-title">Revenus ce mois</span>
+                        <span class="stat-change positive" id="statRevenueChange"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity & Quick Actions -->
+            <div class="dashboard-grid">
+                <div class="card recent-activity">
+                    <div class="card-header">
+                        <h3>Activité récente</h3>
+                        <a href="#" class="see-all">Voir tout</a>
+                    </div>
+                    <div class="activity-list" id="activityList">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <div class="loading-spinner"></div>
+                            </div>
+                            <div class="activity-content">
+                                <p>Chargement des activités...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card quick-actions">
+                    <div class="card-header">
+                        <h3>Actions rapides</h3>
+                    </div>
+                    <div class="actions-grid">
+                        <button class="action-btn" onclick="window.location.href = '/course-builder.html'">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            <span>Nouveau cours</span>
+                        </button>
+                        <button class="action-btn" onclick="window.location.href = '/filiere-builder.html'">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                                <line x1="12" y1="11" x2="12" y2="17"></line>
+                                <line x1="9" y1="14" x2="15" y2="14"></line>
+                            </svg>
+                            <span>Nouvelle filière</span>
+                        </button>
+                        <button class="action-btn" onclick="navigateToSection('messages')">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            <span>Envoyer message</span>
+                        </button>
+                        <button class="action-btn" onclick="navigateToSection('questions')">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                <path d="M12 8v4m0 4h.01"></path>
+                            </svg>
+                            <span>Voir Q&R</span>
+                        </button>
+                        <button class="action-btn" onclick="navigateToSection('statistiques')">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                            <span>Voir rapports</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mes Cours Section -->
+        <section id="mes-cours" class="content-section">
+            <div class="section-header">
+                <div class="section-title-with-back">
+                    <button class="btn-back" onclick="navigateToSection('dashboard')" title="Retour au tableau de bord">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <h2>Mes Cours</h2>
+                </div>
+                <button class="btn-primary" onclick="window.location.href = '/course-builder.html'">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Créer un cours
+                </button>
+            </div>
+
+            <div class="courses-tabs">
+                <button class="tab-btn active" data-tab="published" id="tabPublished">Publiés (0)</button>
+                <button class="tab-btn" data-tab="draft" id="tabDraft">Brouillons (0)</button>
+                <button class="tab-btn" data-tab="archived" id="tabArchived">Archivés (0)</button>
+            </div>
+
+            <div class="courses-list" id="coursesListContainer">
+                <div style="text-align:center;padding:40px;color:#666;">
+                    Chargement des cours...
+                </div>
+            </div>
+        </section>
+
+        <!-- Mes Filières Section -->
+        <section id="mes-filieres" class="content-section">
+            <div class="section-header">
+                <div class="section-title-with-back">
+                    <button class="btn-back" onclick="navigateToSection('dashboard')" title="Retour au tableau de bord">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <h2>Mes Filières</h2>
+                </div>
+                <button class="btn-primary" onclick="window.location.href = '/filiere-builder.html'">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Créer une filière
+                </button>
+            </div>
+
+            <div class="courses-tabs">
+                <button class="tab-btn active" data-tab="published" id="tabFilieresPublished">Publiées (0)</button>
+                <button class="tab-btn" data-tab="draft" id="tabFilieresDraft">Brouillons (0)</button>
+            </div>
+
+            <div class="filieres-list" id="filieresListContainer">
+                <div style="text-align:center;padding:40px;color:#666;">
+                    Chargement des filières...
+                </div>
+            </div>
+        </section>
+
+        <!-- Étudiants Section -->
+        <section id="etudiants" class="content-section">
+            <div class="section-header">
+                <div class="section-title-with-back">
+                    <button class="btn-back" onclick="navigateToSection('dashboard')" title="Retour au tableau de bord">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <h2>Mes Étudiants</h2>
+                </div>
+                <div class="filter-group">
+                    <select class="filter-select" id="studentsCourseFilter" onchange="filterStudentsByCourse()">
+                        <option value="all">Tous les cours</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="students-table-container">
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>Étudiant</th>
+                            <th>Cours</th>
+                            <th>Progression</th>
+                            <th>Dernière activité</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <tr>
+                            <td colspan="5" style="text-align:center;padding:40px;">
+                                Chargement des étudiants...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Statistiques Section -->
+        <section id="statistiques" class="content-section">
+            <div class="section-header">
+                <div class="section-title-with-back">
+                    <button class="btn-back" onclick="navigateToSection('dashboard')" title="Retour au tableau de bord">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <h2>Statistiques</h2>
+                </div>
+                <div class="date-filter">
+                    <select class="filter-select">
+                        <option value="7">7 derniers jours</option>
+                        <option value="30" selected>30 derniers jours</option>
+                        <option value="90">3 derniers mois</option>
+                        <option value="365">Cette année</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="stats-overview">
+                <div class="stat-box">
+                    <h4>Vues totales</h4>
+                    <span class="big-number" id="statTotalViews">0</span>
+                    <span class="trend" id="statViewsTrend">Chargement...</span>
+                </div>
+                <div class="stat-box">
+                    <h4>Nouvelles inscriptions</h4>
+                    <span class="big-number" id="statNewEnrollments">0</span>
+                    <span class="trend" id="statEnrollmentsTrend">Chargement...</span>
+                </div>
+                <div class="stat-box">
+                    <h4>Taux de complétion</h4>
+                    <span class="big-number" id="statCompletionRate">0%</span>
+                    <span class="trend" id="statCompletionTrend">Chargement...</span>
+                </div>
+                <div class="stat-box">
+                    <h4>Note moyenne</h4>
+                    <span class="big-number" id="statAverageRating">0/5</span>
+                    <span class="trend" id="statRatingTrend">Chargement...</span>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h4>Inscriptions par cours</h4>
+                    <div class="bar-chart" id="enrollmentsChart">
+                        <div class="loading-chart">Chargement des données...</div>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h4>Avis récents</h4>
+                    <div class="reviews-list" id="recentReviews">
+                        <div class="loading-reviews">Chargement des avis...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Questions Q&R Section -->
+        <section id="questions" class="content-section">
+            <div class="section-header">
+                <div class="section-title-with-back">
+                    <button class="btn-back" onclick="navigateToSection('dashboard')" title="Retour au tableau de bord">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <h2>Questions & Réponses</h2>
+                </div>
+                <div class="questions-filters">
+                    <select id="questionFilter" onchange="filterQuestions()">
+                        <option value="all">Toutes les questions</option>
+                        <option value="pending">En attente</option>
+                        <option value="answered">Répondues</option>
+                    </select>
+                    <select id="courseFilter" onchange="filterQuestions()">
+                        <option value="all">Tous les cours</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="questions-stats">
+                <div class="stat-card">
+                    <div class="stat-icon pending">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="pendingQuestionsCount">0</span>
+                        <span class="stat-label">En attente</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon answered">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="answeredQuestionsCount">0</span>
+                        <span class="stat-label">Répondues</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon total">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalQuestionsCount">0</span>
+                        <span class="stat-label">Total</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="questions-list" id="questionsList">
+                <div class="loading">
+                    <p>Chargement des questions...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Messages Section -->
+        <section id="messages" class="content-section">
+            <div class="section-header">
+                <div class="section-title-with-back">
+                    <button class="btn-back" onclick="navigateToSection('dashboard')" title="Retour au tableau de bord">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <h2>Messages</h2>
+                </div>
+                <button class="btn-primary" onclick="openNewMessageModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Nouveau message
+                </button>
+            </div>
+
+            <div class="messages-container">
+                <!-- Les onglets seront ajoutés dynamiquement par JavaScript -->
+                <div class="messages-list" id="messagesList">
+                    <div class="loading-messages">
+                        <svg class="spin" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom: 10px;">
+                            <circle cx="12" cy="12" r="10" stroke-dasharray="32" stroke-dashoffset="12"></circle>
+                        </svg>
+                        <p>Chargement des messages...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Revenus Section -->
+        <section id="revenus" class="content-section">
+            <div class="section-header">
+                <div class="section-title-with-back">
+                    <button class="btn-back" onclick="navigateToSection('dashboard')" title="Retour au tableau de bord">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <h2>Mes Revenus</h2>
+                </div>
+                <button class="btn-secondary" onclick="exportRevenus()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Exporter
+                </button>
+            </div>
+
+            <div class="revenue-overview">
+                <div class="revenue-card main">
+                    <h4>Solde disponible</h4>
+                    <span class="revenue-amount" id="revenueSolde">0.00 HTG</span>
+                    <button class="btn-primary" onclick="demanderVirement()">Demander un virement</button>
+                </div>
+                <div class="revenue-card">
+                    <h4>Ce mois</h4>
+                    <span class="revenue-amount" id="revenueMois">0.00 HTG</span>
+                    <span class="revenue-detail" id="revenueVentesMois">0 ventes</span>
+                </div>
+                <div class="revenue-card">
+                    <h4>En attente</h4>
+                    <span class="revenue-amount" id="revenueAttente">0.00 HTG</span>
+                    <span class="revenue-detail" id="revenueVentesAttente">0 ventes en cours</span>
+                </div>
+            </div>
+
+            <div class="transactions-card">
+                <h4>Historique des transactions</h4>
+                <table class="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Étudiant</th>
+                            <th>Montant</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTableBody">
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 40px; color: #666;">
+                                Chargement des transactions...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Paramètres Section -->
+        <section id="parametres" class="content-section">
+            <div class="section-header">
+                <div class="section-title-with-back">
+                    <button class="btn-back" onclick="navigateToSection('dashboard')" title="Retour au tableau de bord">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <h2>Paramètres</h2>
+                </div>
+                <span class="settings-save-status" id="settingsSaveStatus"></span>
+            </div>
+
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <h3>Profil formateur</h3>
+                    <form class="settings-form" id="profileForm" onsubmit="saveProfileSettings(event)">
+                        <div class="form-group">
+                            <label>Nom complet</label>
+                            <input type="text" id="settingsName" value="" placeholder="Votre nom complet">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="settingsEmail" value="" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Spécialité</label>
+                            <input type="text" id="settingsSpeciality" placeholder="Votre domaine d'expertise">
+                        </div>
+                        <div class="form-group">
+                            <label>Bio</label>
+                            <textarea id="settingsBio" rows="4" placeholder="Présentez-vous à vos étudiants..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Téléphone</label>
+                            <input type="tel" id="settingsPhone" placeholder="+509 XXXX XXXX">
+                        </div>
+                        <button type="submit" class="save-btn">Sauvegarder</button>
+                    </form>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Informations de paiement</h3>
+                    <form class="settings-form" id="paymentForm" onsubmit="savePaymentSettings(event)">
+                        <div class="form-group">
+                            <label>IBAN / Numéro de compte</label>
+                            <input type="text" id="settingsIban" placeholder="FR76 XXXX XXXX XXXX XXXX XXXX XXX">
+                        </div>
+                        <div class="form-group">
+                            <label>Titulaire du compte</label>
+                            <input type="text" id="settingsAccountHolder" placeholder="Nom sur le compte bancaire">
+                        </div>
+                        <div class="form-group">
+                            <label>Banque</label>
+                            <input type="text" id="settingsBank" placeholder="Nom de la banque">
+                        </div>
+                        <button type="submit" class="save-btn">Mettre à jour</button>
+                    </form>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Notifications</h3>
+                    <div class="toggle-list">
+                        <label class="toggle-item">
+                            <span>Nouvelle inscription</span>
+                            <input type="checkbox" id="notifEnrollment" checked onchange="saveNotificationSettings()">
+                            <span class="toggle"></span>
+                        </label>
+                        <label class="toggle-item">
+                            <span>Nouveau message</span>
+                            <input type="checkbox" id="notifMessage" checked onchange="saveNotificationSettings()">
+                            <span class="toggle"></span>
+                        </label>
+                        <label class="toggle-item">
+                            <span>Nouvel avis</span>
+                            <input type="checkbox" id="notifReview" checked onchange="saveNotificationSettings()">
+                            <span class="toggle"></span>
+                        </label>
+                        <label class="toggle-item">
+                            <span>Paiement reçu</span>
+                            <input type="checkbox" id="notifPayment" checked onchange="saveNotificationSettings()">
+                            <span class="toggle"></span>
+                        </label>
+                        <label class="toggle-item">
+                            <span>Nouvelle question Q&R</span>
+                            <input type="checkbox" id="notifQuestion" checked onchange="saveNotificationSettings()">
+                            <span class="toggle"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Nouveau Cours -->
+    <div id="newCourseModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="closeNewCourseModal()">&times;</span>
+            <h2>Créer un nouveau cours</h2>
+            <form class="course-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Titre du cours *</label>
+                        <input type="text" placeholder="Ex: Maîtriser la prise de parole" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Catégorie *</label>
+                        <select required>
+                            <option value="">Sélectionner...</option>
+                            <option value="communication">Communication</option>
+                            <option value="management">Management</option>
+                            <option value="redaction">Rédaction</option>
+                            <option value="digital">Digital</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea rows="4" placeholder="Décrivez ce que les étudiants apprendront..." required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Niveau</label>
+                        <select>
+                            <option value="debutant">Débutant</option>
+                            <option value="intermediaire">Intermédiaire</option>
+                            <option value="avance">Avancé</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Prix (HTG)</label>
+                        <input type="number" placeholder="0 pour gratuit" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Durée estimée</label>
+                        <input type="text" placeholder="Ex: 12 heures">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Image de couverture</label>
+                    <div class="file-upload">
+                        <input type="file" accept="image/*">
+                        <span>Glissez une image ou cliquez pour sélectionner</span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeNewCourseModal()">Annuler</button>
+                    <button type="button" class="btn-secondary">Sauvegarder en brouillon</button>
+                    <button type="submit" class="btn-primary">Créer et publier</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="dashboard-formateur.js"></script>
+</body>
+</html>

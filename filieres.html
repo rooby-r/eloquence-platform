@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filières & Programmes - Eloquence</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" href="logo.jpeg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    <style>
+        /* Page Filières Styles */
+        .filieres-page {
+            min-height: 100vh;
+        }
+        
+        .filieres-hero {
+            background: linear-gradient(135deg, #5d5033 0%, #3d6b5d 50%, #2d4a3e 100%);
+            padding: 120px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .filieres-hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(244, 208, 77, 0.1);
+            border-radius: 50%;
+            top: -200px;
+            right: -100px;
+        }
+        
+        .filieres-hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -50px;
+        }
+        
+        .filieres-hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .filieres-hero h1 span {
+            color: #f4d04d;
+        }
+        
+        .filieres-hero p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb a:hover {
+            color: #f4d04d;
+        }
+        
+        .breadcrumb span {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .breadcrumb .current {
+            color: #f4d04d;
+            font-weight: 600;
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            background: white;
+            padding: 30px;
+            margin-top: -40px;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 900px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: space-around;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #5d5033, #3d6b5d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Main Content */
+        .filieres-content {
+            padding: 80px 20px;
+            background: #f5f0e8;
+        }
+        
+        .content-section {
+            max-width: 1200px;
+            margin: 0 auto 80px;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 38px;
+            font-weight: 800;
+            color: #2d2416;
+            margin-bottom: 15px;
+        }
+        
+        .section-header h2 .accent {
+            color: #3d6b5d;
+        }
+        
+        .section-header p {
+            font-size: 18px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Filières Cards - Large */
+        .filieres-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .filiere-card-large {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        
+        .filiere-card-large:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.18);
+        }
+        
+        .filiere-card-header {
+            padding: 40px 30px 30px;
+            background: var(--card-gradient);
+            position: relative;
+        }
+        
+        .filiere-card-header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: inherit;
+            clip-path: ellipse(60% 100% at 50% 0%);
+        }
+        
+        .filiere-icon-large {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .filiere-icon-large svg {
+            width: 40px;
+            height: 40px;
+            stroke: white;
+        }
+        
+        .filiere-card-header h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .filiere-type {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .filiere-card-body {
+            padding: 40px 30px 30px;
+        }
+        
+        .filiere-card-body p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+        
+        .filiere-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 25px 0;
+        }
+        
+        .filiere-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            color: #444;
+            font-size: 14px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .filiere-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .filiere-features li svg {
+            width: 20px;
+            height: 20px;
+            stroke: #3d6b5d;
+            flex-shrink: 0;
+        }
+        
+        .btn-filiere {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #5d5033, #3d6b5d);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .btn-filiere:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(93, 80, 51, 0.3);
+        }
+        
+        /* Cours Section */
+        .cours-section {
+            background: white;
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+        }
+        
+        .cours-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+            justify-content: center;
+        }
+        
+        .cours-category-btn {
+            padding: 12px 24px;
+            background: #f5f0e8;
+            border: 2px solid transparent;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #5d5033;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .cours-category-btn:hover,
+        .cours-category-btn.active {
+            background: linear-gradient(135deg, #5d5033, #3d6b5d);
+            color: white;
+        }
+        
+        .cours-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .cours-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            background: #f8f6f2;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .cours-card:hover {
+            background: white;
+            border-color: #3d6b5d;
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cours-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #5d5033, #3d6b5d);
+            color: white;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        
+        .cours-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2d2416;
+            margin-bottom: 5px;
+        }
+        
+        .cours-info span {
+            font-size: 13px;
+            color: #888;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #5d5033 0%, #3d6b5d 100%);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(244, 208, 77, 0.1);
+            border-radius: 50%;
+            top: -150px;
+            left: -100px;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .cta-content h2 {
+            font-size: 38px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .cta-content p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 36px;
+            background: #f4d04d;
+            color: #5d5033;
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(244, 208, 77, 0.4);
+        }
+        
+        .btn-cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 36px;
+            background: transparent;
+            color: white;
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-cta-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .filieres-hero {
+                padding: 100px 20px 60px;
+            }
+            
+            .filieres-hero h1 {
+                font-size: 32px;
+            }
+            
+            .filieres-hero p {
+                font-size: 16px;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+                gap: 25px;
+                margin-top: -30px;
+                margin-left: 20px;
+                margin-right: 20px;
+            }
+            
+            .stat-number {
+                font-size: 32px;
+            }
+            
+            .filieres-content {
+                padding: 50px 15px;
+            }
+            
+            .section-header h2 {
+                font-size: 28px;
+            }
+            
+            .filieres-showcase {
+                grid-template-columns: 1fr;
+            }
+            
+            .cours-section {
+                padding: 30px 20px;
+            }
+            
+            .cours-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body class="filieres-page">
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="javascript:void(0)" onclick="redirectToDashboard()" class="logo-container" style="text-decoration: none; cursor: pointer;">
+                <img src="logo.jpeg" alt="Eloquence Logo" class="logo-img">
+                <div>
+                    <h1 class="logo">Eloquence</h1>
+                </div>
+            </a>
+            <nav class="nav">
+                <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="/catalogue.html">Formations</a></li>
+                    <li><a href="filieres.html" class="active">Filières</a></li>
+                    <li><a href="index.html#about">À Propos</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                    <li><a href="/verify-certificate.html">Vérifier Certificat</a></li>
+                    <li id="authBtnContainer"><button id="loginBtn" class="login-btn">Se connecter</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="filieres-hero">
+        <div class="breadcrumb">
+            <a href="index.html">Accueil</a>
+            <span>›</span>
+            <span class="current">Filières & Programmes</span>
+        </div>
+        <h1>Nos <span>Filières</span> & Programmes</h1>
+        <p>Découvrez nos programmes de formation en communication et développez vos compétences professionnelles pour exceller dans le monde moderne.</p>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number" id="statFilieres">0</div>
+            <div class="stat-label">Filières</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Certification</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">Expert</div>
+            <div class="stat-label">Formateurs</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="filieres-content">
+        <!-- Filières Section -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2>Programmes & <span class="accent">Filières</span></h2>
+                <p>Choisissez la filière qui correspond à vos ambitions professionnelles</p>
+            </div>
+            
+            <div class="filieres-showcase" id="filieresContainer">
+                <!-- Chargement dynamique -->
+                <div class="loading-filieres" style="grid-column: 1/-1; text-align: center; padding: 60px;">
+                    <div style="width: 50px; height: 50px; border: 3px solid #e5e7eb; border-top-color: #3d6b5d; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px;"></div>
+                    <p style="color: #666;">Chargement des filières...</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="cta-content">
+            <h2>Prêt à développer vos compétences ?</h2>
+            <p>Rejoignez Eloquence et transformez votre façon de communiquer. Nos formateurs experts vous accompagnent vers l'excellence.</p>
+            <div class="cta-buttons">
+                <a href="index.html#contact" class="btn-cta-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                    Nous contacter
+                </a>
+                <a href="/catalogue.html" class="btn-cta-secondary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                    </svg>
+                    Voir le catalogue
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Eloquence - École de Communication. Tous droits réservés.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+    
+    <style>
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .no-filieres-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        
+        .no-filieres-message svg {
+            width: 80px;
+            height: 80px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+        
+        .no-filieres-message h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+    </style>
+    
+    <script>
+        // Menu toggle for mobile
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+                menuToggle.classList.toggle('active');
+            });
+        }
+        
+        // Filières dynamic loading
+        document.addEventListener('DOMContentLoaded', async function() {
+            await loadFilieres();
+        });
+        
+        async function loadFilieres() {
+            const container = document.getElementById('filieresContainer');
+            if (!container) return;
+            
+            try {
+                const db = firebase.firestore();
+                console.log('Chargement des filières...');
+                
+                // Load all filieres and filter client-side (similar to catalogue.html)
+                const snapshot = await db.collection('filieres').get();
+                console.log('Nombre de filières trouvées:', snapshot.docs.length);
+                
+                // Filter to only published filieres
+                const publishedDocs = snapshot.docs.filter(doc => {
+                    const data = doc.data();
+                    return data.status === 'published';
+                });
+                
+                // Sort by createdAt descending
+                publishedDocs.sort((a, b) => {
+                    const dateA = a.data().createdAt?.toDate?.() || new Date(0);
+                    const dateB = b.data().createdAt?.toDate?.() || new Date(0);
+                    return dateB - dateA;
+                });
+                
+                // Update stats with published filieres only
+                updateStats(publishedDocs);
+                
+                if (publishedDocs.length === 0) {
+                    container.innerHTML = `
+                        <div class="no-filieres-message">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                            <h3>Aucune filière disponible</h3>
+                            <p>De nouvelles filières seront bientôt disponibles. Revenez nous voir !</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                container.innerHTML = '';
+                publishedDocs.forEach(doc => {
+                    const filiere = { id: doc.id, ...doc.data() };
+                    container.appendChild(renderFiliereCard(filiere));
+                });
+                
+            } catch (error) {
+                console.error('Erreur lors du chargement des filières:', error);
+                container.innerHTML = `
+                    <div class="no-filieres-message">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                        <h3>Erreur de chargement</h3>
+                        <p>Impossible de charger les filières. Veuillez réessayer plus tard.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        function updateStats(docs) {
+            const totalFilieres = docs.length;
+            const totalCours = docs.reduce((sum, doc) => {
+                const data = doc.data();
+                return sum + (data.courses ? data.courses.length : 0);
+            }, 0);
+            const diplomes = docs.filter(doc => doc.data().certificationType === 'diplome').length;
+            const certificats = docs.filter(doc => doc.data().certificationType === 'certificat').length;
+            
+            const statFilieresEl = document.getElementById('stat-filieres');
+            const statCoursEl = document.getElementById('stat-cours');
+            const statDiplomesEl = document.getElementById('stat-diplomes');
+            const statCertificatsEl = document.getElementById('stat-certificats');
+            
+            if (statFilieresEl) statFilieresEl.textContent = totalFilieres;
+            if (statCoursEl) statCoursEl.textContent = totalCours;
+            if (statDiplomesEl) statDiplomesEl.textContent = diplomes;
+            if (statCertificatsEl) statCertificatsEl.textContent = certificats;
+        }
+        
+        function renderFiliereCard(filiere) {
+            const card = document.createElement('div');
+            card.className = 'filiere-card-large';
+            card.style.cssText = `--card-gradient: ${filiere.color || 'linear-gradient(135deg, #3d6b5d 0%, #2d5a4d 100%)'};`;
+            
+            // Get certification type label
+            const certLabel = filiere.certificationType === 'diplome' ? 'Diplôme' : 
+                              filiere.certificationType === 'certificat' ? 'Certificat' : 
+                              filiere.certificationType === 'attestation' ? 'Attestation' : 'Certificat';
+            
+            // Generate features HTML
+            const features = filiere.features || [];
+            const featuresHTML = features.slice(0, 3).map(feature => `
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    ${escapeHtml(feature)}
+                </li>
+            `).join('');
+            
+            // Get icon SVG
+            const iconSVG = filiere.icon || `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>`;
+            
+            card.innerHTML = `
+                <div class="filiere-card-header">
+                    <div class="filiere-icon-large">
+                        ${iconSVG}
+                    </div>
+                    <h3>${escapeHtml(filiere.title || 'Filière sans titre')}</h3>
+                    <span class="filiere-type">${certLabel}</span>
+                </div>
+                <div class="filiere-card-body">
+                    <p>${escapeHtml(filiere.description || '')}</p>
+                    ${featuresHTML ? `<ul class="filiere-features">${featuresHTML}</ul>` : ''}
+                    <a href="filiere-view.html?id=${filiere.id}" class="btn-filiere">
+                        En savoir plus
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            `;
+            
+            return card;
+        }
+        
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

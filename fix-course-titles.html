@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corriger les titres de cours - Admin</title>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f7fa; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { color: #2d5a47; margin-bottom: 20px; }
+        .card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .course-item { border: 1px solid #e5e7eb; border-radius: 8px; padding: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .course-item.problematic { border-color: #ef4444; background: #fef2f2; }
+        .course-info h3 { font-size: 16px; color: #1f2937; margin-bottom: 5px; }
+        .course-info p { font-size: 13px; color: #6b7280; }
+        .course-actions { display: flex; gap: 10px; }
+        input[type="text"] { padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px; width: 300px; }
+        button { padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; }
+        .btn-primary { background: #2d5a47; color: white; }
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-secondary { background: #e5e7eb; color: #374151; }
+        .status { padding: 10px; border-radius: 8px; margin-top: 10px; }
+        .status.success { background: #d1fae5; color: #065f46; }
+        .status.error { background: #fee2e2; color: #991b1b; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .tab { padding: 10px 20px; background: #e5e7eb; border-radius: 8px; cursor: pointer; }
+        .tab.active { background: #2d5a47; color: white; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Outil de correction des titres</h1>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('courses')">Cours</div>
+            <div class="tab" onclick="showTab('filieres')">Filières</div>
+            <div class="tab" onclick="showTab('certificates')">Certificats</div>
+        </div>
+        
+        <div id="coursesTab" class="card">
+            <h2>📚 Cours avec titres problématiques</h2>
+            <p style="color: #6b7280; margin-bottom: 15px;">Les cours en rouge ont des titres qui semblent incorrects (contiennent uniquement des chiffres répétés)</p>
+            <div id="coursesList">Chargement...</div>
+        </div>
+        
+        <div id="filieresTab" class="card hidden">
+            <h2>🎓 Filières</h2>
+            <div id="filieresList">Chargement...</div>
+        </div>
+        
+        <div id="certificatesTab" class="card hidden">
+            <h2>📜 Certificats avec titres incorrects</h2>
+            <div id="certificatesList">Chargement...</div>
+        </div>
+        
+        <div id="status" class="status hidden"></div>
+    </div>
+
+    <script src="firebase-config.js"></script>
+    <script>
+        let allCourses = [];
+        let allFilieres = [];
+        let allCertificates = [];
+        
+        // Vérifier si un titre est problématique
+        function isProblematicTitle(title) {
+            if (!title) return true;
+            // Vérifie si le titre contient uniquement des 1 répétés ou est vide
+            return /^1+$/.test(title) || title.trim() === '' || title === 'Sans titre';
+        }
+        
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+        }
+        
+        async function loadData() {
+            try {
+                // Charger les cours
+                const coursesSnapshot = await db.collection('courses').get();
+                allCourses = coursesSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                renderCourses();
+                
+                // Charger les filières
+                const filieresSnapshot = await db.collection('filieres').get();
+                allFilieres = filieresSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                renderFilieres();
+                
+                // Charger les certificats
+                const certsSnapshot = await db.collection('certificates').get();
+                allCertificates = certsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                renderCertificates();
+                
+            } catch (error) {
+                console.error('Erreur:', error);
+                showStatus('Erreur: ' + error.message, 'error');
+            }
+        }
+        
+        function renderCourses() {
+            const container = document.getElementById('coursesList');
+            
+            if (allCourses.length === 0) {
+                container.innerHTML = '<p>Aucun cours trouvé</p>';
+                return;
+            }
+            
+            // Trier: cours problématiques en premier
+            const sorted = [...allCourses].sort((a, b) => {
+                const aProb = isProblematicTitle(a.title);
+                const bProb = isProblematicTitle(b.title);
+                if (aProb && !bProb) return -1;
+                if (!aProb && bProb) return 1;
+                return 0;
+            });
+            
+            container.innerHTML = sorted.map(course => `
+                <div class="course-item ${isProblematicTitle(course.title) ? 'problematic' : ''}">
+                    <div class="course-info">
+                        <h3>${course.title || 'Sans titre'}</h3>
+                        <p>ID: ${course.id}</p>
+                        <p>Prix: ${course.price || 0} HTG | Étudiants: ${course.studentsCount || 0}</p>
+                    </div>
+                    <div class="course-actions">
+                        <input type="text" id="newTitle_${course.id}" placeholder="Nouveau titre" value="${course.title || ''}">
+                        <button class="btn-primary" onclick="updateCourseTitle('${course.id}')">Mettre à jour</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function renderFilieres() {
+            const container = document.getElementById('filieresList');
+            
+            if (allFilieres.length === 0) {
+                container.innerHTML = '<p>Aucune filière trouvée</p>';
+                return;
+            }
+            
+            container.innerHTML = allFilieres.map(filiere => `
+                <div class="course-item">
+                    <div class="course-info">
+                        <h3>${filiere.title || 'Sans titre'}</h3>
+                        <p>ID: ${filiere.id}</p>
+                        <p>Cours inclus: ${(filiere.courses || []).length}</p>
+                        <details style="margin-top:10px;">
+                            <summary>Voir les cours</summary>
+                            <ul style="margin-top:10px;padding-left:20px;">
+                                ${(filiere.courses || []).map((c, i) => `
+                                    <li style="margin-bottom:5px;">
+                                        ${i + 1}. <strong>${c.title || c.id || 'Sans titre'}</strong> (ID: ${c.id || 'N/A'})
+                                        <input type="text" id="filiereCourse_${filiere.id}_${i}" value="${c.title || ''}" style="width:200px;margin-left:10px;">
+                                    </li>
+                                `).join('')}
+                            </ul>
+                            <button class="btn-primary" style="margin-top:10px;" onclick="updateFiliereCourses('${filiere.id}')">Mettre à jour les titres</button>
+                        </details>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function renderCertificates() {
+            const container = document.getElementById('certificatesList');
+            
+            const problematicCerts = allCertificates.filter(c => isProblematicTitle(c.courseTitle));
+            
+            if (problematicCerts.length === 0) {
+                container.innerHTML = '<p style="color:#059669;">✓ Aucun certificat avec titre problématique</p>';
+                return;
+            }
+            
+            container.innerHTML = problematicCerts.map(cert => `
+                <div class="course-item problematic">
+                    <div class="course-info">
+                        <h3>Certificat: ${cert.courseTitle || 'Sans titre'}</h3>
+                        <p>ID: ${cert.id}</p>
+                        <p>Étudiant: ${cert.studentName || 'N/A'} | N°: ${cert.certificateNumber || 'N/A'}</p>
+                    </div>
+                    <div class="course-actions">
+                        <input type="text" id="certTitle_${cert.id}" placeholder="Nouveau titre" value="">
+                        <button class="btn-primary" onclick="updateCertificateTitle('${cert.id}')">Corriger</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        async function updateCourseTitle(courseId) {
+            const input = document.getElementById('newTitle_' + courseId);
+            const newTitle = input.value.trim();
+            
+            if (!newTitle) {
+                alert('Veuillez entrer un titre valide');
+                return;
+            }
+            
+            try {
+                await db.collection('courses').doc(courseId).update({
+                    title: newTitle,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                
+                showStatus(`Titre du cours mis à jour: "${newTitle}"`, 'success');
+                
+                // Mettre à jour localement
+                const course = allCourses.find(c => c.id === courseId);
+                if (course) course.title = newTitle;
+                renderCourses();
+                
+            } catch (error) {
+                showStatus('Erreur: ' + error.message, 'error');
+            }
+        }
+        
+        async function updateFiliereCourses(filiereId) {
+            const filiere = allFilieres.find(f => f.id === filiereId);
+            if (!filiere) return;
+            
+            try {
+                const updatedCourses = (filiere.courses || []).map((course, i) => {
+                    const input = document.getElementById(`filiereCourse_${filiereId}_${i}`);
+                    return {
+                        ...course,
+                        title: input ? input.value.trim() : course.title
+                    };
+                });
+                
+                await db.collection('filieres').doc(filiereId).update({
+                    courses: updatedCourses,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                
+                showStatus('Titres des cours de la filière mis à jour', 'success');
+                
+                // Mettre à jour localement
+                filiere.courses = updatedCourses;
+                renderFilieres();
+                
+            } catch (error) {
+                showStatus('Erreur: ' + error.message, 'error');
+            }
+        }
+        
+        async function updateCertificateTitle(certId) {
+            const input = document.getElementById('certTitle_' + certId);
+            const newTitle = input.value.trim();
+            
+            if (!newTitle) {
+                alert('Veuillez entrer un titre valide');
+                return;
+            }
+            
+            try {
+                await db.collection('certificates').doc(certId).update({
+                    courseTitle: newTitle
+                });
+                
+                showStatus(`Titre du certificat mis à jour: "${newTitle}"`, 'success');
+                
+                // Mettre à jour localement
+                const cert = allCertificates.find(c => c.id === certId);
+                if (cert) cert.courseTitle = newTitle;
+                renderCertificates();
+                
+            } catch (error) {
+                showStatus('Erreur: ' + error.message, 'error');
+            }
+        }
+        
+        function showStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = 'status ' + type;
+            status.classList.remove('hidden');
+            
+            setTimeout(() => {
+                status.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // Charger au démarrage
+        firebase.auth().onAuthStateChanged(user => {
+            if (user) {
+                loadData();
+            } else {
+                document.querySelector('.container').innerHTML = '<p>Veuillez vous connecter en tant qu\'administrateur</p>';
+            }
+        });
+    </script>
+</body>
+</html>

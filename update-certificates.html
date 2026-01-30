@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mise à jour des certificats - Admin</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #5d5033;
+        }
+        button {
+            background: #5d5033;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        button:hover {
+            background: #7a6a4a;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        #log {
+            background: #1a1a2e;
+            color: #00ff00;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 14px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        .log-entry {
+            margin: 5px 0;
+        }
+        .success { color: #00ff00; }
+        .error { color: #ff6b6b; }
+        .info { color: #64b5f6; }
+        .warning { color: #ffd93d; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Mise à jour des certificats</h1>
+        <p>Cet outil met à jour tous les certificats existants pour ajouter le nom de l'étudiant.</p>
+        <p><strong>Note:</strong> Vous devez être connecté en tant qu'administrateur.</p>
+        
+        <button id="updateBtn" onclick="updateCertificates()">Mettre à jour les certificats</button>
+        <button onclick="window.location.href = '/'">Retour à l'accueil</button>
+        
+        <div id="log"></div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    
+    <script>
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logDiv.appendChild(entry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        async function updateCertificates() {
+            const btn = document.getElementById('updateBtn');
+            btn.disabled = true;
+            
+            try {
+                // Vérifier l'authentification
+                const user = firebase.auth().currentUser;
+                if (!user) {
+                    log('Veuillez vous connecter d\'abord!', 'error');
+                    btn.disabled = false;
+                    return;
+                }
+                
+                log(`Connecté en tant que: ${user.email}`, 'info');
+                
+                // Récupérer tous les certificats
+                log('Récupération des certificats...', 'info');
+                const certsSnapshot = await db.collection('certificates').get();
+                
+                log(`${certsSnapshot.size} certificats trouvés`, 'info');
+                
+                let updated = 0;
+                let skipped = 0;
+                let errors = 0;
+                
+                for (const certDoc of certsSnapshot.docs) {
+                    const certData = certDoc.data();
+                    
+                    // Vérifier si le certificat a déjà un nom d'étudiant
+                    if (certData.studentName && certData.studentName.trim() !== '') {
+                        log(`✓ ${certDoc.id}: Déjà mis à jour (${certData.studentName})`, 'success');
+                        skipped++;
+                        continue;
+                    }
+                    
+                    // Récupérer le nom de l'utilisateur
+                    if (!certData.userId) {
+                        log(`⚠ ${certDoc.id}: Pas d'userId`, 'warning');
+                        skipped++;
+                        continue;
+                    }
+                    
+                    try {
+                        const userDoc = await db.collection('users').doc(certData.userId).get();
+                        
+                        if (!userDoc.exists) {
+                            log(`⚠ ${certDoc.id}: Utilisateur non trouvé`, 'warning');
+                            skipped++;
+                            continue;
+                        }
+                        
+                        const userData = userDoc.data();
+                        const studentName = userData.name || userData.displayName || '';
+                        
+                        if (!studentName) {
+                            log(`⚠ ${certDoc.id}: Nom d'utilisateur vide`, 'warning');
+                            skipped++;
+                            continue;
+                        }
+                        
+                        // Mettre à jour le certificat
+                        await db.collection('certificates').doc(certDoc.id).update({
+                            studentName: studentName
+                        });
+                        
+                        log(`✓ ${certDoc.id}: Mis à jour avec "${studentName}"`, 'success');
+                        updated++;
+                        
+                    } catch (e) {
+                        log(`✗ ${certDoc.id}: Erreur - ${e.message}`, 'error');
+                        errors++;
+                    }
+                }
+                
+                log('-----------------------------------', 'info');
+                log(`Terminé! ${updated} mis à jour, ${skipped} ignorés, ${errors} erreurs`, 'info');
+                
+            } catch (error) {
+                log(`Erreur: ${error.message}`, 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        // Vérifier l'état de connexion au chargement
+        firebase.auth().onAuthStateChanged((user) => {
+            if (user) {
+                log(`Utilisateur connecté: ${user.email}`, 'success');
+            } else {
+                log('Non connecté - Veuillez vous connecter sur index.html d\'abord', 'warning');
+            }
+        });
+    </script>
+</body>
+</html>

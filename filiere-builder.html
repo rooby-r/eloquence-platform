@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eloquence - Constructeur de Filière</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" href="logo.jpeg">
+    <link rel="stylesheet" href="filiere-builder.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+</head>
+<body>
+    <!-- Header avec étapes -->
+    <header class="builder-header">
+        <div class="header-left">
+            <a href="#" class="back-btn" id="backBtn" onclick="goBackToDashboard(); return false;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Retour
+            </a>
+            <h1>Constructeur de filière</h1>
+        </div>
+        
+        <!-- Étapes -->
+        <div class="steps-container">
+            <div class="step active" data-step="1">
+                <span class="step-number">1</span>
+                <span class="step-label">Informations</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="2">
+                <span class="step-number">2</span>
+                <span class="step-label">Cours</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="3">
+                <span class="step-number">3</span>
+                <span class="step-label">Paramètres</span>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button type="button" class="btn-draft" onclick="saveDraft()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                    <polyline points="17 21 17 13 7 13 7 21"/>
+                    <polyline points="7 3 7 8 15 8"/>
+                </svg>
+                Enregistrer comme brouillon
+            </button>
+            <button type="button" class="btn-publish" onclick="publishFiliere()">
+                Publier
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="builder-main">
+        <!-- ÉTAPE 1: Informations de base -->
+        <section class="step-content active" id="step1">
+            <div class="content-layout">
+                <!-- Colonne principale -->
+                <div class="main-column">
+                    <div class="form-card">
+                        <div class="form-group">
+                            <label>Titre de la filière <span class="required">*</span></label>
+                            <input type="text" id="filiereTitle" placeholder="Ex: Communication et Relations publiques" required>
+                            <small class="url-preview">URL: https://eloquencecommunication.com/filieres/<span id="filiereSlug">nouvelle-filiere</span></small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Description courte <span class="required">*</span></label>
+                            <textarea id="filiereShortDescription" rows="3" placeholder="Résumé de la filière en quelques phrases..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Description complète</label>
+                            <div class="editor-toolbar">
+                                <button type="button" onclick="formatText('bold')"><b>B</b></button>
+                                <button type="button" onclick="formatText('italic')"><i>I</i></button>
+                                <button type="button" onclick="formatText('underline')"><u>U</u></button>
+                                <span class="separator"></span>
+                                <button type="button" onclick="formatText('insertUnorderedList')">•</button>
+                                <button type="button" onclick="formatText('insertOrderedList')">1.</button>
+                                <span class="separator"></span>
+                                <button type="button" onclick="formatText('justifyLeft')">⬅</button>
+                                <button type="button" onclick="formatText('justifyCenter')">⬌</button>
+                                <button type="button" onclick="formatText('justifyRight')">➡</button>
+                            </div>
+                            <div id="filiereDescription" class="rich-editor" contenteditable="true" placeholder="Décrivez votre filière en détail..."></div>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <h3>Compétences & Points clés</h3>
+                        <p class="card-description">Listez les compétences acquises et les points forts de cette filière</p>
+                        
+                        <div class="form-group">
+                            <label>Points clés de la filière</label>
+                            <div class="features-list" id="featuresList">
+                                <div class="feature-item">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d6b5d" stroke-width="2">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    <input type="text" class="feature-input" placeholder="Ex: Stratégies de communication externe">
+                                    <button type="button" class="btn-remove-feature" onclick="removeFeature(this)">×</button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-add-feature" onclick="addFeature()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Ajouter un point clé
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Colonne latérale -->
+                <div class="side-column">
+                    <div class="form-card">
+                        <h3>Visibilité</h3>
+                        <select id="filiereVisibility">
+                            <option value="public">🌐 Public</option>
+                            <option value="private">🔒 Privé</option>
+                        </select>
+                        <small class="last-update">Dernière mise à jour: <span id="lastUpdate">-</span></small>
+                    </div>
+                    
+                    <div class="form-card">
+                        <h3>Type de certification</h3>
+                        <div class="certification-options">
+                            <label class="radio-option">
+                                <input type="radio" name="certificationType" value="diplome" checked>
+                                <span class="radio-label">🎓 Diplôme</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="certificationType" value="certificat">
+                                <span class="radio-label">📜 Certificat</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="certificationType" value="attestation">
+                                <span class="radio-label">📋 Attestation</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-card">
+                        <h3>Image de couverture</h3>
+                        <div class="image-upload" id="featuredImageUpload">
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <polyline points="21 15 16 10 5 21"/>
+                                </svg>
+                                <button type="button" class="upload-btn" onclick="document.getElementById('featuredImage').click()">
+                                    Télécharger une image
+                                </button>
+                                <small>JPEG, PNG, GIF et WebP. Max 5 MB</small>
+                            </div>
+                            <div class="image-preview-container" id="imagePreviewContainer" style="display:none;">
+                                <img id="imagePreview" class="image-preview">
+                                <div class="image-actions">
+                                    <button type="button" class="btn-change-image" onclick="document.getElementById('featuredImage').click()">
+                                        📷 Changer
+                                    </button>
+                                    <button type="button" class="btn-remove-image" onclick="removeImage()">
+                                        ❌ Supprimer
+                                    </button>
+                                </div>
+                            </div>
+                            <input type="file" id="featuredImage" accept="image/*" style="display:none;" onchange="previewImage(this)">
+                        </div>
+                    </div>
+                    
+                    <div class="form-card">
+                        <h3>Couleur de la filière</h3>
+                        <div class="color-picker-container">
+                            <div class="color-presets">
+                                <button type="button" class="color-preset active" data-color="#5d5033" style="background: linear-gradient(135deg, #5d5033, #7a6a4a);" onclick="selectColor(this, '#5d5033')"></button>
+                                <button type="button" class="color-preset" data-color="#3d6b5d" style="background: linear-gradient(135deg, #3d6b5d, #2d5a4d);" onclick="selectColor(this, '#3d6b5d')"></button>
+                                <button type="button" class="color-preset" data-color="#c9a227" style="background: linear-gradient(135deg, #c9a227, #a8871e);" onclick="selectColor(this, '#c9a227')"></button>
+                                <button type="button" class="color-preset" data-color="#8b4513" style="background: linear-gradient(135deg, #8b4513, #6d3610);" onclick="selectColor(this, '#8b4513')"></button>
+                                <button type="button" class="color-preset" data-color="#2d5a87" style="background: linear-gradient(135deg, #2d5a87, #1e3d5a);" onclick="selectColor(this, '#2d5a87')"></button>
+                                <button type="button" class="color-preset" data-color="#9c27b0" style="background: linear-gradient(135deg, #9c27b0, #7b1fa2);" onclick="selectColor(this, '#9c27b0')"></button>
+                                <button type="button" class="color-preset" data-color="#e91e63" style="background: linear-gradient(135deg, #e91e63, #c2185b);" onclick="selectColor(this, '#e91e63')"></button>
+                                <button type="button" class="color-preset" data-color="#607d8b" style="background: linear-gradient(135deg, #607d8b, #455a64);" onclick="selectColor(this, '#607d8b')"></button>
+                            </div>
+                            <input type="hidden" id="filiereColor" value="#5d5033">
+                        </div>
+                    </div>
+                    
+                    <div class="form-card">
+                        <h3>Icône de la filière</h3>
+                        <div class="icon-picker-container">
+                            <div class="icon-presets">
+                                <button type="button" class="icon-preset active" data-icon="users" onclick="selectIcon(this, 'users')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="icon-preset" data-icon="document" onclick="selectIcon(this, 'document')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                        <polyline points="14 2 14 8 20 8"/>
+                                        <line x1="16" y1="13" x2="8" y2="13"/>
+                                        <line x1="16" y1="17" x2="8" y2="17"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="icon-preset" data-icon="microphone" onclick="selectIcon(this, 'microphone')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                        <line x1="12" y1="19" x2="12" y2="23"/>
+                                        <line x1="8" y1="23" x2="16" y2="23"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="icon-preset" data-icon="book" onclick="selectIcon(this, 'book')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                        <line x1="8" y1="6" x2="16" y2="6"/>
+                                        <line x1="8" y1="10" x2="14" y2="10"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="icon-preset" data-icon="monitor" onclick="selectIcon(this, 'monitor')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                        <line x1="8" y1="21" x2="16" y2="21"/>
+                                        <line x1="12" y1="17" x2="12" y2="21"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="icon-preset" data-icon="palette" onclick="selectIcon(this, 'palette')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="13.5" cy="6.5" r="2.5"/>
+                                        <circle cx="19" cy="17" r="2"/>
+                                        <circle cx="6" cy="12" r="3"/>
+                                        <path d="M12 22s8-4 8-12"/>
+                                        <path d="M12 22S4 18 4 10"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="icon-preset" data-icon="trending" onclick="selectIcon(this, 'trending')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="icon-preset" data-icon="globe" onclick="selectIcon(this, 'globe')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="2" y1="12" x2="22" y2="12"/>
+                                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <input type="hidden" id="filiereIcon" value="users">
+                        </div>
+                    </div>
+                    
+                    <div class="form-card">
+                        <h3>Tarification</h3>
+                        <div class="pricing-options">
+                            <label class="radio-option">
+                                <input type="radio" name="pricing" value="free" onchange="togglePricing()">
+                                <span class="radio-label">Gratuit</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="pricing" value="paid" checked onchange="togglePricing()">
+                                <span class="radio-label">Payant</span>
+                            </label>
+                        </div>
+                        <div id="priceInput">
+                            <div class="price-field">
+                                <input type="number" id="filierePrice" placeholder="0" min="0" step="1" value="15000">
+                                <span class="currency">HTG</span>
+                            </div>
+                            <div class="form-group" style="margin-top:10px;">
+                                <label>Prix promotionnel</label>
+                                <div class="price-field">
+                                    <input type="number" id="salePrice" placeholder="Optionnel" min="0" step="1">
+                                    <span class="currency">HTG</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step-navigation">
+                <div></div>
+                <button type="button" class="btn-next" onclick="goToStep(2)">
+                    Suivant
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ÉTAPE 2: Cours de la filière -->
+        <section class="step-content" id="step2">
+            <div class="program-header">
+                <button type="button" class="back-link" onclick="goToStep(1)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                </button>
+                <h2>Cours de la filière</h2>
+            </div>
+            
+            <!-- État vide -->
+            <div class="program-empty" id="programEmpty">
+                <div class="empty-illustration">
+                    <svg width="180" height="140" viewBox="0 0 180 140">
+                        <!-- Nuages -->
+                        <ellipse cx="30" cy="110" rx="25" ry="12" fill="#d4e5f7"/>
+                        <ellipse cx="90" cy="115" rx="40" ry="15" fill="#c5daf0"/>
+                        <ellipse cx="150" cy="110" rx="25" ry="12" fill="#d4e5f7"/>
+                        <ellipse cx="60" cy="105" rx="20" ry="10" fill="#e0ecf7"/>
+                        <ellipse cx="120" cy="108" rx="20" ry="10" fill="#e0ecf7"/>
+                        
+                        <!-- Personnage principal (livres) -->
+                        <rect x="55" y="45" width="70" height="50" rx="8" fill="#3d6b5d"/>
+                        <rect x="60" y="50" width="60" height="35" rx="5" fill="#f4d04d"/>
+                        <rect x="65" y="55" width="50" height="5" rx="2" fill="#5d5033"/>
+                        <rect x="65" y="65" width="35" height="3" rx="1" fill="#5d5033"/>
+                        <rect x="65" y="72" width="40" height="3" rx="1" fill="#5d5033"/>
+                    </svg>
+                </div>
+                <h3>Ajoutez des cours à votre filière!</h3>
+                <p>Sélectionnez les cours existants ou créez-en de nouveaux pour construire votre programme.</p>
+                <div class="empty-actions">
+                    <button type="button" class="btn-add-course" onclick="openAddCourseModal()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            <line x1="12" y1="8" x2="12" y2="16"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                        Ajouter un cours existant
+                    </button>
+                    <button type="button" class="btn-create-course" onclick="createNewCourse()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        + Créer un nouveau cours (séparé)
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Liste des cours (visible quand il y a des cours) -->
+            <div class="program-content" id="programContent" style="display:none;">
+                <div class="courses-grid" id="coursesList">
+                    <!-- Les cours seront ajoutés ici dynamiquement -->
+                </div>
+                
+                <div class="add-course-actions">
+                    <button type="button" class="btn-add-course-bottom" onclick="openAddCourseModal()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            <line x1="12" y1="8" x2="12" y2="16"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                        Ajouter un cours existant
+                    </button>
+                    <button type="button" class="btn-create-course-bottom" onclick="createNewCourse()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        + Créer un nouveau cours (séparé)
+                    </button>
+                </div>
+            </div>
+            
+            <div class="step-navigation">
+                <button type="button" class="btn-prev" onclick="goToStep(1)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                    Précédent
+                </button>
+                <button type="button" class="btn-next" onclick="goToStep(3)">
+                    Suivant
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Modal Ajouter Cours -->
+        <div class="modal" id="addCourseModal">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h3>Ajouter des cours à la filière</h3>
+                    <button type="button" class="modal-close" onclick="closeAddCourseModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="search-input">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" id="courseSearch" placeholder="Rechercher un cours..." onkeyup="filterCourses()">
+                    </div>
+                    
+                    <div class="available-courses" id="availableCourses">
+                        <div class="loading-courses">
+                            <div class="spinner"></div>
+                            <p>Chargement des cours...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeAddCourseModal()">Annuler</button>
+                    <button type="button" class="btn-primary" onclick="addSelectedCourses()">Ajouter les cours sélectionnés</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÉTAPE 3: Paramètres additionnels -->
+        <section class="step-content" id="step3">
+            <div class="settings-container">
+                <div class="settings-header">
+                    <a href="#" class="back-link" onclick="goToStep(2); return false;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"/>
+                        </svg>
+                    </a>
+                    <h2>Paramètres additionnels</h2>
+                </div>
+                
+                <!-- Section Informations -->
+                <div class="settings-section">
+                    <div class="section-title">Informations complémentaires</div>
+                    <p class="section-description">Fournissez des informations essentielles pour attirer et informer les étudiants potentiels</p>
+                    
+                    <div class="form-group">
+                        <label>Débouchés professionnels</label>
+                        <textarea id="filiereCareerOptions" rows="4" placeholder="Décrivez les opportunités de carrière (une par ligne)"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Public ciblé</label>
+                        <textarea id="filiereAudience" rows="3" placeholder="Décrivez le public cible de cette filière (un par ligne)"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Durée totale estimée</label>
+                            <input type="text" id="filiereDuration" placeholder="Ex: 6 mois, 1 an">
+                        </div>
+                        <div class="form-group">
+                            <label>Niveau requis</label>
+                            <select id="filiereLevel">
+                                <option value="debutant">Débutant - Aucun prérequis</option>
+                                <option value="intermediaire">Intermédiaire - Connaissances de base</option>
+                                <option value="avance">Avancé - Expérience requise</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Prérequis</label>
+                        <textarea id="filierePrerequisites" rows="3" placeholder="Listez les prérequis nécessaires (un par ligne)"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Matériels fournis</label>
+                        <textarea id="filiereMaterials" rows="3" placeholder="Listez les ressources fournies aux étudiants (une par ligne)"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Section Options -->
+                <div class="settings-section">
+                    <div class="section-title">Options</div>
+                    
+                    <div class="toggle-group">
+                        <div class="toggle-item">
+                            <div class="toggle-info">
+                                <span class="toggle-label">Certificat de filière</span>
+                                <span class="toggle-hint">Délivrer un certificat global à la fin de tous les cours</span>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="filiereCertificate" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-item">
+                            <div class="toggle-info">
+                                <span class="toggle-label">Ordre des cours obligatoire</span>
+                                <span class="toggle-hint">Les étudiants doivent suivre les cours dans l'ordre défini</span>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="filiereOrderRequired">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-item">
+                            <div class="toggle-info">
+                                <span class="toggle-label">Afficher sur la page d'accueil</span>
+                                <span class="toggle-hint">Mettre en avant cette filière sur la page principale</span>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="filiereFeatured">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <div class="step-navigation">
+                    <button type="button" class="btn-prev" onclick="goToStep(2)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"/>
+                        </svg>
+                        Précédent
+                    </button>
+                    <button type="button" class="btn-publish" onclick="publishFiliere()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13"/>
+                            <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+                        </svg>
+                        Publier la filière
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="filiere-builder.js"></script>
+</body>
+</html>

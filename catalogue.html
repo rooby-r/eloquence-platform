@@ -1,0 +1,1082 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue des Cours - Eloquence</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" href="logo.jpeg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-functions-compat.js"></script>
+    
+    <style>
+        .catalogue-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .catalogue-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .catalogue-header h1 {
+            font-size: 2.5rem;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+        
+        .catalogue-header p {
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #2d5a47;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        
+        @media (max-width: 1200px) {
+            .courses-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .courses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .course-card-image {
+            height: 180px;
+            background: linear-gradient(135deg, #2d5a47 0%, #4a7c59 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .course-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .course-level {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255,255,255,0.95);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2d5a47;
+        }
+        
+        .edit-course-btn {
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.2s ease;
+        }
+        
+        .course-card:hover .edit-course-btn {
+            opacity: 1;
+        }
+        
+        .edit-course-btn:hover {
+            transform: scale(1.1);
+            background: #d4a855 !important;
+        }
+        
+        .edit-course-btn:hover svg {
+            stroke: white;
+        }
+        
+        .course-card-content {
+            padding: 20px;
+        }
+        
+        .course-card-content h3 {
+            font-size: 1.2rem;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+        
+        .course-formateur {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+        
+        .course-description {
+            color: #555;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .course-stats {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+        
+        .course-stats span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .course-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid #eee;
+        }
+        
+        .course-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2d5a47;
+        }
+        
+        .course-price.free {
+            color: #10b981;
+        }
+        
+        .price-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+        }
+        
+        .original-price {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            text-decoration: line-through;
+        }
+        
+        .sale-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #dc2626;
+        }
+        
+        .sale-badge {
+            background: #fef2f2;
+            color: #dc2626;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+        
+        .enroll-btn {
+            background: linear-gradient(135deg, #2d5a47 0%, #4a7c59 100%);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        
+        .enroll-btn:hover {
+            opacity: 0.9;
+        }
+        
+        .enroll-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .empty-catalogue {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+        
+        .empty-catalogue svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+        
+        .filter-bar {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-bar select {
+            padding: 10px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .catalogue-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="catalogue-container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <a href="/" class="back-link" id="backLink">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                <span id="backLinkText">Retour à l'accueil</span>
+            </a>
+            <a href="/course-builder.html" id="createCourseBtn" class="btn-create-course" style="display: none; background: #2d5a47; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; align-items: center; gap: 8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                Créer un cours
+            </a>
+        </div>
+        
+        <div class="catalogue-header">
+            <h1>Catalogue des Cours</h1>
+            <p>Découvrez nos formations et développez vos compétences</p>
+        </div>
+        
+        <div class="filter-bar">
+            <input type="text" class="search-box" id="searchCourses" placeholder="Rechercher un cours...">
+            <select id="filterLevel">
+                <option value="">Tous les niveaux</option>
+                <option value="debutant">Débutant</option>
+                <option value="intermediaire">Intermédiaire</option>
+                <option value="avance">Avancé</option>
+            </select>
+            <select id="filterCategory">
+                <option value="">Toutes les catégories</option>
+            </select>
+        </div>
+        
+        <div class="courses-grid" id="coursesGrid">
+            <div class="loading">
+                <p>Chargement des cours...</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Se connecter</h2>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" name="email" placeholder="Votre email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mot de passe</label>
+                    <input type="password" id="loginPassword" name="password" placeholder="Votre mot de passe" required>
+                </div>
+                <button type="submit" class="btn">Se connecter</button>
+                
+                <div class="divider" style="display: flex; align-items: center; margin: 20px 0;">
+                    <hr style="flex: 1; border: none; border-top: 1px solid #ddd;">
+                    <span style="padding: 0 15px; color: #888; font-size: 14px;">ou</span>
+                    <hr style="flex: 1; border: none; border-top: 1px solid #ddd;">
+                </div>
+                
+                <button type="button" id="googleLoginBtn" onclick="handleGoogleLogin(event)" class="btn google-btn" style="background: white; color: #333; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;">
+                    <svg width="20" height="20" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    Continuer avec Google
+                </button>
+                
+                <p class="modal-text">Vous n'avez pas de compte? <a href="#" class="link-signup" onclick="openSignupModal(); return false;">S'inscrire</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close-signup" onclick="closeSignupModal()">&times;</span>
+            <h2>S'inscrire</h2>
+            <form id="signupForm" class="signup-form">
+                <div class="form-group">
+                    <label for="signupName">Nom complet</label>
+                    <input type="text" id="signupName" name="name" placeholder="Votre nom complet" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" name="email" placeholder="Votre email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Mot de passe</label>
+                    <input type="password" id="signupPassword" name="password" placeholder="Créez un mot de passe" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirmer le mot de passe</label>
+                    <input type="password" id="signupConfirmPassword" name="confirmPassword" placeholder="Confirmez votre mot de passe" required>
+                </div>
+                <button type="submit" class="btn">S'inscrire</button>
+                
+                <div class="divider" style="display: flex; align-items: center; margin: 20px 0;">
+                    <hr style="flex: 1; border: none; border-top: 1px solid #ddd;">
+                    <span style="padding: 0 15px; color: #888; font-size: 14px;">ou</span>
+                    <hr style="flex: 1; border: none; border-top: 1px solid #ddd;">
+                </div>
+                
+                <button type="button" id="googleSignupBtn" onclick="handleGoogleLogin(event)" class="btn google-btn" style="background: white; color: #333; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;">
+                    <svg width="20" height="20" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    S'inscrire avec Google
+                </button>
+                
+                <p class="modal-text">Vous avez déjà un compte? <a href="#" class="link-login" onclick="closeSignupModal(); openLoginModal(); return false;">Se connecter</a></p>
+            </form>
+        </div>
+    </div>
+    
+    <script src="firebase-config.js"></script>
+    <!-- Stripe.js -->
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="stripe-config.js"></script>
+    <script>
+        let allCourses = [];
+        let currentUserId = null;
+        let userCourses = [];
+        let currentUserRole = 'student';
+        let pendingCourseId = null; // Pour stocker l'ID du cours en attente après connexion
+        let pendingAction = null; // 'enroll' ou 'view' selon l'action souhaitée
+        
+        // Fonction pour afficher les notifications
+        function showNotification(message, type) {
+            type = type || 'info';
+            var notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = 'position:fixed;top:20px;right:20px;padding:15px 20px;border-radius:5px;font-size:14px;font-weight:600;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15);';
+            
+            if (type === 'success') {
+                notification.style.backgroundColor = '#4caf50';
+                notification.style.color = '#fff';
+            } else if (type === 'error') {
+                notification.style.backgroundColor = '#f44336';
+                notification.style.color = '#fff';
+            } else {
+                notification.style.backgroundColor = '#3e64de';
+                notification.style.color = '#fff';
+            }
+
+            document.body.appendChild(notification);
+
+            setTimeout(function() {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Fonctions pour le modal de connexion
+        function openLoginModal(courseId = null, action = 'enroll') {
+            pendingCourseId = courseId;
+            pendingAction = action;
+            document.getElementById('loginModal').classList.add('active');
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+        
+        // Fonctions pour le modal d'inscription
+        function openSignupModal() {
+            closeLoginModal();
+            document.getElementById('signupModal').classList.add('active');
+        }
+        
+        function closeSignupModal() {
+            document.getElementById('signupModal').classList.remove('active');
+        }
+        
+        // Fonction de connexion Google
+        async function handleGoogleLogin(e) {
+            e.preventDefault();
+            console.log('Tentative de connexion Google...');
+            
+            const googleBtn = e.target.closest('button');
+            const originalHTML = googleBtn ? googleBtn.innerHTML : '';
+            
+            if (googleBtn) {
+                googleBtn.disabled = true;
+                googleBtn.innerHTML = '<span style="display: inline-block; width: 20px; height: 20px; border: 2px solid #ddd; border-top-color: #5d5033; border-radius: 50%; animation: spin 0.8s linear infinite;"></span> Connexion...';
+            }
+            
+            try {
+                const result = await signInWithGoogle();
+                
+                if (result.success) {
+                    const user = result.user;
+                    showNotification('Bienvenue ' + (user.displayName || user.email) + '!', 'success');
+                    closeLoginModal();
+                    closeSignupModal();
+                    
+                    // Si un cours était en attente
+                    if (pendingCourseId && pendingAction === 'enroll') {
+                        setTimeout(() => {
+                            enrollCourse(pendingCourseId);
+                            pendingCourseId = null;
+                            pendingAction = null;
+                        }, 500);
+                    } else if (pendingCourseId && pendingAction === 'view') {
+                        window.location.href = 'course-view.html?id=' + pendingCourseId;
+                    } else {
+                        location.reload();
+                    }
+                } else {
+                    showNotification(result.message || 'Erreur de connexion Google', 'error');
+                    if (googleBtn) {
+                        googleBtn.disabled = false;
+                        googleBtn.innerHTML = originalHTML;
+                    }
+                }
+            } catch (error) {
+                console.error('Erreur Google login:', error);
+                showNotification('Erreur: ' + error.message, 'error');
+                if (googleBtn) {
+                    googleBtn.disabled = false;
+                    googleBtn.innerHTML = originalHTML;
+                }
+            }
+        }
+        
+        // Fermer les modals si on clique en dehors
+        document.addEventListener('click', function(e) {
+            const loginModal = document.getElementById('loginModal');
+            const signupModal = document.getElementById('signupModal');
+            if (e.target === loginModal) {
+                closeLoginModal();
+            }
+            if (e.target === signupModal) {
+                closeSignupModal();
+            }
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page catalogue chargée');
+            
+            // Gérer le formulaire de connexion
+            document.getElementById('loginForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Connexion...';
+                
+                try {
+                    const userCredential = await firebase.auth().signInWithEmailAndPassword(email, password);
+                    console.log('Connexion réussie:', userCredential.user.uid);
+                    showNotification('Connexion réussie!', 'success');
+                    closeLoginModal();
+                    
+                    // Si un cours était en attente
+                    if (pendingCourseId && pendingAction === 'enroll') {
+                        // Attendre un peu pour que l'auth state soit à jour
+                        setTimeout(() => {
+                            enrollCourse(pendingCourseId);
+                            pendingCourseId = null;
+                            pendingAction = null;
+                        }, 500);
+                    } else if (pendingCourseId && pendingAction === 'view') {
+                        window.location.href = 'course-view.html?id=' + pendingCourseId;
+                    } else {
+                        // Recharger la page pour mettre à jour l'interface
+                        location.reload();
+                    }
+                } catch (error) {
+                    console.error('Erreur connexion:', error);
+                    showNotification('Erreur: ' + (error.message || 'Email ou mot de passe incorrect'), 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            });
+            
+            // Gérer le formulaire d'inscription
+            document.getElementById('signupForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('signupName').value;
+                const email = document.getElementById('signupEmail').value;
+                const password = document.getElementById('signupPassword').value;
+                const confirmPassword = document.getElementById('signupConfirmPassword').value;
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                
+                if (password !== confirmPassword) {
+                    showNotification('Les mots de passe ne correspondent pas', 'error');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    showNotification('Le mot de passe doit contenir au moins 6 caractères', 'error');
+                    return;
+                }
+                
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Création du compte...';
+                
+                try {
+                    // Créer le compte
+                    const userCredential = await firebase.auth().createUserWithEmailAndPassword(email, password);
+                    const user = userCredential.user;
+                    
+                    // Mettre à jour le profil
+                    await user.updateProfile({ displayName: name });
+                    
+                    // Créer le document utilisateur dans Firestore
+                    await db.collection('users').doc(user.uid).set({
+                        name: name,
+                        email: email,
+                        role: 'student',
+                        courses: [],
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    
+                    console.log('Compte créé:', user.uid);
+                    showNotification('Compte créé avec succès! Bienvenue ' + name + '!', 'success');
+                    closeSignupModal();
+                    
+                    // Si un cours était en attente
+                    if (pendingCourseId && pendingAction === 'enroll') {
+                        setTimeout(() => {
+                            enrollCourse(pendingCourseId);
+                            pendingCourseId = null;
+                            pendingAction = null;
+                        }, 500);
+                    } else if (pendingCourseId && pendingAction === 'view') {
+                        window.location.href = 'course-view.html?id=' + pendingCourseId;
+                    } else {
+                        location.reload();
+                    }
+                } catch (error) {
+                    console.error('Erreur inscription:', error);
+                    let errorMessage = 'Erreur lors de la création du compte';
+                    if (error.code === 'auth/email-already-in-use') {
+                        errorMessage = 'Cet email est déjà utilisé';
+                    } else if (error.code === 'auth/weak-password') {
+                        errorMessage = 'Le mot de passe est trop faible';
+                    } else if (error.code === 'auth/invalid-email') {
+                        errorMessage = 'Email invalide';
+                    }
+                    showNotification(errorMessage, 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            });
+            
+            // Google Login button
+            const googleLoginBtn = document.getElementById('googleLoginBtn');
+            if (googleLoginBtn) {
+                googleLoginBtn.addEventListener('click', handleGoogleLogin);
+            }
+            
+            // Google Signup button
+            const googleSignupBtn = document.getElementById('googleSignupBtn');
+            if (googleSignupBtn) {
+                googleSignupBtn.addEventListener('click', handleGoogleLogin);
+            }
+            
+            // Attendre que Firebase soit prêt
+            if (typeof firebase !== 'undefined' && firebase.auth) {
+                console.log('Firebase disponible');
+                
+                firebase.auth().onAuthStateChanged(async function(user) {
+                    console.log('Auth state changed, user:', user ? user.uid : 'non connecté');
+                    
+                    if (user) {
+                        currentUserId = user.uid;
+                        
+                        // Mettre à jour le lien de retour pour les utilisateurs connectés
+                        const backLink = document.getElementById('backLink');
+                        const backLinkText = document.getElementById('backLinkText');
+                        
+                        // Charger les cours de l'utilisateur
+                        try {
+                            const userDoc = await db.collection('users').doc(user.uid).get();
+                            if (userDoc.exists) {
+                                userCourses = userDoc.data().courses || [];
+                                // Afficher le bouton créer cours si admin ou formateur
+                                const userRole = userDoc.data().role || 'student';
+                                currentUserRole = userRole;
+                                
+                                // Mettre à jour le lien de retour selon le rôle
+                                if (userRole === 'admin') {
+                                    backLink.href = 'dashboard-admin.html';
+                                    backLinkText.textContent = 'Retour au tableau de bord';
+                                } else if (userRole === 'formateur') {
+                                    backLink.href = 'dashboard-formateur.html';
+                                    backLinkText.textContent = 'Retour au tableau de bord';
+                                } else {
+                                    backLink.href = 'dashboard.html';
+                                    backLinkText.textContent = 'Retour au tableau de bord';
+                                }
+                                
+                                if (userRole === 'admin' || userRole === 'formateur') {
+                                    document.getElementById('createCourseBtn').style.display = 'inline-flex';
+                                }
+                            }
+                        } catch (e) {
+                            console.error('Erreur chargement user:', e);
+                        }
+                    } else {
+                        // Utilisateur non connecté
+                        currentUserId = null;
+                        userCourses = [];
+                        currentUserRole = 'student';
+                    }
+                    loadCourses();
+                });
+            } else {
+                console.log('Firebase non disponible, chargement direct');
+                loadCourses();
+            }
+            
+            // Filtres
+            document.getElementById('searchCourses').addEventListener('input', filterCourses);
+            document.getElementById('filterLevel').addEventListener('change', filterCourses);
+            document.getElementById('filterCategory').addEventListener('change', filterCourses);
+        });
+        
+        async function loadCourses() {
+            try {
+                console.log('=== CHARGEMENT DES COURS ===');
+                
+                // Vérifier que db est disponible
+                if (typeof db === 'undefined') {
+                    console.error('db non défini!');
+                    renderEmptyCatalogue();
+                    return;
+                }
+                
+                // Charger directement depuis Firestore
+                console.log('Requête Firestore...');
+                const snapshot = await db.collection('courses').get();
+                console.log('Nombre de documents:', snapshot.docs.length);
+                
+                const allCoursesRaw = [];
+                
+                // Charger tous les cours avec leurs modules (y compris sous-collection)
+                for (const doc of snapshot.docs) {
+                    const data = doc.data();
+                    console.log('Cours trouvé:', doc.id, '- Titre:', data.title, '- Status:', data.status);
+                    
+                    // Parser les modules si nécessaire
+                    let modules = data.modules || [];
+                    if (modules.length === 0 && data.modulesData) {
+                        try {
+                            if (typeof data.modulesData === 'string') {
+                                modules = JSON.parse(data.modulesData);
+                            } else if (Array.isArray(data.modulesData)) {
+                                modules = data.modulesData;
+                            }
+                        } catch (e) {
+                            console.log('Erreur parsing modulesData pour', doc.id);
+                        }
+                    }
+                    
+                    // Si toujours pas de modules, charger depuis la sous-collection
+                    if (modules.length === 0) {
+                        try {
+                            const modulesSnapshot = await db.collection('courses').doc(doc.id).collection('modules').get();
+                            if (!modulesSnapshot.empty) {
+                                modules = modulesSnapshot.docs.map(m => ({ id: m.id, ...m.data() }));
+                                console.log('Modules chargés depuis sous-collection pour', doc.id, ':', modules.length);
+                            }
+                        } catch (e) {
+                            console.log('Erreur chargement sous-collection modules pour', doc.id);
+                        }
+                    }
+                    
+                    // Aussi utiliser modulesCount si disponible
+                    const moduleCount = modules.length || data.modulesCount || 0;
+                    
+                    allCoursesRaw.push({ id: doc.id, ...data, modules: modules, modulesCount: moduleCount });
+                }
+                
+                if (allCoursesRaw.length === 0) {
+                    console.log('Aucun cours dans la collection');
+                    renderEmptyCatalogue();
+                    return;
+                }
+                
+                // Filtrer les cours publiés (accepter plusieurs status)
+                allCourses = allCoursesRaw.filter(c => {
+                    const status = (c.status || '').toLowerCase();
+                    const isPublished = status === 'published' || status === 'publié' || status === 'active' || status === '';
+                    console.log(`  ${c.title}: status="${status}" -> affiché=${isPublished}`);
+                    return isPublished;
+                });
+                
+                console.log('Cours à afficher:', allCourses.length);
+                
+                if (allCourses.length === 0) {
+                    console.log('Aucun cours publié à afficher');
+                    renderEmptyCatalogue();
+                    return;
+                }
+                
+                // Extraire les catégories uniques
+                const categories = new Set();
+                allCourses.forEach(course => {
+                    if (course.categories) {
+                        course.categories.forEach(cat => categories.add(cat));
+                    }
+                });
+                
+                // Remplir le filtre de catégories
+                const categorySelect = document.getElementById('filterCategory');
+                categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat;
+                    option.textContent = cat;
+                    categorySelect.appendChild(option);
+                });
+                
+                renderCourses(allCourses);
+                
+            } catch (error) {
+                console.error('Erreur chargement cours:', error);
+                renderEmptyCatalogue();
+            }
+        }
+        
+        function filterCourses() {
+            const search = document.getElementById('searchCourses').value.toLowerCase();
+            const level = document.getElementById('filterLevel').value;
+            const category = document.getElementById('filterCategory').value;
+            
+            let filtered = allCourses;
+            
+            if (search) {
+                filtered = filtered.filter(c => 
+                    c.title?.toLowerCase().includes(search) ||
+                    c.description?.toLowerCase().includes(search)
+                );
+            }
+            
+            if (level) {
+                filtered = filtered.filter(c => c.level === level);
+            }
+            
+            if (category) {
+                filtered = filtered.filter(c => c.categories?.includes(category));
+            }
+            
+            renderCourses(filtered);
+        }
+        
+        function renderCourses(courses) {
+            const container = document.getElementById('coursesGrid');
+            
+            if (!courses || courses.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-catalogue" style="grid-column: 1 / -1;">
+                        <p>Aucun cours trouvé</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = courses.map(course => {
+                const isEnrolled = userCourses.includes(course.id);
+                const price = course.price || 0;
+                const salePrice = course.salePrice || null;
+                const hasPromo = salePrice && salePrice < price;
+                const displayPrice = hasPromo ? salePrice : price;
+                const level = getLevelLabel(course.level);
+                
+                // Récupérer l'image du cours (vérifier tous les champs possibles)
+                let imageUrl = course.featuredImage || course.thumbnail || course.imageUrl || course.image || course.coverImage || '';
+                
+                // Debug: afficher les infos d'image
+                console.log('Cours:', course.title, '| Image fields:', {
+                    featuredImage: course.featuredImage,
+                    thumbnail: course.thumbnail,
+                    imageUrl: course.imageUrl,
+                    image: course.image,
+                    coverImage: course.coverImage
+                });
+                
+                // Exclure les valeurs invalides
+                if (imageUrl === 'PENDING_UPLOAD' || imageUrl === 'null' || imageUrl === 'undefined') {
+                    imageUrl = '';
+                }
+                
+                // Vérifier si l'image est valide
+                const hasValidImage = imageUrl && 
+                    imageUrl.length > 10 && 
+                    (imageUrl.startsWith('http') || imageUrl.startsWith('data:') || imageUrl.startsWith('blob:'));
+                
+                console.log('Image URL finale:', imageUrl, '| Valid:', hasValidImage);
+                
+                // Générer l'affichage du prix
+                let priceHTML = '';
+                if (price === 0) {
+                    priceHTML = `<span class="course-price free">Gratuit</span>`;
+                } else if (hasPromo) {
+                    const discount = Math.round((1 - salePrice / price) * 100);
+                    priceHTML = `
+                        <div class="price-container">
+                            <span class="original-price">${price} HTG</span>
+                            <span class="sale-price">${salePrice} HTG<span class="sale-badge">-${discount}%</span></span>
+                        </div>
+                    `;
+                } else {
+                    priceHTML = `<span class="course-price">${price} HTG</span>`;
+                }
+                
+                // Nettoyer la description HTML
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = course.description || '';
+                const cleanDescription = tempDiv.textContent || tempDiv.innerText || 'Aucune description';
+                
+                return `
+                    <div class="course-card" onclick="viewCourseDetails('${course.id}')" style="cursor: pointer;">
+                        <div class="course-card-image">
+                            ${hasValidImage ? 
+                                `<img src="${imageUrl}" alt="${course.title || 'Cours'}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                 <div class="course-image-placeholder" style="display: none; width: 100%; height: 100%; background: linear-gradient(135deg, #5d5033 0%, #3d6b5d 100%); align-items: center; justify-content: center; flex-direction: column; position: absolute; top: 0; left: 0;">
+                                    <span style="font-size: 40px; opacity: 0.4;">📚</span>
+                                    <span style="color: white; opacity: 0.7; font-size: 12px; margin-top: 6px;">Formation</span>
+                                 </div>` 
+                                : 
+                                `<div class="course-image-placeholder" style="width: 100%; height: 100%; background: linear-gradient(135deg, #5d5033 0%, #3d6b5d 100%); display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                                    <span style="font-size: 40px; opacity: 0.4;">📚</span>
+                                    <span style="color: white; opacity: 0.7; font-size: 12px; margin-top: 6px;">Formation</span>
+                                 </div>`
+                            }
+                            <span class="course-level">${level}</span>
+                            ${(currentUserRole === 'admin' || currentUserRole === 'formateur') ? `
+                                <button class="edit-course-btn" onclick="event.stopPropagation(); editCourse('${course.id}')" title="Modifier ce cours" style="position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.95); border: none; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 10;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                    </svg>
+                                </button>
+                            ` : ''}
+                        </div>
+                        <div class="course-card-content">
+                            <h3>${course.title || 'Sans titre'}</h3>
+                            <p class="course-formateur">Par ${course.formateur || 'Formateur'}</p>
+                            <p class="course-description">${cleanDescription}</p>
+                            <div class="course-stats">
+                                <span>👥 ${course.studentsCount || 0} étudiants</span>
+                                <span>⭐ ${course.rating || 0}</span>
+                                <span>📚 ${course.modulesCount || (course.modules || []).length} modules</span>
+                            </div>
+                            <div class="course-footer">
+                                ${priceHTML}
+                                ${isEnrolled ? 
+                                    `<button class="enroll-btn" onclick="event.stopPropagation(); continueCourse('${course.id}')">Continuer</button>` :
+                                    (currentUserId ? 
+                                        (displayPrice > 0 ? 
+                                            `<button class="enroll-btn buy-btn" onclick="event.stopPropagation(); buyCourse('${course.id}')">💳 Acheter</button>` :
+                                            `<button class="enroll-btn" onclick="event.stopPropagation(); enrollCourse('${course.id}')">S'inscrire</button>`
+                                        ) :
+                                        `<button class="enroll-btn" onclick="event.stopPropagation(); viewCourseDetails('${course.id}')">Voir le cours</button>`
+                                    )
+                                }
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function renderEmptyCatalogue() {
+            const container = document.getElementById('coursesGrid');
+            container.innerHTML = `
+                <div class="empty-catalogue" style="grid-column: 1 / -1;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+                    </svg>
+                    <h3>Aucun cours disponible</h3>
+                    <p>Revenez bientôt pour découvrir nos nouvelles formations !</p>
+                </div>
+            `;
+        }
+        
+        async function enrollCourse(courseId) {
+            if (!currentUserId) {
+                // Ouvrir le modal de connexion
+                openLoginModal(courseId);
+                return;
+            }
+            
+            try {
+                const result = await enrollUserToCourse(currentUserId, courseId);
+                
+                if (result.success) {
+                    alert('✅ Inscription réussie !');
+                    userCourses.push(courseId);
+                    renderCourses(allCourses);
+                } else if (result.requiresPayment) {
+                    // Cours payant - rediriger vers la page d'achat
+                    alert('💳 Ce cours est payant (' + result.price + ' HTG). Vous allez être redirigé vers la page d\'achat.');
+                    window.location.href = 'course-view.html?id=' + courseId;
+                } else {
+                    alert('❌ Erreur lors de l\'inscription: ' + (result.message || 'Erreur inconnue'));
+                }
+            } catch (error) {
+                console.error('Erreur inscription:', error);
+                alert('❌ Erreur lors de l\'inscription');
+            }
+        }
+        
+        function continueCourse(courseId) {
+            window.location.href = 'course-learn.html?id=' + courseId;
+        }
+        
+        function viewCourseDetails(courseId) {
+            // Permettre à tous de voir les détails du cours
+            window.location.href = 'course-view.html?id=' + courseId;
+        }
+        
+        async function buyCourse(courseId) {
+            // Trouver le cours dans la liste
+            const course = allCourses.find(c => c.id === courseId);
+            if (!course) {
+                alert('Cours non trouvé');
+                return;
+            }
+            
+            const user = firebase.auth().currentUser;
+            if (!user) {
+                alert('Veuillez vous connecter pour acheter ce cours.');
+                return;
+            }
+            
+            const price = course.salePrice || course.price || 0;
+            const courseTitle = course.title || 'Cours';
+            
+            // Rediriger vers Stripe Checkout
+            if (typeof showPaymentMethodModal === 'function') {
+                showPaymentMethodModal({
+                    type: 'course',
+                    courseId: courseId,
+                    courseTitle: courseTitle,
+                    price: price
+                });
+            } else {
+                // Fallback: utiliser l'ancienne méthode
+                if (typeof handlePurchase === 'function') {
+                    await handlePurchase(courseId, courseTitle, price);
+                } else {
+                    window.location.href = 'course-view.html?id=' + courseId;
+                }
+            }
+        }
+        
+        function editCourse(courseId) {
+            window.location.href = 'course-builder.html?edit=' + courseId;
+        }
+        
+        function getLevelLabel(level) {
+            const levels = {
+                'beginner': 'Débutant',
+                'debutant': 'Débutant',
+                'intermediate': 'Intermédiaire',
+                'intermediaire': 'Intermédiaire',
+                'advanced': 'Avancé',
+                'avance': 'Avancé',
+                'all': 'Tous niveaux'
+            };
+            return levels[level] || level || 'Tous niveaux';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,560 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migration des Images - Eloquence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        h1 svg {
+            color: #667eea;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+        
+        .warning svg {
+            color: #856404;
+            flex-shrink: 0;
+        }
+        
+        .warning p {
+            color: #856404;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .info-box h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .info-box li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .info-box li:last-child {
+            border-bottom: none;
+        }
+        
+        .info-box li svg {
+            color: #28a745;
+        }
+        
+        .progress-container {
+            display: none;
+            margin-bottom: 25px;
+        }
+        
+        .progress-container.active {
+            display: block;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        
+        .progress-text {
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+        }
+        
+        .current-course {
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            margin-top: 15px;
+        }
+        
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+        
+        .result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .result.success {
+            display: block;
+            background: #d4edda;
+            border: 1px solid #28a745;
+        }
+        
+        .result.success h3 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+        
+        .result.success p {
+            color: #155724;
+            font-size: 14px;
+        }
+        
+        .result.error {
+            display: block;
+            background: #f8d7da;
+            border: 1px solid #dc3545;
+        }
+        
+        .result.error h3 {
+            color: #721c24;
+            margin-bottom: 10px;
+        }
+        
+        .result.error p {
+            color: #721c24;
+            font-size: 14px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 8px;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        #loginRequired {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        #loginRequired.active {
+            display: block;
+        }
+        
+        #migrationPanel {
+            display: none;
+        }
+        
+        #migrationPanel.active {
+            display: block;
+        }
+        
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive Mobile */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .container {
+                padding: 25px 20px;
+                border-radius: 16px;
+            }
+            
+            h1 {
+                font-size: 1.3rem;
+                gap: 10px;
+            }
+            
+            h1 svg {
+                width: 26px;
+                height: 26px;
+            }
+            
+            .subtitle {
+                font-size: 12px;
+            }
+            
+            .warning {
+                padding: 12px;
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .warning p {
+                font-size: 12px;
+            }
+            
+            .info-box {
+                padding: 15px;
+            }
+            
+            .info-box h3 {
+                font-size: 14px;
+            }
+            
+            .info-box li {
+                font-size: 13px;
+                padding: 6px 0;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .stat {
+                padding: 10px;
+            }
+            
+            .stat-value {
+                font-size: 20px;
+            }
+            
+            .stat-label {
+                font-size: 10px;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            Migration des Images
+        </h1>
+        <p class="subtitle">Migrer les images base64 vers Firebase Storage pour de meilleures performances</p>
+        
+        <!-- Login Required -->
+        <div id="loginRequired">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2" style="margin-bottom:20px;">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <h3 style="color:#dc3545;margin-bottom:10px;">Connexion requise</h3>
+            <p style="color:#666;margin-bottom:20px;">Vous devez être connecté en tant qu'administrateur pour effectuer la migration.</p>
+            <a href="/" class="btn btn-primary" style="text-decoration:none;">Se connecter</a>
+        </div>
+        
+        <!-- Migration Panel -->
+        <div id="migrationPanel">
+            <div class="warning">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <p>
+                    <strong>Important:</strong> Cette opération va télécharger toutes les images stockées en base64 dans Firestore 
+                    et les uploader vers Firebase Storage. Cela peut prendre plusieurs minutes selon le nombre d'images.
+                    Ne fermez pas cette page pendant la migration.
+                </p>
+            </div>
+            
+            <div class="info-box">
+                <h3>Avantages de la migration</h3>
+                <ul>
+                    <li>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Chargement des pages 10x plus rapide
+                    </li>
+                    <li>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Réduction de la taille des documents Firestore
+                    </li>
+                    <li>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Meilleure mise en cache des images
+                    </li>
+                    <li>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Plus de timeout lors du chargement des cours
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">Préparation...</div>
+                <div class="current-course" id="currentCourse"></div>
+            </div>
+            
+            <div class="result" id="result"></div>
+            
+            <button class="btn btn-primary" id="migrateBtn" onclick="startMigration()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                Démarrer la migration
+            </button>
+            
+            <a href="/dashboard-admin.html" class="btn btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Retour au Dashboard
+            </a>
+        </div>
+    </div>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    
+    <script>
+        // Vérifier l'authentification
+        firebase.auth().onAuthStateChanged(async function(user) {
+            if (user) {
+                // Vérifier si admin
+                const userDoc = await db.collection('users').doc(user.uid).get();
+                if (userDoc.exists && userDoc.data().role === 'admin') {
+                    document.getElementById('loginRequired').classList.remove('active');
+                    document.getElementById('migrationPanel').classList.add('active');
+                } else {
+                    document.getElementById('loginRequired').classList.add('active');
+                    document.getElementById('migrationPanel').classList.remove('active');
+                    document.querySelector('#loginRequired p').textContent = 'Seuls les administrateurs peuvent effectuer la migration.';
+                }
+            } else {
+                document.getElementById('loginRequired').classList.add('active');
+                document.getElementById('migrationPanel').classList.remove('active');
+            }
+        });
+        
+        async function startMigration() {
+            const btn = document.getElementById('migrateBtn');
+            const progressContainer = document.getElementById('progressContainer');
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            const currentCourse = document.getElementById('currentCourse');
+            const result = document.getElementById('result');
+            
+            // Désactiver le bouton
+            btn.disabled = true;
+            btn.innerHTML = '<div class="spinner"></div> Migration en cours...';
+            
+            // Afficher la progression
+            progressContainer.classList.add('active');
+            result.className = 'result';
+            result.style.display = 'none';
+            
+            try {
+                const migrationResult = await migrateAllCoursesImages(function(progress) {
+                    const percent = Math.round((progress.current / progress.total) * 100);
+                    progressFill.style.width = percent + '%';
+                    progressText.textContent = `${progress.migrated} cours migrés sur ${progress.total}`;
+                    currentCourse.textContent = progress.currentCourse ? `En cours: ${progress.currentCourse}` : '';
+                });
+                
+                if (migrationResult.success) {
+                    result.className = 'result success';
+                    result.innerHTML = `
+                        <h3>✅ Migration terminée avec succès!</h3>
+                        <p>Les images de vos cours ont été migrées vers Firebase Storage.</p>
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-value">${migrationResult.total}</div>
+                                <div class="stat-label">Total cours</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">${migrationResult.migrated}</div>
+                                <div class="stat-label">Migrés</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">${migrationResult.skipped || 0}</div>
+                                <div class="stat-label">Déjà OK</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">${migrationResult.errors}</div>
+                                <div class="stat-label">Erreurs</div>
+                            </div>
+                        </div>
+                    `;
+                    progressFill.style.width = '100%';
+                    progressText.textContent = 'Migration terminée!';
+                } else {
+                    throw new Error(migrationResult.message);
+                }
+            } catch (error) {
+                console.error('Erreur migration:', error);
+                result.className = 'result error';
+                result.innerHTML = `
+                    <h3>❌ Erreur lors de la migration</h3>
+                    <p>${error.message}</p>
+                `;
+            }
+            
+            // Réactiver le bouton
+            btn.disabled = false;
+            btn.innerHTML = `
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                Relancer la migration
+            `;
+            
+            currentCourse.textContent = '';
+        }
+    </script>
+</body>
+</html>

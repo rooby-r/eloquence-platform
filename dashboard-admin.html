@@ -1,0 +1,1097 @@
+﻿<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eloquence - Administration</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" href="logo.jpeg">
+    <link rel="stylesheet" href="dashboard-admin.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    <script>
+        // Navigation fonction - définie immédiatement
+        function navigateTo(sectionId) {
+            console.log('Navigation vers:', sectionId);
+            
+            // Désactiver tous les nav-items
+            var navItems = document.querySelectorAll('.nav-item');
+            for (var i = 0; i < navItems.length; i++) {
+                navItems[i].classList.remove('active');
+            }
+            
+            // Activer le nav-item correspondant
+            var navItem = document.querySelector('.nav-item[data-section="' + sectionId + '"]');
+            if (navItem) navItem.classList.add('active');
+            
+            // Cacher toutes les sections
+            var sections = document.querySelectorAll('.content-section');
+            for (var j = 0; j < sections.length; j++) {
+                sections[j].classList.remove('active');
+                sections[j].style.display = 'none';
+            }
+            
+            // Afficher la section cible
+            var section = document.getElementById(sectionId);
+            if (section) {
+                section.classList.add('active');
+                section.style.display = 'block';
+                console.log('Section activée:', sectionId);
+            } else {
+                console.error('Section non trouvée:', sectionId);
+            }
+            
+            return false;
+        }
+        
+        // Fonctions Modals
+        function openAddFormateurModal() {
+            console.log('Ouverture modal formateur');
+            var modal = document.getElementById('addFormateurModal');
+            if (modal) {
+                modal.classList.add('active');
+                modal.style.display = 'flex';
+            } else {
+                alert('Modal non trouvé!');
+            }
+        }
+        
+        function openAddCourseModal() {
+            // Rediriger vers le constructeur de cours
+            window.location.href = '/course-builder.html';
+        }
+        
+        function closeModal(modalId) {
+            var modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+                modal.style.display = 'none';
+            }
+        }
+        
+        function openModal(modalId) {
+            var modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                modal.style.display = 'flex';
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="/dashboard-admin.html" class="sidebar-header" style="text-decoration: none; color: inherit; cursor: pointer;">
+            <img src="logo.jpeg" alt="Logo" class="sidebar-logo">
+            <h2>Eloquence</h2>
+            <span class="role-badge admin">Administrateur</span>
+        </a>
+        <nav class="sidebar-nav">
+            <a href="javascript:void(0)" class="nav-item active" data-section="dashboard" onclick="navigateTo('dashboard'); return false;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Tableau de bord</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-item" data-section="formateurs" onclick="navigateTo('formateurs'); return false;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Formateurs</span>
+                <span class="badge" id="formateursBadge">0</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-item" data-section="etudiants" onclick="navigateTo('etudiants'); return false;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span>Étudiants</span>
+                <span class="badge" id="etudiantsBadge">0</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-item" data-section="cours" onclick="navigateTo('cours'); return false;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <span>Cours</span>
+                <span class="badge" id="coursBadge">0</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-item" data-section="filieres" onclick="navigateTo('filieres'); return false;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Filières</span>
+                <span class="badge" id="filieresBadge">0</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-item" data-section="statistiques" onclick="navigateTo('statistiques'); return false;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span>Statistiques</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-item" data-section="evenements" onclick="navigateTo('evenements'); return false;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>Événements</span>
+                <span class="badge" id="eventsBadge">0</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-item" data-section="comptabilite" onclick="navigateTo('comptabilite'); return false;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                <span>Comptabilité</span>
+            </a>
+            <a href="javascript:void(0)" class="nav-item" data-section="parametres" onclick="navigateTo('parametres'); return false;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>Paramètres</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item" id="logoutBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Déconnexion</span>
+            </a>
+        </div>
+    </aside>
+    
+    <!-- Overlay pour sidebar mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="search-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" placeholder="Rechercher..." id="searchInput">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Admin</span>
+                        <span class="user-role">Administrateur</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner admin">
+                <div class="welcome-text">
+                    <h1>Panneau d'Administration 🛡️</h1>
+                    <p>Gérez les formateurs, étudiants et cours de la plateforme</p>
+                </div>
+                <div class="welcome-stats">
+                    <div class="quick-stat">
+                        <span class="stat-number" id="totalFormateurs">0</span>
+                        <span class="stat-label">Formateurs</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number" id="totalEtudiants">0</span>
+                        <span class="stat-label">Étudiants</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="stat-number" id="totalCours">0</span>
+                        <span class="stat-label">Cours</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="stat-details">
+                        <span class="stat-title">Formateurs Actifs</span>
+                        <span class="stat-value" id="activeFormateurs">0</span>
+                        <span class="stat-change positive" id="formateursTrend">+0 ce mois</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-details">
+                        <span class="stat-title">Étudiants Inscrits</span>
+                        <span class="stat-value" id="activeEtudiants">0</span>
+                        <span class="stat-change positive" id="etudiantsTrend">+0 ce mois</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-details">
+                        <span class="stat-title">Cours Publiés</span>
+                        <span class="stat-value" id="publishedCourses">0</span>
+                        <span class="stat-change positive" id="coursTrend">+0 ce mois</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-details">
+                        <span class="stat-title">Revenus Totaux</span>
+                        <span class="stat-value" id="totalRevenue">0 HTG</span>
+                        <span class="stat-change positive" id="revenuTrend">+0% ce mois</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Activités Récentes -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Activités Récentes</h3>
+                        <a href="#" class="see-all">Voir tout</a>
+                    </div>
+                    <div class="activity-list" id="recentActivities">
+                        <p style="text-align:center; color:#64748b; padding:20px;">Chargement des activités...</p>
+                    </div>
+                </div>
+
+                <!-- Actions Rapides -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Actions Rapides</h3>
+                    </div>
+                    <div class="actions-grid">
+                        <button class="action-btn" onclick="openAddFormateurModal()">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="8.5" cy="7" r="4"></circle>
+                                <line x1="20" y1="8" x2="20" y2="14"></line>
+                                <line x1="23" y1="11" x2="17" y2="11"></line>
+                            </svg>
+                            <span>Ajouter Formateur</span>
+                        </button>
+                        <button class="action-btn" onclick="window.location.href = '/course-builder.html'">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="12" y1="18" x2="12" y2="12"></line>
+                                <line x1="9" y1="15" x2="15" y2="15"></line>
+                            </svg>
+                            <span>Créer un Cours</span>
+                        </button>
+                        <button class="action-btn" onclick="window.location.href = '/filiere-builder.html'">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                                <line x1="12" y1="11" x2="12" y2="17"></line>
+                                <line x1="9" y1="14" x2="15" y2="14"></line>
+                            </svg>
+                            <span>Créer une Filière</span>
+                        </button>
+                        <button class="action-btn" onclick="exportData()">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>Exporter Données</span>
+                        </button>
+                        <button class="action-btn" onclick="viewReports()">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                            <span>Voir Rapports</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formateurs Section -->
+        <section id="formateurs" class="content-section">
+            <div class="section-header">
+                <h2>Gestion des Formateurs</h2>
+                <button class="btn-primary" onclick="openAddFormateurModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Ajouter un Formateur
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table" id="formateursTable">
+                    <thead>
+                        <tr>
+                            <th>Formateur</th>
+                            <th>Email</th>
+                            <th>Spécialité</th>
+                            <th>Cours</th>
+                            <th>Étudiants</th>
+                            <th>Note</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="formateursTableBody">
+                        <!-- Données dynamiques -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Étudiants Section -->
+        <section id="etudiants" class="content-section">
+            <div class="section-header">
+                <h2>Gestion des Étudiants</h2>
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <button class="btn-primary" onclick="openModal('enrollStudentModal')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <line x1="20" y1="8" x2="20" y2="14"></line>
+                            <line x1="23" y1="11" x2="17" y2="11"></line>
+                        </svg>
+                        Inscrire un étudiant
+                    </button>
+                    <div class="filter-group">
+                        <select class="filter-select" id="courseFilter">
+                            <option value="">Tous les cours</option>
+                        </select>
+                        <select class="filter-select" id="statusFilter">
+                            <option value="">Tous les statuts</option>
+                            <option value="active">Actif</option>
+                            <option value="inactive">Inactif</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table" id="etudiantsTable">
+                    <thead>
+                        <tr>
+                            <th>Étudiant</th>
+                            <th>Email</th>
+                            <th>Cours Inscrits</th>
+                            <th>Progression</th>
+                            <th>Points</th>
+                            <th>Dernière Activité</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="etudiantsTableBody">
+                        <!-- Données dynamiques -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Cours Section -->
+        <section id="cours" class="content-section">
+            <div class="section-header">
+                <h2>Gestion des Cours</h2>
+                <button class="btn-primary" onclick="window.location.href = '/course-builder.html'">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Créer un Cours
+                </button>
+            </div>
+
+            <div class="courses-tabs">
+                <button class="tab-btn active" data-filter="all">Tous</button>
+                <button class="tab-btn" data-filter="published">Publiés</button>
+                <button class="tab-btn" data-filter="draft">Brouillons</button>
+            </div>
+
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Données dynamiques -->
+            </div>
+        </section>
+
+        <!-- Filières Section -->
+        <section id="filieres" class="content-section">
+            <div class="section-header">
+                <h2>Gestion des Filières</h2>
+                <button class="btn-primary" onclick="window.location.href = '/filiere-builder.html'">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Créer une Filière
+                </button>
+            </div>
+
+            <div class="courses-tabs">
+                <button class="tab-btn active" data-filter="all" onclick="filterFilieres('all')">Toutes</button>
+                <button class="tab-btn" data-filter="published" onclick="filterFilieres('published')">Publiées</button>
+                <button class="tab-btn" data-filter="draft" onclick="filterFilieres('draft')">Brouillons</button>
+            </div>
+
+            <div class="filieres-grid" id="filieresGrid">
+                <!-- Données dynamiques -->
+                <div style="text-align: center; padding: 40px; color: #666;">
+                    Chargement des filières...
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistiques Section -->
+        <section id="statistiques" class="content-section">
+            <div class="section-header">
+                <h2>Statistiques de la Plateforme</h2>
+            </div>
+
+            <div class="stats-overview">
+                <div class="stat-box">
+                    <h4>Inscriptions ce mois</h4>
+                    <span class="big-number" id="monthlySignups">0</span>
+                    <span class="trend positive" id="signupsTrend">+0% vs mois dernier</span>
+                </div>
+                <div class="stat-box">
+                    <h4>Taux de complétion</h4>
+                    <span class="big-number" id="completionRate">0%</span>
+                    <span class="trend positive" id="completionTrend">Calcul en cours...</span>
+                </div>
+                <div class="stat-box">
+                    <h4>Note moyenne</h4>
+                    <span class="big-number" id="avgRating">0/5</span>
+                    <span class="trend neutral" id="ratingTrend">-</span>
+                </div>
+                <div class="stat-box">
+                    <h4>Revenus ce mois</h4>
+                    <span class="big-number" id="monthlyRevenue">0 HTG</span>
+                    <span class="trend positive" id="revenueTrend">-</span>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h4>Inscriptions par mois</h4>
+                    <div class="bar-chart" id="signupsChart">
+                        <!-- Chart dynamique -->
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h4>Cours les plus populaires</h4>
+                    <div class="popular-list" id="popularCourses">
+                        <!-- Liste dynamique -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Événements Section -->
+        <section id="evenements" class="content-section">
+            <div class="section-header">
+                <h2>Événements</h2>
+                <button class="add-btn" onclick="openModal('addEventModal')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Ajouter un Événement
+                </button>
+            </div>
+            
+            <div class="events-list-admin" id="eventsListAdmin">
+                <div style="text-align: center; padding: 40px; color: #666;">
+                    Chargement des événements...
+                </div>
+            </div>
+        </section>
+
+        <!-- Comptabilité Section -->
+        <section id="comptabilite" class="content-section">
+            <div class="section-header">
+                <h2>💰 Comptabilité & Revenus</h2>
+                <button class="btn-primary" onclick="exportFinancialReport()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Exporter le rapport
+                </button>
+            </div>
+
+            <!-- Résumé financier -->
+            <div class="financial-summary">
+                <div class="finance-card total">
+                    <div class="finance-icon">💵</div>
+                    <div class="finance-info">
+                        <span class="finance-label">Revenu Total</span>
+                        <span class="finance-value" id="accountingTotalRevenue">0 HTG</span>
+                    </div>
+                </div>
+                <div class="finance-card month">
+                    <div class="finance-icon">📅</div>
+                    <div class="finance-info">
+                        <span class="finance-label">Ce Mois</span>
+                        <span class="finance-value" id="accountingMonthRevenue">0 HTG</span>
+                    </div>
+                </div>
+                <div class="finance-card week">
+                    <div class="finance-icon">📊</div>
+                    <div class="finance-info">
+                        <span class="finance-label">Cette Semaine</span>
+                        <span class="finance-value" id="accountingWeekRevenue">0 HTG</span>
+                    </div>
+                </div>
+                <div class="finance-card transactions">
+                    <div class="finance-icon">🧾</div>
+                    <div class="finance-info">
+                        <span class="finance-label">Transactions</span>
+                        <span class="finance-value" id="accountingTotalTransactions">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenus par cours et filières -->
+            <div class="accounting-section">
+                <h3>📚 Revenus par Cours & Filières</h3>
+                <div class="table-container">
+                    <table class="data-table" id="courseRevenueTable">
+                        <thead>
+                            <tr>
+                                <th>Cours / Filière</th>
+                                <th>Prix</th>
+                                <th>Étudiants Payants</th>
+                                <th>Inscriptions Gratuites</th>
+                                <th>Revenu Total</th>
+                                <th>% du Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="courseRevenueBody">
+                            <tr><td colspan="6" style="text-align:center;">Chargement...</td></tr>
+                        </tbody>
+                        <tfoot id="courseRevenueFoot">
+                            <tr class="total-row">
+                                <td><strong>TOTAL</strong></td>
+                                <td>-</td>
+                                <td id="totalPaidStudents">0</td>
+                                <td id="totalFreeStudents">0</td>
+                                <td id="totalRevenueSum">0 HTG</td>
+                                <td>100%</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Historique des transactions -->
+            <div class="accounting-section">
+                <h3>🧾 Historique des Transactions</h3>
+                <div class="filter-row" style="margin-bottom: 15px; display: flex; gap: 15px; align-items: center;">
+                    <select id="transactionFilter" class="filter-select" onchange="filterTransactions()">
+                        <option value="all">Toutes les transactions</option>
+                        <option value="paid">Paiements reçus</option>
+                        <option value="admin_granted">Inscriptions gratuites (admin)</option>
+                        <option value="refund">Remboursements</option>
+                    </select>
+                    <input type="month" id="transactionMonth" class="filter-select" onchange="filterTransactions()">
+                </div>
+                <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+                    <table class="data-table" id="transactionsTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Étudiant</th>
+                                <th>Cours</th>
+                                <th>Type</th>
+                                <th>Montant</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsBody">
+                            <tr><td colspan="6" style="text-align:center;">Chargement...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <style>
+                .financial-summary {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                    gap: 20px;
+                    margin-bottom: 30px;
+                }
+                .finance-card {
+                    background: white;
+                    border-radius: 12px;
+                    padding: 20px;
+                    display: flex;
+                    align-items: center;
+                    gap: 15px;
+                    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+                    border-left: 4px solid;
+                }
+                .finance-card.total { border-color: #10b981; }
+                .finance-card.month { border-color: #3b82f6; }
+                .finance-card.week { border-color: #f59e0b; }
+                .finance-card.transactions { border-color: #8b5cf6; }
+                .finance-icon {
+                    font-size: 2rem;
+                }
+                .finance-info {
+                    display: flex;
+                    flex-direction: column;
+                }
+                .finance-label {
+                    font-size: 0.85rem;
+                    color: #6b7280;
+                }
+                .finance-value {
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                    color: #1f2937;
+                }
+                .accounting-section {
+                    background: white;
+                    border-radius: 12px;
+                    padding: 25px;
+                    margin-bottom: 25px;
+                    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+                }
+                .accounting-section h3 {
+                    margin: 0 0 20px 0;
+                    font-size: 1.2rem;
+                    color: #1f2937;
+                }
+                #courseRevenueTable tfoot .total-row {
+                    background: #f0fdf4;
+                    font-weight: 600;
+                }
+                #courseRevenueTable tfoot .total-row td {
+                    border-top: 2px solid #10b981;
+                }
+                .status-paid {
+                    background: #d1fae5;
+                    color: #059669;
+                    padding: 4px 10px;
+                    border-radius: 20px;
+                    font-size: 0.8rem;
+                    font-weight: 500;
+                }
+                .status-free {
+                    background: #e0e7ff;
+                    color: #4f46e5;
+                    padding: 4px 10px;
+                    border-radius: 20px;
+                    font-size: 0.8rem;
+                    font-weight: 500;
+                }
+                .status-refund {
+                    background: #fee2e2;
+                    color: #dc2626;
+                    padding: 4px 10px;
+                    border-radius: 20px;
+                    font-size: 0.8rem;
+                    font-weight: 500;
+                }
+                .revenue-bar {
+                    background: #e5e7eb;
+                    border-radius: 4px;
+                    height: 8px;
+                    width: 100px;
+                    display: inline-block;
+                    margin-right: 8px;
+                    overflow: hidden;
+                }
+                .revenue-bar-fill {
+                    background: #10b981;
+                    height: 100%;
+                    border-radius: 4px;
+                }
+            </style>
+        </section>
+
+        <!-- Paramètres Section -->
+        <section id="parametres" class="content-section">
+            <div class="section-header">
+                <h2>Paramètres</h2>
+                <button class="add-btn" onclick="openModal('addAdminModal')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Ajouter un Admin
+                </button>
+            </div>
+
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <h3>Informations Admin</h3>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label>Nom complet</label>
+                            <input type="text" id="adminName" value="Administrateur">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="adminEmail" value="admin@eloquence.com">
+                        </div>
+                        <button class="save-btn" onclick="saveAdminSettings()">Sauvegarder</button>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Paramètres Plateforme</h3>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label>Nom de la plateforme</label>
+                            <input type="text" id="platformName" value="Eloquence">
+                        </div>
+                        <div class="form-group">
+                            <label>Commission plateforme (%)</label>
+                            <input type="number" id="platformCommission" value="20" min="0" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Devise</label>
+                            <select id="platformCurrency">
+                                <option value="HTG">HTG - Gourde Haïtienne</option>
+                                <option value="USD">USD - Dollar Américain</option>
+                                <option value="EUR">EUR - Euro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Email de contact</label>
+                            <input type="email" id="platformEmail" placeholder="contact@eloquence.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Téléphone</label>
+                            <input type="tel" id="platformPhone" placeholder="+509 ...">
+                        </div>
+                        <button class="save-btn" onclick="savePlatformSettings()">Sauvegarder</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Ajouter Formateur -->
+    <div class="modal" id="addFormateurModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addFormateurModal')">&times;</span>
+            <h2>Ajouter un Formateur</h2>
+            <form id="addFormateurForm" onsubmit="handleAddFormateur(event)">
+                <div class="form-group">
+                    <label>Nom complet *</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe *</label>
+                    <input type="password" name="password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label>Spécialité *</label>
+                    <select name="specialty" required>
+                        <option value="">Sélectionner...</option>
+                        <option value="Communication">Communication</option>
+                        <option value="Leadership">Leadership</option>
+                        <option value="Écriture">Écriture Professionnelle</option>
+                        <option value="Vente">Techniques de Vente</option>
+                        <option value="Management">Management</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" name="phone">
+                </div>
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea name="bio" rows="3" placeholder="Courte description du formateur..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addFormateurModal')">Annuler</button>
+                    <button type="submit" class="btn-primary">Ajouter le Formateur</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Ajouter Cours -->
+    <div class="modal" id="addCourseModal">
+        <div class="modal-content large">
+            <span class="close" onclick="closeModal('addCourseModal')">&times;</span>
+            <h2>Créer un Cours</h2>
+            <form id="addCourseForm" onsubmit="handleAddCourse(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Titre du cours *</label>
+                        <input type="text" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Formateur *</label>
+                        <select name="formateur" id="courseFormateurSelect" required>
+                            <option value="">Sélectionner...</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Catégorie *</label>
+                        <select name="category" required>
+                            <option value="">Sélectionner...</option>
+                            <option value="Communication">Communication</option>
+                            <option value="Leadership">Leadership</option>
+                            <option value="Ecriture">Écriture</option>
+                            <option value="Vente">Vente</option>
+                            <option value="Management">Management</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Niveau *</label>
+                        <select name="level" required>
+                            <option value="Debutant">Débutant</option>
+                            <option value="Intermediaire">Intermédiaire</option>
+                            <option value="Avance">Avancé</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Prix (HTG) *</label>
+                        <input type="number" name="price" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Durée (heures)</label>
+                        <input type="number" name="duration" min="1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" rows="4" placeholder="Description du cours..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addCourseModal')">Annuler</button>
+                    <button type="submit" class="btn-primary">Créer le Cours</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Inscrire Étudiant à un Cours -->
+    <div class="modal" id="enrollStudentModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('enrollStudentModal')">&times;</span>
+            <h2>🎓 Inscrire un Étudiant à un Cours</h2>
+            <p style="color: #6b7280; margin-bottom: 20px;">Inscrivez gratuitement un étudiant à un cours payant</p>
+            <form id="enrollStudentForm" onsubmit="handleManualEnrollment(event)">
+                <div class="form-group">
+                    <label>Email de l'étudiant *</label>
+                    <input type="email" name="studentEmail" required placeholder="etudiant@email.com">
+                    <small style="color: #6b7280;">L'étudiant doit avoir un compte sur la plateforme</small>
+                </div>
+                <div class="form-group">
+                    <label>Cours *</label>
+                    <select name="courseId" id="enrollCourseSelect" required>
+                        <option value="">-- Sélectionner un cours --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Raison de l'inscription gratuite</label>
+                    <select name="reason">
+                        <option value="admin_gift">Cadeau administrateur</option>
+                        <option value="scholarship">Bourse d'études</option>
+                        <option value="promotion">Promotion</option>
+                        <option value="partner">Partenariat</option>
+                        <option value="test">Test / Démonstration</option>
+                        <option value="other">Autre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Note (optionnel)</label>
+                    <textarea name="note" rows="2" placeholder="Note interne sur cette inscription..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('enrollStudentModal')">Annuler</button>
+                    <button type="submit" class="btn-primary">Inscrire l'étudiant</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Ajouter Admin -->
+    <div class="modal" id="addAdminModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addAdminModal')">&times;</span>
+            <h2>🔐 Ajouter un Administrateur</h2>
+            <form id="addAdminForm" onsubmit="handleAddAdmin(event)">
+                <div class="form-group">
+                    <label>Nom complet *</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe *</label>
+                    <input type="password" name="password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label>Permissions</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="perm_users" checked> Gérer les utilisateurs
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="perm_courses" checked> Gérer les cours
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="perm_formateurs" checked> Gérer les formateurs
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="perm_stats" checked> Voir les statistiques
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="perm_settings" checked> Modifier les paramètres
+                        </label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addAdminModal')">Annuler</button>
+                    <button type="submit" class="btn-primary">Créer l'Administrateur</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Voir Étudiant -->
+    <div class="modal" id="viewStudentModal">
+        <div class="modal-content" style="max-width:700px;">
+            <span class="close" onclick="closeModal('viewStudentModal')">&times;</span>
+            <div id="studentModalContent">
+                <p style="text-align:center;padding:40px;">Chargement...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ajouter Événement -->
+    <div class="modal" id="addEventModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addEventModal')">&times;</span>
+            <h2>📅 Ajouter un Événement</h2>
+            <form id="addEventForm" onsubmit="handleAddEvent(event)">
+                <div class="form-group">
+                    <label>Titre de l'événement *</label>
+                    <input type="text" name="title" required placeholder="Ex: Webinaire Leadership">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" rows="3" placeholder="Description de l'événement..."></textarea>
+                </div>
+                <div class="form-row" style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                    <div class="form-group">
+                        <label>Date *</label>
+                        <input type="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Heure de début *</label>
+                        <input type="time" name="startTime" required>
+                    </div>
+                </div>
+                <div class="form-row" style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                    <div class="form-group">
+                        <label>Heure de fin *</label>
+                        <input type="time" name="endTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Type d'événement</label>
+                        <select name="type">
+                            <option value="webinaire">Webinaire</option>
+                            <option value="atelier">Atelier</option>
+                            <option value="conference">Conférence</option>
+                            <option value="examen">Examen</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Lieu / Lien (optionnel)</label>
+                    <input type="text" name="location" placeholder="Salle A ou https://zoom.us/...">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addEventModal')">Annuler</button>
+                    <button type="submit" class="btn-primary">Créer l'Événement</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SheetJS pour export Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="dashboard-admin.js"></script>
+</body>
+</html>

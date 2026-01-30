@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Corriger Type Certificat</title>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        #result { margin-top: 20px; padding: 15px; background: #f0f0f0; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>Corriger Type de Certificat</h1>
+    
+    <p>Certificat ID: <input type="text" id="certId" value="wQQLujG7wPZrlBlMXK82" style="width:300px"></p>
+    
+    <button onclick="checkCert()">Vérifier le certificat</button>
+    <button onclick="fixCert()">Changer en DIPLOME (type + numéro)</button>
+    
+    <div id="result"></div>
+    
+    <script>
+        async function checkCert() {
+            const certId = document.getElementById('certId').value;
+            const result = document.getElementById('result');
+            
+            try {
+                const certDoc = await firebase.firestore().collection('certificates').doc(certId).get();
+                if (certDoc.exists) {
+                    const data = certDoc.data();
+                    result.innerHTML = `<strong>Certificat trouvé:</strong>\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    result.innerHTML = 'Certificat non trouvé';
+                }
+            } catch (e) {
+                result.innerHTML = 'Erreur: ' + e.message;
+            }
+        }
+        
+        async function fixCert() {
+            const certId = document.getElementById('certId').value;
+            const result = document.getElementById('result');
+            
+            try {
+                // D'abord récupérer le certificat pour avoir le numéro actuel
+                const certDoc = await firebase.firestore().collection('certificates').doc(certId).get();
+                if (!certDoc.exists) {
+                    result.innerHTML = 'Certificat non trouvé';
+                    return;
+                }
+                
+                const data = certDoc.data();
+                let newNumber = data.certificateNumber;
+                
+                // Changer CERT- en DIPL-
+                if (newNumber && newNumber.startsWith('CERT-')) {
+                    newNumber = newNumber.replace('CERT-', 'DIPL-');
+                }
+                
+                await firebase.firestore().collection('certificates').doc(certId).update({
+                    certificationType: 'diplome',
+                    certificateNumber: newNumber
+                });
+                
+                // Vérifier que la mise à jour a bien été faite
+                const verifyDoc = await firebase.firestore().collection('certificates').doc(certId).get();
+                const verifyData = verifyDoc.data();
+                
+                result.innerHTML = `✅ Certificat mis à jour en DIPLOME!\n\nNouveau numéro: ${newNumber}\n\nVérification - Numéro actuel dans DB: ${verifyData.certificateNumber}\n\nRafraîchissez votre dashboard pour voir le changement.`;
+            } catch (e) {
+                result.innerHTML = 'Erreur: ' + e.message;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,975 @@
+﻿<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eloquence - Ecole de Communication</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" href="logo.jpeg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="javascript:void(0)" onclick="redirectToDashboard()" class="logo-container" style="text-decoration: none; cursor: pointer;">
+                <img src="logo.jpeg" alt="Eloquence Logo" class="logo-img">
+                <div>
+                    <h1 class="logo">Eloquence</h1>
+                </div>
+            </a>
+            <nav class="nav">
+                <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="/catalogue.html">Formations</a></li>
+                    <li><a href="filieres.html">Filières</a></li>
+                    <li><a href="#about">À Propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="/verify-certificate.html">Vérifier Certificat</a></li>
+                    <li id="authBtnContainer"><button id="loginBtn" class="login-btn">Se connecter</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="banner">
+        <div class="banner-content">
+            <h2>Bienvenue à Eloquence</h2>
+            <p class="typing-text">École de Communication Moderne</p>
+        </div>
+        <div class="banner-image">
+            <img src="fond.png" alt="Fond Eloquence" class="banner-img">
+        </div>
+        <!-- Bouton scroll vers le bas -->
+        <button class="scroll-down" id="scrollDownBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </button>
+    </section>
+
+    <!-- À Propos Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <h2>À Propos d'Éloquence</h2>
+                <p>Bienvenue sur le portail de « Éloquence école de communication moderne », un espace dédié à l'art de s'exprimer avec clarté, force et conviction. Nous formons une nouvelle génération d'orateurs capables de prendre la parole avec aisance, que ce soit sur scène, en entreprise ou dans la vie quotidienne. À travers des ateliers pratiques et des interventions de professionnels, nous offrons une formation complète qui allie technique, créativité et confiance en soi. Nous ne donnons pas un simple morceau de papier après la formation. Nous délivrons un certificat de fin d'étude ou un diplôme (selon la filière choisie) qui sanctionne des compétences réelles et avérées.</p>
+                
+                <p>Dans un monde en constante évolution, les métiers de la communication prennent une place de plus en plus centrale. Que ce soit dans les entreprises, les institutions, les médias ou les organisations sociales, savoir communiquer avec clarté, stratégie et impact est devenu une compétence essentielle. À l'ère du numérique et de l'instantanéité, ceux qui maîtrisent l'art de transmettre une idée, de raconter une histoire ou de porter un message ont un véritable avantage. Les professionnels de la communication ne sont plus en coulisses : ils sont au cœur des décisions, des transformations et des relations humaines.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-card">
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3>340+</h3>
+                        <p>Cours en ligne</p>
+                    </div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="8" r="7"></circle>
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3>100%</h3>
+                        <p>Certification</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            <circle cx="9" cy="10" r="1"></circle>
+                            <circle cx="12" cy="10" r="1"></circle>
+                            <circle cx="15" cy="10" r="1"></circle>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3>9k+</h3>
+                        <p>Adhésion</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Alternative Section -->
+    <section class="stats-alt-section">
+        <div class="container">
+            <div class="stats-alt-card">
+                <div class="stat-alt-item">
+                    <h3>9k+</h3>
+                    <p>Étudiants du cours</p>
+                </div>
+
+                <div class="stat-alt-item">
+                    <h3>100%</h3>
+                    <p>Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formations Section -->
+    <section id="formations" class="formations">
+        <div class="container">
+            <h2>Nos Formations Populaires</h2>
+            <div class="formations-list" id="popularCoursesContainer">
+                <!-- Les cours populaires seront chargés dynamiquement -->
+                <div class="formation-item loading-placeholder">
+                    <div class="loading-skeleton" style="height: 150px; background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite;"></div>
+                </div>
+                <div class="formation-item loading-placeholder">
+                    <div class="loading-skeleton" style="height: 150px; background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite;"></div>
+                </div>
+                <div class="formation-item loading-placeholder">
+                    <div class="loading-skeleton" style="height: 150px; background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite;"></div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="/catalogue.html" class="btn-primary" style="display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, #5d5033, #3d6b5d); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: transform 0.3s, box-shadow 0.3s;">
+                    Voir tous les cours →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Valeurs Fondamentales Section -->
+    <section class="valeurs-section">
+        <div class="container">
+            <h2>Nos valeurs <span class="highlight">fondamentales</span></h2>
+            <div class="valeurs-grid">
+                <div class="valeur-card">
+                    <div class="valeur-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                    <h3>Engagement</h3>
+                    <p>Nous formons des communicateurs profondément impliqués dans les réalités sociales de leur environnement.</p>
+                </div>
+                <div class="valeur-card">
+                    <div class="valeur-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3>Responsabilité sociale</h3>
+                    <p>Chaque mot, chaque prise de parole doit contribuer à bâtir une société plus juste et plus consciente.</p>
+                </div>
+                <div class="valeur-card">
+                    <div class="valeur-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"></path>
+                            <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path>
+                        </svg>
+                    </div>
+                    <h3>Éthique</h3>
+                    <p>Nous prônons une communication honnête, respectueuse et alignée avec les principes moraux.</p>
+                </div>
+                <div class="valeur-card">
+                    <div class="valeur-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"></path>
+                        </svg>
+                    </div>
+                    <h3>Créativité</h3>
+                    <p>L'originalité dans l'expression est au cœur de notre pédagogie et de notre vision de la parole.</p>
+                </div>
+                <div class="valeur-card">
+                    <div class="valeur-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L15.09 8.26H22L17.82 12.44L19.91 18.71L12 14.53L4.09 18.71L6.18 12.44L2 8.26H8.91L12 2Z"></path>
+                        </svg>
+                    </div>
+                    <h3>Leadership</h3>
+                    <p>Nous prônons une communication honnête, respectueuse et alignée avec les principes moraux.</p>
+                </div>
+                <div class="valeur-card">
+                    <div class="valeur-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            <circle cx="9" cy="10" r="1"></circle>
+                            <circle cx="12" cy="10" r="1"></circle>
+                            <circle cx="15" cy="10" r="1"></circle>
+                        </svg>
+                    </div>
+                    <h3>Écoute active</h3>
+                    <p>Une bonne parole naît d'une bonne écoute. Nous valorisons l'empathie et le dialogue.</p>
+                </div>
+                <div class="valeur-card">
+                    <div class="valeur-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17.77 13.64 18.88 20.78 12 17.77 5.12 20.78 6.23 13.64 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <h3>Excellence</h3>
+                    <p>Notre exigence pédagogique vise à faire émerger des professionnels compétents, crédibles et influents.</p>
+                </div>
+                <div class="valeur-card">
+                    <div class="valeur-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12h18M3 6h18M3 18h18"></path>
+                        </svg>
+                    </div>
+                    <h3>Intégrité</h3>
+                    <p>Nous développons des leaders capables d'agir et de communiquer avec honnêteté, transparence et cohérence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Nous Contacter</h2>
+            
+            <div class="contact-wrapper" style="display: flex; justify-content: center; margin-top: 40px;">
+                <!-- Informations de contact -->
+                <div class="contact-info" style="display: flex; flex-direction: column; gap: 25px; background: white; padding: 40px 60px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); max-width: 600px; width: 100%;">
+                    <h3 style="font-size: 24px; color: #5d5033; margin-bottom: 10px; font-weight: 700; text-align: center;">Informations de Contact</h3>
+                    
+                    <!-- Email -->
+                    <div class="contact-item" style="display: flex; align-items: center; gap: 20px; padding: 18px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 16px; transition: all 0.3s ease; border: 1px solid #eee;">
+                        <div class="contact-icon" style="width: 60px; height: 60px; background: linear-gradient(135deg, #5d5033 0%, #7a6a4a 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 8px 20px rgba(93, 80, 51, 0.3);">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="M22 7l-10 6L2 7"></path>
+                            </svg>
+                        </div>
+                        <div class="contact-details" style="flex: 1;">
+                            <h4 style="font-size: 16px; color: #5d5033; margin-bottom: 6px; font-weight: 700;">Courriel professionnel</h4>
+                            <p style="color: #64748b; line-height: 1.6; font-size: 14px;">
+                                <a href="mailto:contact@eloquencecommunication.com" style="color: #64748b; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='#5d5033'" onmouseout="this.style.color='#64748b'">contact@eloquencecommunication.com</a>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Téléphone -->
+                    <div class="contact-item" style="display: flex; align-items: center; gap: 20px; padding: 18px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 16px; transition: all 0.3s ease; border: 1px solid #eee;">
+                        <div class="contact-icon" style="width: 60px; height: 60px; background: linear-gradient(135deg, #3d6b5d 0%, #4a8b6d 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 8px 20px rgba(61, 107, 93, 0.3);">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </div>
+                        <div class="contact-details" style="flex: 1;">
+                            <h4 style="font-size: 16px; color: #3d6b5d; margin-bottom: 6px; font-weight: 700;">Téléphone du bureau</h4>
+                            <p style="color: #64748b; line-height: 1.6; font-size: 14px;">
+                                <a href="tel:+16622585616" style="color: #64748b; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='#3d6b5d'" onmouseout="this.style.color='#64748b'">+1 (662) 258-5616</a><br>
+                                <a href="tel:+14562784787" style="color: #64748b; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='#3d6b5d'" onmouseout="this.style.color='#64748b'">+1 (456) 278-4787</a>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Adresse -->
+                    <div class="contact-item" style="display: flex; align-items: center; gap: 20px; padding: 18px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 16px; transition: all 0.3s ease; border: 1px solid #eee;">
+                        <div class="contact-icon" style="width: 60px; height: 60px; background: linear-gradient(135deg, #f4d04d 0%, #e6c030 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 8px 20px rgba(244, 208, 77, 0.4);">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5d5033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div class="contact-details" style="flex: 1;">
+                            <h4 style="font-size: 16px; color: #5d5033; margin-bottom: 6px; font-weight: 700;">Adresse du bureau</h4>
+                            <p style="color: #64748b; line-height: 1.6; font-size: 14px;">
+                                Port-de-Paix, Haiti<br>
+                                Collège Le Primat de L'esprit, HT 3121
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Se connecter</h2>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" name="email" placeholder="Votre email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mot de passe</label>
+                    <input type="password" id="loginPassword" name="password" placeholder="Votre mot de passe" required>
+                </div>
+                <div style="text-align: right; margin-bottom: 15px;">
+                    <a href="javascript:void(0)" id="forgotPasswordLink" style="color: #5d5033; font-size: 14px; text-decoration: none; cursor: pointer;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Mot de passe oublié ?</a>
+                </div>
+                <button type="submit" class="btn">Se connecter</button>
+                
+                <div class="divider" style="display: flex; align-items: center; margin: 20px 0;">
+                    <hr style="flex: 1; border: none; border-top: 1px solid #ddd;">
+                    <span style="padding: 0 15px; color: #888; font-size: 14px;">ou</span>
+                    <hr style="flex: 1; border: none; border-top: 1px solid #ddd;">
+                </div>
+                
+                <button type="button" id="googleLoginBtn" class="btn google-btn" style="background: white; color: #333; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;">
+                    <svg width="20" height="20" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    Continuer avec Google
+                </button>
+                
+                <p class="modal-text">Vous n'avez pas de compte? <a href="#" class="link-signup">S'inscrire</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Password Reset Confirmation Popup -->
+    <div id="resetPasswordPopup" class="reset-popup" style="display: none;">
+        <div class="reset-popup-content">
+            <div class="reset-popup-icon">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+            </div>
+            <h3 class="reset-popup-title">Email envoyé !</h3>
+            <p class="reset-popup-message">Un lien de réinitialisation a été envoyé à :</p>
+            <p class="reset-popup-email" id="resetEmailDisplay"></p>
+            <p class="reset-popup-hint">Vérifiez votre boîte de réception et vos spams.</p>
+            <button class="reset-popup-btn" onclick="closeResetPopup()">Compris</button>
+        </div>
+    </div>
+
+    <style>
+        .reset-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { transform: scale(0.8) translateY(-20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        
+        .reset-popup-content {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease;
+        }
+        
+        .reset-popup-icon {
+            margin-bottom: 15px;
+        }
+        
+        .reset-popup-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .reset-popup-message {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .reset-popup-email {
+            color: #5d5033;
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 15px;
+            word-break: break-all;
+        }
+        
+        .reset-popup-hint {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .reset-popup-btn {
+            background: linear-gradient(135deg, #5d5033 0%, #8b7355 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .reset-popup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(93, 80, 51, 0.3);
+        }
+    </style>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close-signup">&times;</span>
+            <h2>S'inscrire</h2>
+            <form id="signupForm" class="signup-form">
+                <div class="form-group">
+                    <label for="signupName">Nom complet</label>
+                    <input type="text" id="signupName" name="name" placeholder="Votre nom complet" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" name="email" placeholder="Votre email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Mot de passe</label>
+                    <input type="password" id="signupPassword" name="password" placeholder="Créez un mot de passe" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirmer le mot de passe</label>
+                    <input type="password" id="signupConfirmPassword" name="confirmPassword" placeholder="Confirmez votre mot de passe" required>
+                </div>
+                <button type="submit" class="btn">S'inscrire</button>
+                
+                <div class="divider" style="display: flex; align-items: center; margin: 20px 0;">
+                    <hr style="flex: 1; border: none; border-top: 1px solid #ddd;">
+                    <span style="padding: 0 15px; color: #888; font-size: 14px;">ou</span>
+                    <hr style="flex: 1; border: none; border-top: 1px solid #ddd;">
+                </div>
+                
+                <button type="button" id="googleSignupBtn" class="btn google-btn" style="background: white; color: #333; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;">
+                    <svg width="20" height="20" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    S'inscrire avec Google
+                </button>
+                
+                <p class="modal-text">Vous avez déjà un compte? <a href="#" class="link-login">Se connecter</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Eloquence - Ecole de Communication. Tous droits réservés.</p>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+    
+    <!-- Auto-open login modal if coming from password reset -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('openLogin') === 'true') {
+                // Ouvrir le modal de connexion
+                var loginModal = document.getElementById('loginModal');
+                if (loginModal) {
+                    loginModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+                // Nettoyer l'URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        });
+    </script>
+    
+    <!-- Google Login Handler -->
+    <script>
+        // Attacher les événements Google après le chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            var googleLoginBtn = document.getElementById('googleLoginBtn');
+            var googleSignupBtn = document.getElementById('googleSignupBtn');
+            
+            async function doGoogleLogin(e) {
+                if (e) e.preventDefault();
+                console.log('Tentative de connexion Google...');
+                
+                var btn = e ? e.target.closest('button') : null;
+                var originalHTML = btn ? btn.innerHTML : '';
+                
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = '<span style="display: inline-block; width: 20px; height: 20px; border: 2px solid #ddd; border-top-color: #5d5033; border-radius: 50%; animation: spin 0.8s linear infinite;"></span> Connexion...';
+                }
+                
+                if (typeof signInWithGoogle !== 'function') {
+                    alert('Service Google non disponible. Veuillez rafraîchir la page.');
+                    if (btn) { btn.disabled = false; btn.innerHTML = originalHTML; }
+                    return;
+                }
+                
+                try {
+                    var result = await signInWithGoogle();
+                    
+                    if (result.success) {
+                        var user = result.user;
+                        var userRole = result.role || 'student';
+                        var userName = user.displayName || user.email.split('@')[0];
+                        
+                        try {
+                            localStorage.setItem('userName', userName);
+                            localStorage.setItem('userEmail', user.email);
+                            localStorage.setItem('userUid', user.uid);
+                            localStorage.setItem('isLoggedIn', 'true');
+                            localStorage.setItem('userRole', userRole);
+                        } catch(err) { console.warn('localStorage error'); }
+                        
+                        if (typeof showNotification === 'function') {
+                            showNotification('Bienvenue ' + userName + '!', 'success');
+                        } else {
+                            alert('Bienvenue ' + userName + '!');
+                        }
+                        
+                        var loginModal = document.getElementById('loginModal');
+                        var signupModal = document.getElementById('signupModal');
+                        if (loginModal) loginModal.classList.remove('active');
+                        if (signupModal) signupModal.classList.remove('active');
+                        document.body.style.overflow = '';
+                        
+                        var redirectUrl = 'dashboard.html';
+                        if (userRole === 'admin') redirectUrl = 'dashboard-admin.html';
+                        else if (userRole === 'formateur' || userRole === 'instructor') redirectUrl = 'dashboard-formateur.html';
+                        
+                        setTimeout(function() { window.location.href = redirectUrl; }, 500);
+                    } else {
+                        alert(result.message || 'Erreur de connexion Google');
+                        if (btn) { btn.disabled = false; btn.innerHTML = originalHTML; }
+                    }
+                } catch (error) {
+                    console.error('Exception Google login:', error);
+                    alert('Erreur: ' + error.message);
+                    if (btn) { btn.disabled = false; btn.innerHTML = originalHTML; }
+                }
+            }
+            
+            if (googleLoginBtn) googleLoginBtn.addEventListener('click', doGoogleLogin);
+            if (googleSignupBtn) googleSignupBtn.addEventListener('click', doGoogleLogin);
+            
+            // Gestion du lien "Mot de passe oublié"
+            var forgotPasswordLink = document.getElementById('forgotPasswordLink');
+            console.log('forgotPasswordLink trouvé:', forgotPasswordLink);
+            
+            if (forgotPasswordLink) {
+                forgotPasswordLink.addEventListener('click', async function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    console.log('Clic sur mot de passe oublié');
+                    
+                    var emailInput = document.getElementById('loginEmail');
+                    var email = emailInput ? emailInput.value.trim() : '';
+                    console.log('Email récupéré:', email);
+                    
+                    if (!email) {
+                        email = prompt('Entrez votre adresse email pour réinitialiser votre mot de passe :');
+                    }
+                    
+                    if (!email) {
+                        console.log('Pas d\'email fourni');
+                        return;
+                    }
+                    
+                    console.log('Envoi email de réinitialisation à:', email);
+                    
+                    if (typeof resetPassword !== 'function') {
+                        console.error('resetPassword n\'est pas une fonction');
+                        alert('Service non disponible. Veuillez rafraîchir la page.');
+                        return;
+                    }
+                    
+                    try {
+                        var result = await resetPassword(email);
+                        console.log('Résultat resetPassword:', result);
+                        if (result.success) {
+                            // Afficher le popup de confirmation
+                            showResetPopup(email);
+                        } else {
+                            alert(result.message || 'Erreur lors de la réinitialisation.');
+                        }
+                    } catch (error) {
+                        console.error('Erreur:', error);
+                        alert('Une erreur est survenue. Veuillez réessayer.');
+                    }
+                });
+            }
+        });
+        
+        // Fonctions pour le popup de réinitialisation
+        function showResetPopup(email) {
+            var popup = document.getElementById('resetPasswordPopup');
+            var emailDisplay = document.getElementById('resetEmailDisplay');
+            var loginModal = document.getElementById('loginModal');
+            
+            if (emailDisplay) {
+                emailDisplay.textContent = email;
+            }
+            
+            // Fermer le modal de connexion
+            if (loginModal) {
+                loginModal.classList.remove('active');
+            }
+            
+            // Afficher le popup
+            if (popup) {
+                popup.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function closeResetPopup() {
+            var popup = document.getElementById('resetPasswordPopup');
+            if (popup) {
+                popup.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        }
+        
+        // Fermer le popup en cliquant à l'extérieur
+        document.addEventListener('click', function(e) {
+            var popup = document.getElementById('resetPasswordPopup');
+            if (e.target === popup) {
+                closeResetPopup();
+            }
+        });
+    </script>
+    
+    <!-- Mobile Menu Script -->
+    <script>
+        // Menu mobile toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                    menuToggle.classList.toggle('active');
+                });
+                
+                // Fermer le menu quand on clique sur un lien
+                navLinks.querySelectorAll('a').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        navLinks.classList.remove('active');
+                        menuToggle.classList.remove('active');
+                    });
+                });
+                
+                // Fermer le menu quand on clique en dehors
+                document.addEventListener('click', function(e) {
+                    if (!menuToggle.contains(e.target) && !navLinks.contains(e.target)) {
+                        navLinks.classList.remove('active');
+                        menuToggle.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Charger les cours populaires
+            loadPopularCourses();
+        });
+        
+        // Charger les 3 cours les plus populaires
+        async function loadPopularCourses() {
+            const container = document.getElementById('popularCoursesContainer');
+            if (!container) return;
+            
+            try {
+                // Attendre que Firebase soit initialisé
+                if (typeof db === 'undefined') {
+                    setTimeout(loadPopularCourses, 500);
+                    return;
+                }
+                
+                // Récupérer les cours publiés, triés par nombre d'étudiants
+                const coursesSnapshot = await db.collection('courses')
+                    .where('status', 'in', ['published', 'active'])
+                    .limit(20)
+                    .get();
+                
+                const courses = [];
+                coursesSnapshot.forEach(doc => {
+                    const course = { id: doc.id, ...doc.data() };
+                    // Calculer la popularité (nombre d'étudiants inscrits)
+                    course.popularity = (course.enrolledStudents?.length || 0) + (course.studentsCount || 0);
+                    courses.push(course);
+                });
+                
+                // Trier par popularité (nombre d'étudiants) et prendre les 3 premiers
+                courses.sort((a, b) => b.popularity - a.popularity);
+                const topCourses = courses.slice(0, 3);
+                
+                if (topCourses.length === 0) {
+                    container.innerHTML = `
+                        <div style="text-align: center; padding: 40px; color: #666; grid-column: 1/-1;">
+                            <p>Aucun cours disponible pour le moment.</p>
+                            <p style="margin-top: 10px;">Revenez bientôt !</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Image par défaut encodée en base64 (gradient élégant)
+                const defaultImage = 'data:image/svg+xml,' + encodeURIComponent(`
+                    <svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
+                        <defs>
+                            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#5d5033;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#3d6b5d;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#2d4a3e;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="200" fill="url(#grad)"/>
+                        <text x="200" y="90" font-family="Arial, sans-serif" font-size="40" fill="white" text-anchor="middle" opacity="0.3">??</text>
+                        <text x="200" y="130" font-family="Arial, sans-serif" font-size="16" fill="white" text-anchor="middle" opacity="0.7">Formation</text>
+                    </svg>
+                `);
+                
+                // Afficher les cours
+                container.innerHTML = topCourses.map(course => {
+                    // Vérifier si l'image existe et est valide (featuredImage en priorité)
+                    let imageUrl = course.featuredImage || course.thumbnail || course.imageUrl || course.image || course.coverImage || '';
+                    
+                    // Exclure les valeurs invalides
+                    if (imageUrl === 'PENDING_UPLOAD' || imageUrl === 'null' || imageUrl === 'undefined') {
+                        imageUrl = '';
+                    }
+                    
+                    const hasValidImage = imageUrl && imageUrl.length > 10 && (imageUrl.startsWith('http') || imageUrl.startsWith('data:'));
+                    
+                    console.log('Cours populaire:', course.title, '| Image:', imageUrl ? 'Oui' : 'Non');
+                    
+                    const level = course.level || course.niveau || 'Tous niveaux';
+                    const duration = course.duration || course.duree || '';
+                    const studentsCount = course.popularity || 0;
+                    const rating = course.rating ? course.rating.toFixed(1) : '5.0';
+                    const price = course.price ? formatPrice(course.price) : 'Gratuit';
+                    
+                    return `
+                        <div class="formation-item popular-course" onclick="window.location.href='course-view.html?id=${course.id}'" style="cursor: pointer;">
+                            <div class="course-image" style="height: 180px; border-radius: 16px 16px 0 0; position: relative; overflow: hidden; background: linear-gradient(135deg, #5d5033 0%, #3d6b5d 100%);">
+                                ${hasValidImage ? 
+                                    `<img src="${imageUrl}" alt="${course.title || 'Cours'}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.querySelector('.default-image').style.display='flex';">
+                                     <div class="default-image" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #5d5033 0%, #3d6b5d 100%); align-items: center; justify-content: center; flex-direction: column;">
+                                        <span style="font-size: 48px; opacity: 0.4;">??</span>
+                                        <span style="color: white; opacity: 0.7; font-size: 14px; margin-top: 8px;">Formation</span>
+                                     </div>` 
+                                    : 
+                                    `<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                                        <span style="font-size: 48px; opacity: 0.4;">??</span>
+                                        <span style="color: white; opacity: 0.7; font-size: 14px; margin-top: 8px;">Formation</span>
+                                     </div>`
+                                }
+                                <span class="course-badge" style="position: absolute; top: 12px; left: 12px; background: linear-gradient(135deg, #f4d04d, #e6c030); color: #5d5033; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 10;">
+                                    ?? Populaire
+                                </span>
+                                ${course.price == 0 || !course.price ? '<span style="position: absolute; top: 12px; right: 12px; background: #10b981; color: white; padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 10;">Gratuit</span>' : ''}
+                            </div>
+                            <div class="course-content" style="padding: 20px;">
+                                <h3 style="font-size: 18px; color: #5d5033; margin-bottom: 10px; line-height: 1.4; font-weight: 700;">${course.title || 'Cours sans titre'}</h3>
+                                <p style="color: #666; font-size: 13px; margin-bottom: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5;">
+                                    ${course.description || 'Découvrez ce cours passionnant'}
+                                </p>
+                                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 12px; border-top: 1px solid #f0f0f0;">
+                                    <div style="display: flex; align-items: center; gap: 12px; font-size: 12px; color: #888;">
+                                        <span title="Niveau">📊 ${level}</span>
+                                        ${duration ? `<span title="Durée">⏱️ ${duration}</span>` : ''}
+                                        <span title="Étudiants inscrits">👥 ${studentsCount}</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 4px;">
+                                        <span style="color: #f4d04d; font-size: 16px;">?</span>
+                                        <span style="font-weight: 700; color: #5d5033; font-size: 14px;">${rating}</span>
+                                    </div>
+                                </div>
+                                ${course.price > 0 ? `<div style="margin-top: 15px; font-size: 22px; font-weight: 800; color: #3d6b5d;">${price}</div>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+            } catch (error) {
+                console.error('Erreur chargement cours populaires:', error);
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: #666; grid-column: 1/-1;">
+                        <p>Impossible de charger les cours pour le moment.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Formater le prix
+        function formatPrice(price) {
+            if (!price || price === 0) return 'Gratuit';
+            return new Intl.NumberFormat('fr-FR').format(price) + ' HTG';
+        }
+        
+        // ============================================
+        // FORMULAIRE DE CONTACT
+        // ============================================
+        
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('contactName').value.trim();
+                const email = document.getElementById('contactEmail').value.trim();
+                const message = document.getElementById('contactMessage').value.trim();
+                const submitBtn = document.getElementById('contactSubmitBtn');
+                const statusDiv = document.getElementById('contactStatus');
+                
+                // Validation
+                if (!name || !email || !message) {
+                    showContactStatus('Veuillez remplir tous les champs', 'error');
+                    return;
+                }
+                
+                // Afficher le loader
+                submitBtn.querySelector('.btn-text').style.display = 'none';
+                submitBtn.querySelector('.btn-loading').style.display = 'inline-flex';
+                submitBtn.disabled = true;
+                
+                try {
+                    // Méthode 1: Essayer via Cloud Function (si disponible)
+                    if (typeof firebase !== 'undefined' && firebase.functions) {
+                        const sendContactEmail = firebase.functions().httpsCallable('sendContactEmail');
+                        const result = await sendContactEmail({ name, email, message });
+                        
+                        if (result.data.success) {
+                            showContactStatus('✅ Votre message a été envoyé avec succès! Nous vous répondrons bientôt.', 'success');
+                            document.getElementById('contactForm').reset();
+                        }
+                    } else {
+                        // Méthode 2: Sauvegarder directement dans Firestore
+                        if (typeof db !== 'undefined') {
+                            await db.collection('contactMessages').add({
+                                name: name,
+                                email: email,
+                                message: message,
+                                status: 'unread',
+                                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                                source: 'website'
+                            });
+                            
+                            showContactStatus('✅ Votre message a été envoyé avec succès! Nous vous répondrons bientôt.', 'success');
+                            document.getElementById('contactForm').reset();
+                        } else {
+                            throw new Error('Service non disponible');
+                        }
+                    }
+                } catch (error) {
+                    console.error('Erreur envoi message:', error);
+                    
+                    // Fallback: sauvegarder dans Firestore même si la function échoue
+                    try {
+                        if (typeof db !== 'undefined') {
+                            await db.collection('contactMessages').add({
+                                name: name,
+                                email: email,
+                                message: message,
+                                status: 'unread',
+                                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                                source: 'website'
+                            });
+                            showContactStatus('✅ Votre message a été reçu! Nous vous répondrons bientôt.', 'success');
+                            document.getElementById('contactForm').reset();
+                        } else {
+                            showContactStatus('❌ Une erreur est survenue. Veuillez réessayer ou nous contacter par email.', 'error');
+                        }
+                    } catch (fallbackError) {
+                        showContactStatus('❌ Une erreur est survenue. Veuillez nous contacter directement par email.', 'error');
+                    }
+                } finally {
+                    // Réinitialiser le bouton
+                    submitBtn.querySelector('.btn-text').style.display = 'inline';
+                    submitBtn.querySelector('.btn-loading').style.display = 'none';
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+        
+        function showContactStatus(message, type) {
+            const statusDiv = document.getElementById('contactStatus');
+            statusDiv.style.display = 'block';
+            statusDiv.style.padding = '15px 20px';
+            statusDiv.style.borderRadius = '10px';
+            statusDiv.style.fontWeight = '500';
+            
+            if (type === 'success') {
+                statusDiv.style.background = 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)';
+                statusDiv.style.color = '#065f46';
+                statusDiv.style.border = '1px solid #10b981';
+            } else {
+                statusDiv.style.background = 'linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)';
+                statusDiv.style.color = '#991b1b';
+                statusDiv.style.border = '1px solid #ef4444';
+            }
+            
+            statusDiv.textContent = message;
+            
+            // Masquer après 5 secondes
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+    
+    <style>
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .btn-loading {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</body>
+</html>

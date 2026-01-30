@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Images Cours - Eloquence</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        h1 { margin-bottom: 20px; color: #333; }
+        .course-debug { 
+            background: white; 
+            padding: 20px; 
+            margin-bottom: 15px; 
+            border-radius: 10px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .course-title { font-size: 18px; font-weight: bold; color: #2d5a47; margin-bottom: 10px; }
+        .field { margin: 5px 0; padding: 8px; background: #f8f8f8; border-radius: 5px; }
+        .field-name { font-weight: bold; color: #666; }
+        .field-value { color: #333; word-break: break-all; }
+        .field-value.empty { color: #e74c3c; font-style: italic; }
+        .field-value.valid { color: #27ae60; }
+        .image-preview { margin-top: 10px; }
+        .image-preview img { max-width: 200px; max-height: 150px; border-radius: 8px; border: 2px solid #ddd; }
+        .loading { text-align: center; padding: 50px; font-size: 18px; color: #666; }
+        .summary { background: #2d5a47; color: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .summary h2 { margin-bottom: 10px; }
+        .btn { 
+            display: inline-block; 
+            padding: 12px 24px; 
+            background: #f4d04d; 
+            color: #333; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            margin-top: 15px;
+            text-decoration: none;
+        }
+        .btn:hover { background: #e6c340; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Diagnostic des Images de Cours</h1>
+    
+    <div class="summary" id="summary">
+        <h2>Chargement...</h2>
+    </div>
+    
+    <div id="coursesContainer">
+        <div class="loading">Chargement des cours depuis Firebase...</div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    
+    <script>
+        let coursesData = [];
+        
+        async function loadCoursesDebug() {
+            const container = document.getElementById('coursesContainer');
+            const summary = document.getElementById('summary');
+            
+            try {
+                // Attendre que Firebase soit initialisé
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                if (typeof db === 'undefined') {
+                    container.innerHTML = '<p style="color:red;">Firebase non disponible</p>';
+                    return;
+                }
+                
+                const snapshot = await db.collection('courses').get();
+                
+                if (snapshot.empty) {
+                    container.innerHTML = '<p>Aucun cours trouvé dans la base de données</p>';
+                    summary.innerHTML = '<h2>Aucun cours</h2>';
+                    return;
+                }
+                
+                let withImage = 0;
+                let withoutImage = 0;
+                let html = '';
+                
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    coursesData.push({ id: doc.id, ...data });
+                    
+                    // Vérifier tous les champs d'image possibles
+                    const imageFields = {
+                        featuredImage: data.featuredImage,
+                        thumbnail: data.thumbnail,
+                        imageUrl: data.imageUrl,
+                        image: data.image,
+                        coverImage: data.coverImage
+                    };
+                    
+                    // Trouver la première image valide
+                    let validImageUrl = null;
+                    for (const [key, value] of Object.entries(imageFields)) {
+                        if (value && 
+                            value !== 'PENDING_UPLOAD' && 
+                            value !== 'null' && 
+                            value !== 'undefined' &&
+                            value.length > 10 &&
+                            (value.startsWith('http') || value.startsWith('data:') || value.startsWith('blob:'))) {
+                            validImageUrl = value;
+                            break;
+                        }
+                    }
+                    
+                    if (validImageUrl) {
+                        withImage++;
+                    } else {
+                        withoutImage++;
+                    }
+                    
+                    html += `
+                        <div class="course-debug">
+                            <div class="course-title">${data.title || 'Sans titre'} (ID: ${doc.id})</div>
+                            
+                            <div class="field">
+                                <span class="field-name">featuredImage:</span>
+                                <span class="field-value ${data.featuredImage ? 'valid' : 'empty'}">
+                                    ${data.featuredImage || '(vide)'}
+                                </span>
+                            </div>
+                            
+                            <div class="field">
+                                <span class="field-name">thumbnail:</span>
+                                <span class="field-value ${data.thumbnail ? '' : 'empty'}">
+                                    ${data.thumbnail || '(vide)'}
+                                </span>
+                            </div>
+                            
+                            <div class="field">
+                                <span class="field-name">imageUrl:</span>
+                                <span class="field-value ${data.imageUrl ? '' : 'empty'}">
+                                    ${data.imageUrl || '(vide)'}
+                                </span>
+                            </div>
+                            
+                            <div class="field">
+                                <span class="field-name">image:</span>
+                                <span class="field-value ${data.image ? '' : 'empty'}">
+                                    ${data.image || '(vide)'}
+                                </span>
+                            </div>
+                            
+                            <div class="field">
+                                <span class="field-name">coverImage:</span>
+                                <span class="field-value ${data.coverImage ? '' : 'empty'}">
+                                    ${data.coverImage || '(vide)'}
+                                </span>
+                            </div>
+                            
+                            ${validImageUrl ? `
+                                <div class="image-preview">
+                                    <strong>Aperçu:</strong><br>
+                                    <img src="${validImageUrl}" alt="Preview" onerror="this.src=''; this.alt='Erreur de chargement'">
+                                </div>
+                            ` : `
+                                <div class="image-preview" style="color: #e74c3c;">
+                                    <strong>⚠️ Aucune image valide trouvée pour ce cours</strong>
+                                </div>
+                            `}
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+                
+                summary.innerHTML = `
+                    <h2>📊 Résumé des Images</h2>
+                    <p><strong>Total cours:</strong> ${snapshot.size}</p>
+                    <p><strong>Avec image valide:</strong> ${withImage} ✅</p>
+                    <p><strong>Sans image:</strong> ${withoutImage} ❌</p>
+                    <p style="margin-top: 15px;">
+                        ${withoutImage > 0 ? 
+                            `<strong>Solution:</strong> Les cours sans image doivent être édités dans le Course Builder pour ajouter une image de couverture.` : 
+                            `Tous les cours ont une image! Si elles ne s'affichent pas, vérifiez les permissions Firebase Storage.`}
+                    </p>
+                    <a href="/catalogue.html" class="btn">← Retour au Catalogue</a>
+                `;
+                
+            } catch (error) {
+                console.error('Erreur:', error);
+                container.innerHTML = `<p style="color:red;">Erreur: ${error.message}</p>`;
+            }
+        }
+        
+        // Lancer le diagnostic
+        document.addEventListener('DOMContentLoaded', loadCoursesDebug);
+    </script>
+</body>
+</html>

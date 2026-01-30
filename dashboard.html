@@ -1,0 +1,403 @@
+﻿<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eloquence - Mon Espace E-Learning</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" href="logo.jpeg">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="/dashboard.html" class="sidebar-header" style="text-decoration: none; color: inherit; cursor: pointer;">
+            <img src="logo.jpeg" alt="Logo" class="sidebar-logo">
+            <h2>Eloquence</h2>
+        </a>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Tableau de bord</span>
+            </a>
+            <a href="#" class="nav-item" data-section="courses">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <span>Mes Cours</span>
+            </a>
+            <a href="#" class="nav-item" data-section="progress">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="20" x2="12" y2="10"></line>
+                    <line x1="18" y1="20" x2="18" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="16"></line>
+                </svg>
+                <span>Ma Progression</span>
+            </a>
+            <a href="#" class="nav-item" data-section="certificates">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="8" r="7"></circle>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                </svg>
+                <span>Certificats</span>
+            </a>
+            <a href="#" class="nav-item" data-section="filieres">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Filières</span>
+            </a>
+            <a href="/catalogue.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Catalogue</span>
+            </a>
+            <a href="#" class="nav-item" data-section="messages">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Messages</span>
+                <span class="badge" id="messagesBadge" style="display: none;">0</span>
+            </a>
+            <a href="#" class="nav-item" data-section="settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>Parametres</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="/" class="logout-btn" id="logoutBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Deconnexion</span>
+            </a>
+        </div>
+    </aside>
+    
+    <!-- Overlay pour sidebar mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <button class="menu-toggle" id="menuToggle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <div class="search-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" placeholder="Rechercher un cours...">
+            </div>
+            <div class="header-right">
+                <div class="notification-container">
+                    <button class="notification-btn" id="notificationBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+                    </button>
+                    
+                    <!-- Dropdown des notifications -->
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h4>Notifications</h4>
+                            <button class="mark-all-read" id="markAllReadBtn">Tout marquer lu</button>
+                        </div>
+                        <div class="notification-list" id="notificationList">
+                            <div class="notification-empty">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.5">
+                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                                </svg>
+                                <p>Aucune notification</p>
+                            </div>
+                        </div>
+                        <div class="notification-footer">
+                            <a href="#" onclick="viewAllNotifications(); return false;">Voir toutes les notifications</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Utilisateur</span>
+                        <span class="user-role" id="userRole">Etudiant</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section class="content-section active" id="dashboard">
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h1>Bienvenue, <span id="welcomeName">Utilisateur</span>!</h1>
+                    <p>Continuez votre apprentissage et atteignez vos objectifs.</p>
+                </div>
+                <div class="welcome-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="coursesCount">0</span>
+                        <span class="stat-label">Cours en cours</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="hoursThisWeek">0</span>
+                        <span class="stat-label">Heures cette semaine</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="completionRate">0%</span>
+                        <span class="stat-label">Taux de completion</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Continue Learning -->
+                <div class="card continue-learning">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <h3 style="margin: 0;">Continuer l'apprentissage</h3>
+                        <a href="/catalogue.html" class="btn-catalogue" style="background: #d4a855; color: white; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 6px;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            Parcourir le catalogue
+                        </a>
+                    </div>
+                    <div class="course-progress-list" id="coursesProgressList">
+                        <!-- Les cours seront chargés dynamiquement depuis Firebase -->
+                        <div class="loading-state" style="text-align:center;padding:40px;color:#6c757d;">
+                            <p>Chargement des cours...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="card upcoming-events">
+                    <h3>Evenements a venir</h3>
+                    <div class="event-list" id="eventsList">
+                        <!-- Les événements seront chargés dynamiquement depuis Firebase -->
+                        <div class="loading-events" style="text-align: center; padding: 20px; color: #666;">
+                            Chargement des événements...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="card quick-stats">
+                    <h3>Statistiques rapides</h3>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-icon blue">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-value" id="lessonsCompleted">0</span>
+                                <span class="stat-name">Lecons terminees</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon green">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-value" id="quizPassed">0</span>
+                                <span class="stat-name">Quiz reussis</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon orange">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-value" id="studyTime">0h</span>
+                                <span class="stat-name">Temps d'etude</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon purple">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <circle cx="12" cy="8" r="4"/>
+                                    <path d="M12 14c-6.63 0-12 2.69-12 6v2h24v-2c0-3.31-5.37-6-12-6z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-value" id="pointsXP">0</span>
+                                <span class="stat-name">Points XP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommended Courses -->
+                <div class="card recommended">
+                    <h3>Cours recommandes</h3>
+                    <div class="recommended-list" id="recommendedCoursesList">
+                        <div style="text-align:center;padding:20px;color:#6c757d;">
+                            <p>Chargement des cours...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section class="content-section" id="courses">
+            <h2 class="section-title">Mes Cours</h2>
+            <div class="courses-grid" id="myCoursesGrid">
+                <!-- Les cours seront chargés dynamiquement depuis Firebase -->
+                <div class="loading-state" style="text-align:center;padding:40px;color:#6c757d;grid-column:1/-1;">
+                    <p>Chargement de vos cours...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section class="content-section" id="progress">
+            <h2 class="section-title">Ma Progression</h2>
+            <div class="progress-overview">
+                <div class="progress-card">
+                    <div class="progress-circle">
+                        <svg viewBox="0 0 36 36">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                            <path class="circle-fill" id="progressCircleFill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                        </svg>
+                        <span class="progress-percentage" id="globalProgressPercent">0%</span>
+                    </div>
+                    <h3>Progression Globale</h3>
+                    <p id="progressMessage">Chargement...</p>
+                </div>
+                <div class="progress-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Cours termines</span>
+                        <span class="detail-value" id="coursesCompleted">0/0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Lecons completees</span>
+                        <span class="detail-value" id="lessonsCompletedDetail">0/0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Quiz reussis</span>
+                        <span class="detail-value" id="quizPassedDetail">0/0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Certificats obtenus</span>
+                        <span class="detail-value" id="certificatesObtained">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificates Section -->
+        <section class="content-section" id="certificates">
+            <h2 class="section-title">Mes Certificats</h2>
+            <div class="certificates-grid" id="certificatesGrid">
+                <div style="text-align:center;padding:40px;color:#6c757d;grid-column:1/-1;">
+                    <p>Chargement des certificats...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filières Section -->
+        <section class="content-section" id="filieres">
+            <h2 class="section-title">Filières Disponibles</h2>
+            <p style="color: #666; margin-bottom: 20px;">Découvrez nos programmes de formation complets et obtenez des diplômes ou certificats reconnus.</p>
+            <div class="filieres-grid" id="filieresGrid">
+                <div style="text-align:center;padding:40px;color:#6c757d;grid-column:1/-1;">
+                    <p>Chargement des filières...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Messages Section -->
+        <section class="content-section" id="messages">
+            <h2 class="section-title">Messages</h2>
+            <div class="messages-container" id="messagesContainer">
+                <div style="text-align:center;padding:40px;color:#6c757d;">
+                    <p>Chargement des messages...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section class="content-section" id="settings">
+            <h2 class="section-title">Parametres</h2>
+            <div class="settings-container">
+                <div class="settings-card">
+                    <h3>Profil</h3>
+                    <form class="settings-form">
+                        <div class="form-group">
+                            <label>Nom complet</label>
+                            <input type="text" id="settingsName" value="Utilisateur">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="settingsEmail" value="user@example.com">
+                        </div>
+                        <button type="button" class="save-btn">Sauvegarder</button>
+                    </form>
+                </div>
+                <div class="settings-card">
+                    <h3>Notifications</h3>
+                    <div class="toggle-group">
+                        <label>
+                            <span>Notifications par email</span>
+                            <input type="checkbox" checked>
+                            <span class="toggle"></span>
+                        </label>
+                        <label>
+                            <span>Rappels de cours</span>
+                            <input type="checkbox" checked>
+                            <span class="toggle"></span>
+                        </label>
+                        <label>
+                            <span>Nouveaux messages</span>
+                            <input type="checkbox" checked>
+                            <span class="toggle"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <!-- jsPDF pour génération de certificats -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="certificate-generator.js"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails du Cours - Eloquence</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" href="logo.jpeg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="course-view.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="view-header">
+        <div class="header-left">
+            <a href="/catalogue.html" class="back-btn" id="backBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg>
+                Retour
+            </a>
+        </div>
+        <div class="header-actions" id="adminActions" style="display: none;">
+            <button class="btn-edit" onclick="editCourse()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+                Modifier
+            </button>
+            <button class="btn-delete" onclick="deleteCourse()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                </svg>
+                Supprimer
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="view-main">
+        <!-- Course Hero -->
+        <section class="course-hero">
+            <div class="course-image" id="courseImage">
+                <div class="image-placeholder">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <polyline points="21 15 16 10 5 21"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="course-hero-info">
+                <span class="course-status" id="courseStatus">Publié</span>
+                <h1 id="courseTitle">Chargement...</h1>
+                <p class="course-meta">
+                    <span class="formateur">Par <strong id="courseFormateur">-</strong></span>
+                    <span class="separator">•</span>
+                    <span id="courseLevel">-</span>
+                    <span class="separator">•</span>
+                    <span id="courseDuration">-</span>
+                </p>
+                <div class="course-stats">
+                    <div class="stat">
+                        <span class="stat-value" id="studentsCount">0</span>
+                        <span class="stat-label">Étudiants</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="courseRating">0</span>
+                        <span class="stat-label">Note</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="coursePrice">0 HTG</span>
+                        <span class="stat-label">Prix</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="modulesCount">0</span>
+                        <span class="stat-label">Modules</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="overview">Aperçu</button>
+            <button class="tab" data-tab="curriculum">Programme</button>
+            <button class="tab admin-only" data-tab="students" style="display: none;">Étudiants</button>
+            <button class="tab admin-only" data-tab="settings" style="display: none;">Paramètres</button>
+        </div>
+
+        <!-- Tab Content: Overview -->
+        <section class="tab-content active" id="tab-overview">
+            <div class="content-grid">
+                <div class="main-content">
+                    <div class="card">
+                        <h3>Description</h3>
+                        <div class="description" id="courseDescription">
+                            <p>Aucune description</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Que vais-je apprendre ?</h3>
+                        <ul class="benefits-list" id="courseBenefits">
+                            <li>Aucun bénéfice défini</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Prérequis</h3>
+                        <ul class="prerequisites-list" id="coursePrerequisites">
+                            <li>Aucun prérequis</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="sidebar">
+                    <div class="card">
+                        <h3>Informations</h3>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <span class="info-label">Catégories</span>
+                                <span class="info-value" id="courseCategories">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Niveau</span>
+                                <span class="info-value" id="infoLevel">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Durée totale</span>
+                                <span class="info-value" id="infoTotalDuration">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Certificat</span>
+                                <span class="info-value" id="infoCertificate">Non</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Date de création</span>
+                                <span class="info-value" id="infoCreatedAt">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Public ciblé</h3>
+                        <ul class="audience-list" id="courseAudience">
+                            <li>Non défini</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Matériels inclus</h3>
+                        <ul class="materials-list" id="courseMaterials">
+                            <li>Non défini</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab Content: Curriculum -->
+        <section class="tab-content" id="tab-curriculum">
+            <div class="card">
+                <h3>Programme du cours</h3>
+                <div class="curriculum-list" id="curriculumList">
+                    <p class="empty-state">Aucun module dans ce cours</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab Content: Students -->
+        <section class="tab-content" id="tab-students">
+            <div class="card">
+                <h3>Étudiants inscrits</h3>
+                <div class="students-list" id="enrolledStudents">
+                    <p class="empty-state">Aucun étudiant inscrit</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab Content: Settings -->
+        <section class="tab-content" id="tab-settings">
+            <div class="content-grid">
+                <div class="main-content">
+                    <div class="card">
+                        <h3>Paramètres du cours</h3>
+                        <div class="settings-list">
+                            <div class="setting-item">
+                                <span class="setting-label">Cours public</span>
+                                <span class="setting-value" id="settingPublic">-</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-label">Q&A activé</span>
+                                <span class="setting-value" id="settingQA">-</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-label">Drip Content</span>
+                                <span class="setting-value" id="settingDrip">-</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-label">Approbation requise</span>
+                                <span class="setting-value" id="settingApproval">-</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-label">Limite d'étudiants</span>
+                                <span class="setting-value" id="settingMaxStudents">-</span>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-label">Date limite d'inscription</span>
+                                <span class="setting-value" id="settingDeadline">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar">
+                    <div class="card">
+                        <h3>Tarification</h3>
+                        <div class="pricing-info">
+                            <div class="price-main" id="pricingType">Gratuit</div>
+                            <div class="price-details">
+                                <span class="price-value" id="pricingValue">0 HTG</span>
+                                <span class="sale-price" id="pricingSale" style="display:none;">Promo: <strong>-</strong></span>
+                            </div>
+                        </div>
+                        <!-- Bouton d'achat/inscription -->
+                        <div class="purchase-section" id="purchaseSection">
+                            <button class="btn-enroll" id="enrollBtn" onclick="handleEnrollOrPurchase()">
+                                <span class="btn-icon">🛒</span>
+                                <span class="btn-text">Acheter ce cours</span>
+                            </button>
+                            <p class="enrolled-message" id="enrolledMessage" style="display:none;">
+                                ✅ Vous êtes inscrit à ce cours
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Se connecter</h2>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" name="email" placeholder="Votre email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mot de passe</label>
+                    <input type="password" id="loginPassword" name="password" placeholder="Votre mot de passe" required>
+                </div>
+                <button type="submit" class="btn">Se connecter</button>
+                <p class="modal-text">Vous n'avez pas de compte? <a href="#" class="link-signup" onclick="openSignupModal(); return false;">S'inscrire</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close-signup" onclick="closeSignupModal()">&times;</span>
+            <h2>S'inscrire</h2>
+            <form id="signupForm" class="signup-form">
+                <div class="form-group">
+                    <label for="signupName">Nom complet</label>
+                    <input type="text" id="signupName" name="name" placeholder="Votre nom complet" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" name="email" placeholder="Votre email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Mot de passe</label>
+                    <input type="password" id="signupPassword" name="password" placeholder="Créez un mot de passe" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirmer le mot de passe</label>
+                    <input type="password" id="signupConfirmPassword" name="confirmPassword" placeholder="Confirmez votre mot de passe" required>
+                </div>
+                <button type="submit" class="btn">S'inscrire</button>
+                <p class="modal-text">Vous avez déjà un compte? <a href="#" class="link-login" onclick="closeSignupModal(); openLoginModal(); return false;">Se connecter</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-functions-compat.js"></script>
+    
+    <!-- Stripe.js -->
+    <script src="https://js.stripe.com/v3/"></script>
+    
+    <script src="firebase-config.js"></script>
+    <script src="stripe-config.js"></script>
+    <script src="course-view.js"></script>
+</body>
+</html>
